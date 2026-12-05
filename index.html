@@ -1,0 +1,173 @@
+from pathlib import Path
+import zipfile, textwrap
+
+root = Path("/mnt/data/krish_dara_ai_studio")
+root.mkdir(exist_ok=True)
+
+html = r'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KRISH DARA AI Studio</title>
+<style>
+:root{--bg:#080d19;--panel:#101a2d;--panel2:#14213a;--line:#263652;--gold:#e7c477;--muted:#9baac2;--white:#f4f6fb;--blue:#78a8ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -15%,#1b3156 0,transparent 42%),var(--bg);color:var(--white);font:14px/1.5 Inter,system-ui,Segoe UI,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+.sidebar{background:#0a1221;border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:22px}
+.brand{padding:5px 10px 18px;border-bottom:1px solid var(--line)}.brand strong{font-size:18px;letter-spacing:1.5px}.brand span{display:block;color:var(--gold);font-size:10px;letter-spacing:2.6px;margin-top:4px}
+.nav-label{font-size:10px;color:#71819b;letter-spacing:1.5px;padding:0 10px;margin-bottom:6px}.nav{display:grid;gap:5px}.nav button{border:0;color:#b8c5d9;background:transparent;text-align:left;padding:11px 12px;border-radius:9px}.nav button:hover,.nav button.active{background:#1a2a46;color:white}.nav button.active{box-shadow:inset 2px 0 var(--gold)}.nav .ico{display:inline-block;width:25px;color:var(--gold)}
+.sidebar-bottom{margin-top:auto;background:#111e34;border:1px solid var(--line);border-radius:12px;padding:13px;color:var(--muted);font-size:12px}
+main{padding:26px clamp(16px,3vw,42px);max-width:1600px;width:100%;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:26px}.eyebrow{color:var(--gold);font-size:10px;letter-spacing:2px;text-transform:uppercase}.top h1{font-size:27px;margin:4px 0 0}.top p{color:var(--muted);margin:3px 0}.pill{border:1px solid #39506e;color:#c9d7eb;border-radius:99px;padding:7px 11px;font-size:11px;white-space:nowrap}
+.layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:18px}.card{background:linear-gradient(145deg,rgba(20,33,58,.96),rgba(13,23,41,.96));border:1px solid var(--line);border-radius:15px;padding:19px;box-shadow:0 12px 35px #0002}.card h2{font-size:16px;margin:0 0 4px}.sub{color:var(--muted);font-size:12px;margin:0 0 17px}.field{margin:14px 0}.field label{display:block;color:#c8d3e4;font-size:12px;margin-bottom:7px}.field textarea,.field input[type=text],.field select{width:100%;background:#0a1426;border:1px solid #2b3e5b;border-radius:9px;color:white;padding:11px;outline:none}.field textarea{min-height:125px;resize:vertical}.field textarea:focus,.field input:focus,.field select:focus{border-color:var(--blue)}.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mode{background:#0b1629;border:1px solid #2b3d59;color:#c3cfe0;padding:10px 7px;border-radius:9px;text-align:center;font-size:11px}.mode.selected{border-color:var(--gold);background:#2b2a27;color:#fff}.mode b{display:block;font-size:17px;margin-bottom:4px}.btn{border:0;border-radius:9px;padding:11px 15px;font-weight:650}.primary{background:linear-gradient(100deg,#d8b66d,#f0d99e);color:#17130a}.secondary{background:#1b2a44;color:#e4ebf6;border:1px solid #334967}.full{width:100%;margin-top:9px}.drop{border:1px dashed #516887;background:#0b1629;border-radius:10px;padding:17px;text-align:center;color:var(--muted);font-size:12px}.drop input{max-width:100%;margin-top:8px}.preview{min-height:320px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(145deg,#142b4b,#10192c 55%,#382e28);border-radius:11px;border:1px solid #344967;overflow:hidden;position:relative;padding:24px}.preview:before,.preview:after{content:"";position:absolute;border-radius:50%;filter:blur(2px);opacity:.55}.preview:before{width:210px;height:210px;background:#d8b66d22;top:-80px;right:-30px}.preview:after{width:170px;height:170px;background:#5c9cff22;bottom:-70px;left:-20px}.preview>*{position:relative}.preview .symbol{font-size:43px;color:var(--gold)}.preview h3{margin:8px 0 3px}.preview p{color:#b8c7dc;max-width:330px;font-size:12px}.status{color:var(--gold);font-size:11px;margin-top:13px}.progress{width:min(280px,90%);height:5px;background:#253650;border-radius:8px;margin-top:10px;overflow:hidden;display:none}.progress span{height:100%;width:0;display:block;background:var(--gold);transition:width .4s}
+.section{margin-top:18px}.templates{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.template{border:1px solid var(--line);background:#0d182b;border-radius:10px;padding:12px;text-align:left;color:white}.template:hover,.template.chosen{border-color:var(--gold)}.template .thumb{height:64px;border-radius:7px;margin-bottom:9px;background:linear-gradient(135deg,#203c62,#7b5a48)}.template:nth-child(2) .thumb{background:linear-gradient(135deg,#191e4c,#a17a42)}.template:nth-child(3) .thumb{background:linear-gradient(135deg,#244e52,#17253f)}.template small{display:block;color:var(--muted);font-size:10px}
+.timeline{display:grid;gap:8px}.scene{display:flex;align-items:center;gap:10px;background:#0b1629;border:1px solid var(--line);padding:10px;border-radius:9px}.scene-num{width:29px;height:29px;border-radius:7px;background:#273a59;display:grid;place-items:center;color:var(--gold)}.scene-info{flex:1}.scene-info b{font-size:12px}.scene-info small{display:block;color:var(--muted);font-size:10px}.remove{background:transparent;color:#aab8cc;border:0;font-size:17px}
+.module-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.module{background:#101d32;border:1px solid var(--line);border-radius:11px;padding:13px}.module .mi{font-size:20px;color:var(--gold)}.module b{display:block;margin:6px 0 2px;font-size:12px}.module small{color:var(--muted);font-size:10px}
+.note{border-left:3px solid var(--gold);padding:10px 12px;background:#191d26;color:#c5cfdd;border-radius:0 8px 8px 0;font-size:11px;margin-top:14px}
+footer{color:#71819b;font-size:10px;text-align:center;padding:25px}
+@media(max-width:950px){.app{grid-template-columns:1fr}.sidebar{padding:12px;gap:10px}.brand{border:0;padding:5px}.nav{display:flex;overflow:auto}.nav-label,.sidebar-bottom{display:none}.nav button{white-space:nowrap}.layout{grid-template-columns:1fr}.module-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){main{padding:17px 12px}.top h1{font-size:22px}.top{align-items:flex-start}.pill{font-size:9px}.templates{grid-template-columns:1fr 1fr}.row{flex-direction:column}.modes{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><strong>KRISH DARA AI</strong><span>PRIVATE CREATIVE STUDIO</span></div>
+ <div><div class="nav-label">WORKSPACE</div><nav class="nav" id="nav">
+  <button class="active" data-page="studio"><span class="ico">✦</span>AI Studio</button>
+  <button data-page="voice"><span class="ico">♫</span>Voiceover</button>
+  <button data-page="background"><span class="ico">▧</span>Backgrounds</button>
+  <button data-page="animation"><span class="ico">◈</span>Animation</button>
+  <button data-page="editor"><span class="ico">▤</span>Video Editor</button>
+  <button data-page="library"><span class="ico">▣</span>Templates & Projects</button>
+ </nav></div>
+ <div class="sidebar-bottom"><b style="color:#e7c477">Local prototype</b><br>This is the website interface preview. Connect an AI backend to enable real generation.</div>
+</aside>
+<main>
+ <header class="top"><div><div class="eyebrow">Your imagination, one studio</div><h1 id="pageTitle">AI Creation Studio</h1><p id="pageDesc">Create scenes, add narration and build one complete video.</p></div><div class="pill">PRIVATE WORKSPACE · BETA</div></header>
+ <div class="layout">
+  <section class="card">
+   <h2 id="formTitle">Create a video</h2><p class="sub" id="formSub">Start with a prompt, image or existing video clip.</p>
+   <div class="field"><label>Creation mode</label><div class="modes" id="modes">
+    <button class="mode selected" data-mode="Text to Video"><b>✧</b>Text to Video</button>
+    <button class="mode" data-mode="Image to Video"><b>▧</b>Image to Video</button>
+    <button class="mode" data-mode="Video Extension"><b>⤴</b>Extend Video</button>
+    <button class="mode" data-mode="Video to Video"><b>◉</b>Video to Video</button>
+    <button class="mode" data-mode="Image Generation"><b>▣</b>Image Generation</button>
+    <button class="mode" data-mode="Animation"><b>◇</b>Animation</button>
+   </div></div>
+   <div class="field"><label for="prompt">Describe your idea</label><textarea id="prompt" placeholder="Example: A cinematic golden palace floating above clouds, waterfalls between islands, slow camera movement, magical particles, dramatic sunset lighting..."></textarea></div>
+   <div class="field"><label>Upload reference media (optional)</label><div class="drop">Drop an image, video or audio file here<br><input type="file" id="upload" accept="image/*,video/*,audio/*"></div><small id="fileName" style="color:var(--muted)"></small></div>
+   <div class="row">
+    <div class="field"><label>Aspect ratio</label><select id="ratio"><option>16:9 Landscape</option><option>9:16 Portrait</option><option>1:1 Square</option><option>4:5 Social</option></select></div>
+    <div class="field"><label>Output quality</label><select id="quality"><option>720p</option><option>1080p</option><option>4K (if supported)</option></select></div>
+   </div>
+   <div class="row">
+    <div class="field"><label>Clip duration</label><select id="duration"><option>Model-supported clip</option><option>5 seconds</option><option>10 seconds</option><option>15 seconds</option></select></div>
+    <div class="field"><label>Visual style</label><select id="style"><option>Cinematic fantasy</option><option>Futuristic sci-fi</option><option>Photorealistic</option><option>Documentary</option><option>Anime</option><option>3D animation</option></select></div>
+   </div>
+   <button class="btn primary full" id="generate">✦ Prepare generation</button>
+   <div class="note">Demo mode: this prototype prepares your creative brief but does not generate AI media yet. A compatible model server and GPU backend must be connected.</div>
+  </section>
+  <section class="card">
+   <h2>Live project preview</h2><p class="sub">Your video canvas and generation status.</p>
+   <div class="preview"><div class="symbol">✧</div><h3 id="previewTitle">Your next creation starts here</h3><p id="previewText">Add a prompt and choose a creation mode to prepare your project.</p><div class="status" id="status">READY FOR YOUR PROMPT</div><div class="progress" id="progress"><span id="bar"></span></div></div>
+   <div class="section"><h2>Quick creative tools</h2><p class="sub">Your production toolkit.</p><div class="module-grid">
+    <div class="module"><span class="mi">♫</span><b>Voiceover</b><small>Text-to-speech, narration</small></div>
+    <div class="module"><span class="mi">▧</span><b>AI Background</b><small>Generate and replace</small></div>
+    <div class="module"><span class="mi">◇</span><b>Animation</b><small>Motion and effects</small></div>
+    <div class="module"><span class="mi">♪</span><b>Sound design</b><small>Music and sound effects</small></div>
+   </div></div>
+  </section>
+ </div>
+ <section class="card section"><h2>Start with a template</h2><p class="sub">Choose a visual direction for your next project.</p>
+  <div class="templates">
+   <button class="template"><div class="thumb"></div><b>Cinematic Sci-Fi</b><small>Neon cities · dramatic camera</small></button>
+   <button class="template"><div class="thumb"></div><b>Fantasy Universe</b><small>Floating worlds · magic</small></button>
+   <button class="template"><div class="thumb"></div><b>Nature Documentary</b><small>Landscape · natural light</small></button>
+  </div>
+ </section>
+ <section class="card section"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><h2>Long-video scene timeline</h2><p class="sub">Build a sequence of clips into one project.</p></div><button class="btn secondary" id="addScene">＋ Add scene</button></div>
+  <div class="timeline" id="timeline"><div class="scene"><div class="scene-num">1</div><div class="scene-info"><b>Opening scene</b><small>Describe your first shot in the prompt above</small></div></div></div>
+ </section>
+ <footer>KRISH DARA AI Studio · Frontend prototype · AI generation backend not connected</footer>
+</main>
+</div>
+<script>
+let mode='Text to Video', sceneCount=1;
+const $=id=>document.getElementById(id);
+document.querySelectorAll('.mode').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.mode').forEach(x=>x.classList.remove('selected'));btn.classList.add('selected');mode=btn.dataset.mode;
+ $('formTitle').textContent=mode;$('previewTitle').textContent=mode+' project';$('previewText').textContent='Add your prompt and optional reference media.';
+}));
+$('upload').addEventListener('change',e=>{$('fileName').textContent=e.target.files[0]?'Selected: '+e.target.files[0].name:''});
+$('generate').addEventListener('click',()=>{
+ const prompt=$('prompt').value.trim();if(!prompt){$('status').textContent='ADD A PROMPT TO CONTINUE';$('prompt').focus();return;}
+ $('previewTitle').textContent=mode+' brief ready';$('previewText').textContent=prompt;$('status').textContent='DEMO: CREATIVE BRIEF PREPARED';$('progress').style.display='block';$('bar').style.width='100%';
+ $('generate').textContent='✓ Brief prepared';setTimeout(()=>{$('generate').textContent='✦ Prepare generation'},1800);
+});
+$('addScene').addEventListener('click',()=>{
+ sceneCount++;const div=document.createElement('div');div.className='scene';
+ const safeText=$('prompt').value.trim().slice(0,95)||'Add a description for this scene';
+ const num=document.createElement('div');num.className='scene-num';num.textContent=sceneCount;
+ const info=document.createElement('div');info.className='scene-info';const b=document.createElement('b');b.textContent='Scene '+sceneCount;const sm=document.createElement('small');sm.textContent=safeText;info.append(b,sm);
+ const del=document.createElement('button');del.className='remove';del.textContent='×';del.setAttribute('aria-label','Remove scene');del.onclick=()=>div.remove();
+ div.append(num,info,del);$('timeline').append(div);
+});
+document.querySelectorAll('.template').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.template').forEach(x=>x.classList.remove('chosen'));btn.classList.add('chosen');
+ const name=btn.querySelector('b').textContent;$('style').value=name==='Cinematic Sci-Fi'?'Futuristic sci-fi':name==='Fantasy Universe'?'Cinematic fantasy':'Photorealistic';
+ $('prompt').value=name==='Cinematic Sci-Fi'?'A sweeping cinematic shot of a futuristic city at night, glowing architecture, atmospheric haze, elegant camera movement.':name==='Fantasy Universe'?'A magical fantasy universe with floating islands, luminous portals, waterfalls and golden sunset clouds.':'A cinematic nature documentary shot of a dramatic mountain landscape at sunrise, natural light and realistic detail.';
+}));
+const pages={studio:['AI Creation Studio','Create scenes, add narration and build one complete video.'],voice:['AI Voiceover Studio','Prepare narration, dialogue, subtitles and audio for your project.'],background:['AI Background Studio','Create or plan backgrounds from text prompts and templates.'],animation:['Animation Studio','Plan motion graphics, camera movement and animated scenes.'],editor:['Video Editor','Organize scenes, audio and visual layers into one timeline.'],library:['Templates & Projects','Choose a visual style and organize your creative projects.']};
+document.querySelectorAll('#nav button').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('#nav button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');
+ const p=pages[btn.dataset.page];$('pageTitle').textContent=p[0];$('pageDesc').textContent=p[1];
+ if(btn.dataset.page==='voice'){$('formTitle').textContent='Prepare a voiceover';$('prompt').placeholder='Paste your narration script here...';}
+ else if(btn.dataset.page==='background'){$('formTitle').textContent='Create an AI background';$('prompt').placeholder='Describe the environment, lighting, colors and atmosphere...';}
+ else if(btn.dataset.page==='animation'){$('formTitle').textContent='Prepare an animation';$('prompt').placeholder='Describe the subject, movement, camera motion and effects...';}
+ else if(btn.dataset.page==='editor'){$('formTitle').textContent='Build your video timeline';$('prompt').placeholder='Describe the next scene or editing instructions...';}
+ else {$('formTitle').textContent='Create a video';$('prompt').placeholder='Describe your idea...';}
+}));
+</script>
+</body></html>'''
+(root / "index.html").write_text(html, encoding="utf-8")
+
+readme = """# KRISH DARA AI Studio — frontend prototype
+
+## Run it
+1. Extract the ZIP.
+2. Open `index.html` in a modern browser (Chrome recommended).
+
+This is a responsive frontend prototype. It includes:
+- Text-to-video, image-to-video, video extension, video-to-video, image generation and animation mode selectors
+- Prompt, media upload, aspect ratio, quality, duration and style controls
+- Voiceover, background, animation and editing workspace navigation
+- Template selection and a multi-scene project timeline
+
+## Important: what is not connected yet
+This prototype does not generate actual AI video, images, speech or animation. The "Prepare generation" button only prepares a local demo brief. Real generation requires a backend service, compatible model weights, GPU compute, storage, job queue, and media-processing pipeline.
+
+## Suggested next architecture
+- Frontend: React / Next.js
+- API: Python FastAPI
+- Workflow engine: ComfyUI
+- Video models: select open-weight models after checking current licenses and GPU requirements
+- Media pipeline: FFmpeg
+- Animation: Blender
+- Speech: a locally hosted TTS engine; add transcription/subtitles as a separate service
+- Database/storage: PostgreSQL + local/object storage
+- Queue: Redis + worker processes
+
+## Cost and limits
+Open-source software can avoid per-generation API fees, but GPU hardware/cloud rental, electricity, storage, bandwidth and maintenance are not free. Long projects should be rendered as multiple clips and assembled into one export; there is no honest guarantee of unlimited generation or infinite duration on finite hardware.
+"""
+(root / "README.md").write_text(readme, encoding="utf-8")
+
+zip_path = Path("/mnt/data/krish_dara_ai_studio_prototype.zip")
+with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
+    z.write(root / "index.html", "krish_dara_ai_studio/index.html")
+    z.write(root / "README.md", "krish_dara_ai_studio/README.md")
+
+print("Created prototype package:", zip_path)
+print("Created standalone website:", root / "index.html")
