@@ -6,104 +6,174 @@
 <title>KRISH DARA AI Studio</title>
 <style>
 :root{--bg:#080d19;--line:#263652;--gold:#e7c477;--muted:#9baac2;--white:#f4f6fb}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -15%,#1b3156 0,transparent 42%),var(--bg);color:var(--white);font:14px/1.5 Inter,system-ui,sans-serif}
-button,input,textarea,select{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
-.sidebar{background:#0a1221;border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:22px}
-.brand{padding:5px 10px 18px;border-bottom:1px solid var(--line)}.brand strong{font-size:18px;letter-spacing:1.5px}.brand span{display:block;color:var(--gold);font-size:10px;letter-spacing:2.6px;margin-top:4px}
-.nav{display:grid;gap:6px}.nav button{border:0;color:#b8c5d9;background:transparent;text-align:left;padding:11px 12px;border-radius:9px}
-.nav button.active{background:#1a2a46;color:#fff;box-shadow:inset 2px 0 var(--gold)}
-.sidebar-bottom{margin-top:auto;background:#111e34;border:1px solid var(--line);border-radius:12px;padding:13px;color:var(--muted);font-size:12px}
-main{padding:26px clamp(16px,3vw,42px);max-width:1400px;width:100%;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}.eyebrow{color:var(--gold);font-size:10px;letter-spacing:2px}.top h1{font-size:26px;margin:4px 0 0}.pill{border:1px solid #39506e;color:#c9d7eb;border-radius:99px;padding:7px 11px;font-size:11px}
-.view{display:none}.view.active{display:block}.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.card{background:linear-gradient(145deg,rgba(20,33,58,.96),rgba(13,23,41,.96));border:1px solid var(--line);border-radius:15px;padding:19px}.card h2{font-size:16px;margin:0 0 4px}.sub{color:var(--muted);font-size:12px;margin:0 0 15px}
-.field{margin:12px 0}.field label{display:block;color:#c8d3e4;font-size:12px;margin-bottom:6px}.field input,.field textarea,.field select{width:100%;background:#0a1426;border:1px solid #2b3e5b;border-radius:9px;color:white;padding:10px;outline:none}.field textarea{min-height:95px}
-.row{display:flex;gap:10px}.row>*{flex:1}.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mode{background:#0b1629;border:1px solid #2b3d59;color:#c3cfe0;padding:11px;border-radius:9px;text-align:center}.mode.selected{border-color:var(--gold);background:#2b2a27;color:#fff}
-.btn{border:0;border-radius:9px;padding:11px 14px;font-weight:650}.primary{background:linear-gradient(100deg,#d8b66d,#f0d99e);color:#17130a}.secondary{background:#1b2a44;color:#e4ebf6;border:1px solid #334967}.full{width:100%;margin-top:9px}
-.preview{min-height:340px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(145deg,#142b4b,#10192c 55%,#382e28);border-radius:11px;border:1px solid #344967;overflow:hidden;padding:18px}.preview img,.preview video{max-width:100%;max-height:320px;border-radius:8px}.status{color:var(--gold);font-size:11px;margin-top:10px}
-.scene-item{background:#0b1629;border:1px solid #2b3d59;padding:10px;border-radius:9px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
-.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:16px}.g-card{background:#0b1629;border:1px solid var(--line);border-radius:11px;overflow:hidden;padding:10px}.g-card img{width:100%;height:180px;object-fit:cover;border-radius:7px}.g-meta{font-size:11px;color:var(--muted);margin-top:7px}
-@media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{display:none}.layout{grid-template-columns:1fr}}
+*{box-sizing:border-box}body{margin:0;background:#080d19;color:#f4f6fb;font:14px/1.5 system-ui,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+.sidebar{background:#0a1221;border-right:1px solid #263652;padding:20px 14px;display:flex;flex-direction:column;gap:18px}
+.brand strong{font-size:18px;letter-spacing:1.5px}.brand span{display:block;color:#e7c477;font-size:10px;letter-spacing:2px}
+.nav{display:grid;gap:6px}.nav button{border:0;color:#b8c5d9;background:transparent;text-align:left;padding:11px;border-radius:8px}
+.nav button.active{background:#1a2a46;color:#fff;border-left:3px solid #e7c477}
+main{padding:24px;max-width:1300px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.view{display:none}.view.active{display:block}.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+.card{background:#101a2d;border:1px solid #263652;border-radius:14px;padding:18px}
+.field{margin:12px 0}.field label{display:block;color:#c8d3e4;font-size:12px;margin-bottom:5px}
+.field input,.field textarea,.field select{width:100%;background:#0a1426;border:1px solid #2b3e5b;border-radius:8px;color:#fff;padding:10px}
+.row{display:flex;gap:10px}.row>*{flex:1}.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mode{background:#0b1629;border:1px solid #2b3d59;color:#c3cfe0;padding:12px;border-radius:8px;text-align:center}
+.mode.selected{border-color:#e7c477;background:#2b2a27;color:#fff}
+.btn{border:0;border-radius:8px;padding:12px;font-weight:700}.primary{background:#e7c477;color:#17130a}.secondary{background:#1b2a44;color:#fff;border:1px solid #334967}.full{width:100%;margin-top:10px}
+.preview{min-height:320px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:#0b1629;border-radius:10px;border:1px solid #344967;padding:16px}
+.preview img,.preview video{max-width:100%;max-height:300px;border-radius:8px}.status{color:#e7c477;font-size:11px;margin-top:8px}
+.scene-item{background:#0b1629;border:1px solid #2b3d59;padding:10px;border-radius:8px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:14px}.g-card{background:#0b1629;border:1px solid #263652;border-radius:10px;padding:10px}.g-card img{width:100%;height:160px;object-fit:cover;border-radius:6px}
+@media(max-width:850px){.app{grid-template-columns:1fr}.layout{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="app">
 <aside class="sidebar">
-  <div class="brand"><strong>KRISH DARA AI</strong><span>UNIFIED CREATIVE STUDIO</span></div>
-  <nav class="nav" id="mainNav">
-    <button class="active" data-view="studio">✦ AI Studio (NightCafe)</button>
-    <button data-view="slides">🎬 Slide Video (Synthesia)</button>
-    <button data-view="profile">👤 @KrishDara Gallery</button>
+  <div class="brand"><strong>KRISH DARA AI</strong><span>CREATIVE STUDIO</span></div>
+  <nav class="nav">
+    <button type="button" id="tab-studio" class="active" onclick="openTab('studio')">✦ AI Studio</button>
+    <button type="button" id="tab-slides" onclick="openTab('slides')">🎬 Slide Video</button>
+    <button type="button" id="tab-profile" onclick="openTab('profile')">👤 @KrishDara Gallery</button>
   </nav>
-  <div class="sidebar-bottom"><strong>Cloudflare Workers AI + D1</strong><br>Database Connected (Free Tier)</div>
 </aside>
 <main>
-  <div class="top"><div><div class="eyebrow">SYNTHESIA + NIGHTCAFE ENGINE</div><h1>KRISH DARA AI Studio</h1></div><span class="pill">D1 DATABASE · LIVE</span></div>
+  <div class="top"><h1>KRISH DARA AI Studio</h1><span>D1 + WORKERS AI</span></div>
 
-  <!-- TAB 1: NIGHTCAFE AI STUDIO -->
   <section class="view active" id="view-studio">
     <div class="layout">
       <div class="card">
-        <h2>Create & Remix Scene</h2><p class="sub">Saves automatically to your D1 Creations gallery.</p>
+        <h2>Create & Remix</h2>
         <div class="modes">
-          <button type="button" class="mode selected" data-mode="text-to-video"><b>🎬</b>Text to Video</button>
-          <button type="button" class="mode" data-mode="image"><b>🖼️</b>Text to Image</button>
+          <button type="button" id="m-video" class="mode selected" onclick="pickMode('text-to-video')">🎬 Text to Video</button>
+          <button type="button" id="m-image" class="mode" onclick="pickMode('image')">🖼️ Text to Image</button>
         </div>
-        <div class="field"><label>Prompt</label><textarea id="prompt" placeholder="Golden Temple in Amritsar glowing at sunrise, 8k..."></textarea></div>
+        <div class="field"><label>Prompt</label><textarea id="prompt" rows="3" placeholder="Golden Temple in Amritsar at sunrise, 8k..."></textarea></div>
         <div class="row">
-          <div class="field"><label>Negative Prompt</label><input id="negPrompt" placeholder="blurry, watermark, low quality"></div>
-          <div class="field"><label>Seed (Optional)</label><input id="seedInput" type="number" placeholder="Random"></div>
+          <div class="field"><label>Negative Prompt</label><input id="negPrompt" placeholder="blurry, watermark"></div>
+          <div class="field"><label>Seed</label><input id="seedInput" type="number" placeholder="Random"></div>
         </div>
         <div class="row">
           <div class="field"><label>Aspect Ratio</label><select id="ratio"><option value="9:16">9:16 Shorts</option><option value="16:9">16:9 Landscape</option><option value="1:1">1:1 Square</option></select></div>
-          <div class="field"><label>Visibility</label><select id="isPublished"><option value="1">Public (@KrishDara)</option><option value="0">Private Studio</option></select></div>
+          <div class="field"><label>Visibility</label><select id="isPublished"><option value="1">Public</option><option value="0">Private</option></select></div>
         </div>
-        <button type="button" class="btn primary full" id="generateBtn">✦ Generate & Save to Gallery</button>
+        <button type="button" class="btn primary full" id="generateBtn" onclick="runGenerate()">✦ Generate as</button>
       </div>
       <div class="card">
-        <h2>Live Preview</h2><p class="sub">Saved in D1 with reproducible seed.</p>
-        <div class="preview" id="previewBox"><h3>Ready to create</h3><p>Enter a prompt and click Generate.</p><div class="status">IDLE</div></div>
-        <a id="downloadBtn" class="btn secondary full" style="display:none;text-align:center;text-decoration:none">⬇ Download Creation</a>
+        <h2>Live Preview</h2>
+        <div class="preview" id="previewBox"><h3>Ready</h3><p>Click Generate as to start.</p><div class="status">IDLE</div></div>
+        <a id="downloadBtn" class="btn secondary full" style="display:none;text-align:center;text-decoration:none">⬇ Download</a>
       </div>
     </div>
   </section>
 
-  <!-- TAB 2: SYNTHESIA SLIDE VIDEO STUDIO -->
   <section class="view" id="view-slides">
     <div class="layout">
       <div class="card">
-        <h2>Slide-by-Slide Video Project</h2><p class="sub">Multi-scene presenter script, 1-click translation & D1 versioning.</p>
-        <div class="field"><label>Project Title</label><input id="videoTitle" value="5 Most Beautiful Gurudwaras in India"></div>
+        <h2>Slide Video Project</h2>
+        <div class="field"><label>Title</label><input id="videoTitle" value="5 Most Beautiful Gurudwaras"></div>
         <div id="sceneList"></div>
-        <div class="row">
-          <input id="newSceneText" placeholder="Write narration script for new slide...">
-          <button type="button" class="btn secondary" id="addSceneBtn">+ Add Slide</button>
-        </div>
+        <div class="row"><input id="newSceneText" placeholder="Slide script..."><button type="button" class="btn secondary" onclick="addSlide()">+ Add Slide</button></div>
         <div class="row" style="margin-top:10px">
-          <select id="targetLang"><option value="Hindi">Translate to Hindi</option><option value="Spanish">Translate to Spanish</option><option value="Punjabi">Translate to Punjabi</option><option value="German">Translate to German</option></select>
-          <button type="button" class="btn secondary" id="translateBtn">🌐 Translate Slides</button>
+          <select id="targetLang"><option value="Hindi">Hindi</option><option value="Punjabi">Punjabi</option><option value="Spanish">Spanish</option></select>
+          <button type="button" class="btn secondary" onclick="translateSlides()">🌐 Translate</button>
         </div>
-        <button type="button" class="btn primary full" id="saveVideoBtn">💾 Save Project & Get Share Link</button>
+        <button type="button" class="btn primary full" onclick="saveSlides()">💾 Save Project</button>
         <div id="videoSaveStatus" class="status"></div>
       </div>
       <div class="card">
-        <h2>Slide Presenter Preview</h2><p class="sub">Synthesia-style avatar + voiceover playback.</p>
-        <div class="preview" id="slidePreview"><h3>Click "Play All Slides" to preview narration</h3></div>
-        <button type="button" class="btn secondary full" id="playSlidesBtn">▶ Play All Slides with Voice</button>
+        <h2>Slide Preview</h2>
+        <div class="preview" id="slidePreview"><h3>Click Play All Slides</h3></div>
+        <button type="button" class="btn secondary full" onclick="playSlides()">▶ Play All Slides</button>
       </div>
     </div>
   </section>
 
-  <!-- TAB 3: @KRISHDARA PROFILE & GALLERY -->
   <section class="view" id="view-profile">
     <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <div><h2 id="profName">@KrishDara</h2><p class="sub" id="profStats">Loading creator stats from D1...</p></div>
-        <button type="button" class="btn secondary" id="refreshGalleryBtn">↻ Refresh Gallery</button>
-      </div>
+      <h2>@KrishDara Gallery</h2><p id="profStats"></p>
       <div class="gallery-grid" id="galleryGrid"></div>
     </div>
   </section>
 </main>
 </div>
-<script src="/app.js"></script>
-</body>
-</html>
+<script>
+var mode = "text-to-video";
+var slides = [{ script_text: "Welcome to Krish Dara AI Studio." }];
+
+function openTab(name) {
+  ["studio", "slides", "profile"].forEach(function(t) {
+    document.getElementById("tab-" + t).className = (t === name) ? "active" : "";
+    document.getElementById("view-" + t).className = (t === name) ? "view active" : "view";
+  });
+  if (name === "slides") drawSlides();
+  if (name === "profile") loadGallery();
+}
+
+function pickMode(m) {
+  mode = m;
+  document.getElementById("m-video").className = (m === "text-to-video") ? "mode selected" : "mode";
+  document.getElementById("m-image").className = (m === "image") ? "mode selected" : "mode";
+}
+
+function postApi(url, data) {
+  return fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+}
+
+function makeVideo(img, ratio) {
+  return new Promise(function(resolve) {
+    var c = document.createElement("canvas");
+    c.width = (ratio === "16:9") ? 1280 : 720;
+    c.height = (ratio === "9:16") ? 1280 : 720;
+    var ctx = c.getContext("2d");
+    var rec = new MediaRecorder(c.captureStream(30), { mimeType: "video/webm" });
+    var chunks = [];
+    rec.ondataavailable = function(e) { if (e.data.size > 0) chunks.push(e.data); };
+    rec.onstop = function() { resolve(new Blob(chunks, { type: "video/webm" })); };
+    rec.start();
+    var f = 0;
+    var t = setInterval(function() {
+      var s = 1 + (f / 150) * 0.16;
+      var w = c.width * s, h = c.height * s;
+      ctx.drawImage(img, (c.width - w) / 2, (c.height - h) / 2, w, h);
+      if (++f >= 150) { clearInterval(t); rec.stop(); }
+    }, 33);
+  });
+}
+
+async function runGenerate() {
+  var prompt = document.getElementById("prompt").value.trim();
+  if (!prompt) { alert("Enter a prompt!"); return; }
+  var btn = document.getElementById("generateBtn");
+  var box = document.getElementById("previewBox");
+  var dl = document.getElementById("downloadBtn");
+  btn.disabled = true; btn.textContent = "⏳ Generating..."; dl.style.display = "none";
+  box.innerHTML = "<h3>Generating...</h3><div class='status'>WORKING</div>";
+  try {
+    var res = await postApi("/api/generate", {
+      prompt: prompt,
+      negative_prompt: document.getElementById("negPrompt").value,
+      seed: document.getElementById("seedInput").value,
+      media_type: mode,
+      is_published: document.getElementById("isPublished").value === "1"
+    });
+    if (!res.ok) throw new Error("Error " + res.status);
+    var url = URL.createObjectURL(await res.blob());
+    if (mode === "image") {
+      box.innerHTML = "<img src='" + url + "'><div class='status'>DONE</div>";
+      dl.href = url; dl.download = "krish-dara.jpg"; dl.style.display = "block";
+    } else {
+      var img = new Image(); img.src = url;
+      await new Promise(function(r) { img.onload = r; });
+      var vUrl = URL.createObjectURL(await makeVideo(img, document.getElementById("ratio").value));
+      box.innerHTML = "<video src='" + vUrl + "' controls autoplay loop muted playsinline></video><div class='status'>VIDEO DONE</div>";
+      dl.href = vUrl; dl.download = "krish-dara.webm"; dl.style.display = "block";
+    }
+  } catch (e) {
+    box.innerHTML = "<h3>Failed</h3><p>" + e.message + "</p>";
+  }
+  btn.disabled = false; btn.textContent = "✦ Generate as";
+}
+
+function drawSlides() {
