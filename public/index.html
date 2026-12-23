@@ -32,16 +32,16 @@ main{padding:26px clamp(16px,3vw,42px);max-width:1600px;width:100%;margin:auto}.
 </aside>
 <main>
   <div class="top">
-    <div><div class="eyebrow">Your imagination, one studio</div><h1>AI Creation Studio</h1><p>Generate AI visuals, animated motion video clips, and narration.</p></div>
+    <div><div class="eyebrow">Your imagination, one studio</div><h1>AI Creation Studio</h1><p>Text-to-Video Motion, Text-to-Image, and AI Voiceover.</p></div>
     <span class="pill">LIVE · WORKERS AI CONNECTED</span>
   </div>
   <div class="layout">
     <div class="card">
-      <h2>Create a scene</h2><p class="sub">Describe one scene at a time for best results.</p>
+      <h2>Create a scene</h2><p class="sub">Choose Text-to-Video or Text-to-Image below.</p>
       <div class="field"><label>Creation mode</label><div class="modes" id="modes">
-        <button type="button" class="mode selected" data-mode="motion"><b>✧</b>AI Motion Clip</button>
-        <button type="button" class="mode" data-mode="image"><b>▣</b>AI Image</button>
-        <button type="button" class="mode" data-mode="voice"><b>♫</b>Voiceover</button>
+        <button type="button" class="mode selected" data-mode="video"><b>🎬</b>Text to Video</button>
+        <button type="button" class="mode" data-mode="image"><b>🖼️</b>Text to Image</button>
+        <button type="button" class="mode" data-mode="voice"><b>♫</b>Text to Voice</button>
       </div></div>
       <div class="field"><label>Describe your scene (1 scene per generation)</label><textarea id="prompt" placeholder="Example: Golden Temple in Amritsar glowing at golden sunrise, calm water reflection, 8k..."></textarea></div>
       <div class="row">
@@ -58,7 +58,7 @@ main{padding:26px clamp(16px,3vw,42px);max-width:1600px;width:100%;margin:auto}.
         </select></div>
       </div>
       <button type="button" class="btn primary full" id="generateBtn">✦ Generate Now</button>
-      <div class="note">Tip: Generate one scene at a time (e.g., Golden Temple first, then Hemkund Sahib). AI Motion Clip renders a real 5-second animated video clip ready to download!</div>
+      <div class="note">Free Tier Engine: Text-to-Video renders an AI visual and animates smooth camera motion into a downloadable .webm video clip.</div>
     </div>
     <div class="card">
       <h2>Live project preview</h2><p class="sub">Your AI canvas and download area.</p>
@@ -74,7 +74,7 @@ main{padding:26px clamp(16px,3vw,42px);max-width:1600px;width:100%;margin:auto}.
 </main>
 </div>
 <script>
-let selectedMode = "motion";
+let selectedMode = "video";
 document.querySelectorAll(".mode").forEach(btn => {
   btn.onclick = () => {
     document.querySelectorAll(".mode").forEach(b => b.classList.remove("selected"));
@@ -97,7 +97,7 @@ function renderMotionVideo(img, ratio) {
     recorder.start();
 
     let frame = 0;
-    const totalFrames = 150; // 5 seconds at 30fps
+    const totalFrames = 150;
     const timer = setInterval(() => {
       const progress = frame / totalFrames;
       const scale = 1 + progress * 0.16;
