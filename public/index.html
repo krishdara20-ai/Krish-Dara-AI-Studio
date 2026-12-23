@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>KRISH DARA AI Studio</title>
 <style>
-:root{--bg:#080d19;--panel:#101a2d;--line:#263652;--gold:#e7c477;--muted:#9baac2;--white:#f4f6fb;--blue:#78a8ff}
+:root{--bg:#080d19;--panel:#101a2d;--line:#263652;--gold:#e7c477;--muted:#9baac2;--white:#f4f6fb}
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(ellipse at 75% -15%,#1b3156 0,transparent 42%),var(--bg);color:var(--white);font:14px/1.5 Inter,system-ui,sans-serif}
 button,textarea,select{font:inherit}
@@ -120,6 +120,16 @@ document.querySelectorAll(".mode").forEach(btn => {
   };
 });
 
+function showMsg(symbol, title, desc, status) {
+  const box = document.getElementById("previewBox");
+  box.replaceChildren();
+  const s = document.createElement("div"); s.className = "symbol"; s.textContent = symbol;
+  const h = document.createElement("h3"); h.textContent = title;
+  const p = document.createElement("p"); p.textContent = desc;
+  const st = document.createElement("div"); st.className = "status"; st.textContent = status;
+  box.append(s, h, p, st);
+}
+
 function renderMotionVideo(img, ratio) {
   return new Promise((resolve) => {
     const canvas = document.createElement("canvas");
@@ -171,18 +181,7 @@ document.getElementById("generateBtn").onclick = async () => {
   btn.disabled = true;
   btn.textContent = "⏳ Generating with AI...";
   dlBtn.style.display = "none";
-  preview.innerHTML = '<div class="symbol">✦</div><h3>Generating your AI scene...</h3><p>Cloudflare Workers AI is rendering your prompt. Takes 5-10 seconds.</p><div class="status">PROCESSING</div>';
+  showMsg("✦", "Generating your AI scene...", "Cloudflare Workers AI is rendering your prompt. Takes 5-10 seconds.", "PROCESSING");
 
   if (selectedMode === "voice") {
     speechSynthesis.speak(new SpeechSynthesisUtterance(promptText));
-    preview.innerHTML = '<div class="symbol">♫</div><h3>Playing AI Voiceover</h3><p>' + promptText + '</p><div class="status">AUDIO PLAYING</div>';
-    btn.disabled = false;
-    btn.textContent = "✦ Generate Now";
-    return;
-  }
-
-  try {
-    const fullPrompt = promptText + ", " + styleText;
-    const res = await fetch("/api/generate", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
