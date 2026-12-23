@@ -5,17 +5,54 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>KRISH DARA AI Studio</title>
 <style>
-:root{--bg:#080d19;--panel:#101a2d;--panel2:#14213a;--line:#263652;--gold:#e7c477;--muted:#9baac2;--white:#f4f6fb;--blue:#78a8ff}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -15%,#1b3156 0,transparent 42%),var(--bg);color:var(--white);font:14px/1.5 Inter,system-ui,Segoe UI,sans-serif}
-button,input,textarea,select{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+:root{--bg:#080d19;--panel:#101a2d;--line:#263652;--gold:#e7c477;--muted:#9baac2;--white:#f4f6fb;--blue:#78a8ff}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 75% -15%,#1b3156 0,transparent 42%),var(--bg);color:var(--white);font:14px/1.5 Inter,system-ui,sans-serif}
+button,textarea,select{font:inherit}
+button{cursor:pointer}
+.app{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
 .sidebar{background:#0a1221;border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:22px}
-.brand{padding:5px 10px 18px;border-bottom:1px solid var(--line)}.brand strong{font-size:18px;letter-spacing:1.5px}.brand span{display:block;color:var(--gold);font-size:10px;letter-spacing:2.6px;margin-top:4px}
-.nav-label{font-size:10px;color:#71819b;letter-spacing:1.5px;padding:0 10px;margin-bottom:6px}.nav{display:grid;gap:5px}.nav button{border:0;color:#b8c5d9;background:transparent;text-align:left;padding:11px 12px;border-radius:9px}.nav button:hover,.nav button.active{background:#1a2a46;color:white}.nav button.active{box-shadow:inset 2px 0 var(--gold)}.nav .ico{display:inline-block;width:25px;color:var(--gold)}
+.brand{padding:5px 10px 18px;border-bottom:1px solid var(--line)}
+.brand strong{font-size:18px;letter-spacing:1.5px}
+.brand span{display:block;color:var(--gold);font-size:10px;letter-spacing:2.6px;margin-top:4px}
+.nav-label{font-size:10px;color:#71819b;letter-spacing:1.5px;padding:0 10px;margin-bottom:6px}
+.nav{display:grid;gap:5px}
+.nav button{border:0;color:#b8c5d9;background:transparent;text-align:left;padding:11px 12px;border-radius:9px}
+.nav button.active{background:#1a2a46;color:white;box-shadow:inset 2px 0 var(--gold)}
+.nav .ico{display:inline-block;width:25px;color:var(--gold)}
 .sidebar-bottom{margin-top:auto;background:#111e34;border:1px solid var(--line);border-radius:12px;padding:13px;color:var(--muted);font-size:12px}
-main{padding:26px clamp(16px,3vw,42px);max-width:1600px;width:100%;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:26px}.eyebrow{color:var(--gold);font-size:10px;letter-spacing:2px;text-transform:uppercase}.top h1{font-size:27px;margin:4px 0 0}.top p{color:var(--muted);margin:3px 0}.pill{border:1px solid #39506e;color:#c9d7eb;border-radius:99px;padding:7px 11px;font-size:11px;white-space:nowrap}
-.layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:18px}.card{background:linear-gradient(145deg,rgba(20,33,58,.96),rgba(13,23,41,.96));border:1px solid var(--line);border-radius:15px;padding:19px;box-shadow:0 12px 35px #0002}.card h2{font-size:16px;margin:0 0 4px}.sub{color:var(--muted);font-size:12px;margin:0 0 17px}.field{margin:14px 0}.field label{display:block;color:#c8d3e4;font-size:12px;margin-bottom:7px}.field textarea,.field input[type=text],.field select{width:100%;background:#0a1426;border:1px solid #2b3e5b;border-radius:9px;color:white;padding:11px;outline:none}.field textarea{min-height:110px;resize:vertical}.field textarea:focus,.field input:focus,.field select:focus{border-color:var(--blue)}.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mode{background:#0b1629;border:1px solid #2b3d59;color:#c3cfe0;padding:10px 7px;border-radius:9px;text-align:center;font-size:11px}.mode.selected{border-color:var(--gold);background:#2b2a27;color:#fff}.mode b{display:block;font-size:17px;margin-bottom:4px}.btn{border:0;border-radius:9px;padding:11px 15px;font-weight:650}.primary{background:linear-gradient(100deg,#d8b66d,#f0d99e);color:#17130a}.secondary{background:#1b2a44;color:#e4ebf6;border:1px solid #334967}.full{width:100%;margin-top:9px}
-.preview{min-height:360px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(145deg,#142b4b,#10192c 55%,#382e28);border-radius:11px;border:1px solid #344967;overflow:hidden;position:relative;padding:18px}.preview img,.preview video{max-width:100%;max-height:340px;border-radius:8px;box-shadow:0 8px 25px #0006}.preview .symbol{font-size:43px;color:var(--gold)}.preview h3{margin:8px 0 3px}.preview p{color:#b8c7dc;max-width:330px;font-size:12px}.status{color:var(--gold);font-size:11px;margin-top:11px}.note{border-left:3px solid var(--gold);padding:10px 12px;background:#191d26;color:#c5cfdd;border-radius:0 8px 8px 0;font-size:11px;margin-top:14px}
-@media(max-width:950px){.app{grid-template-columns:1fr}.sidebar{display:none}.layout{grid-template-columns:1fr}}
+main{padding:26px clamp(16px,3vw,42px);max-width:1500px;width:100%;margin:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:26px}
+.eyebrow{color:var(--gold);font-size:10px;letter-spacing:2px;text-transform:uppercase}
+.top h1{font-size:27px;margin:4px 0 0}
+.top p{color:var(--muted);margin:3px 0}
+.pill{border:1px solid #39506e;color:#c9d7eb;border-radius:99px;padding:7px 11px;font-size:11px}
+.layout{display:grid;grid-template-columns:1.1fr 0.9fr;gap:18px}
+.card{background:linear-gradient(145deg,rgba(20,33,58,.96),rgba(13,23,41,.96));border:1px solid var(--line);border-radius:15px;padding:19px}
+.card h2{font-size:16px;margin:0 0 4px}
+.sub{color:var(--muted);font-size:12px;margin:0 0 17px}
+.field{margin:14px 0}
+.field label{display:block;color:#c8d3e4;font-size:12px;margin-bottom:7px}
+.field textarea,.field select{width:100%;background:#0a1426;border:1px solid #2b3e5b;border-radius:9px;color:white;padding:11px;outline:none}
+.field textarea{min-height:110px;resize:vertical}
+.row{display:flex;gap:10px}
+.row>*{flex:1}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mode{background:#0b1629;border:1px solid #2b3d59;color:#c3cfe0;padding:10px 7px;border-radius:9px;text-align:center;font-size:11px}
+.mode.selected{border-color:var(--gold);background:#2b2a27;color:#fff}
+.mode b{display:block;font-size:17px;margin-bottom:4px}
+.btn{border:0;border-radius:9px;padding:12px 15px;font-weight:650}
+.primary{background:linear-gradient(100deg,#d8b66d,#f0d99e);color:#17130a}
+.secondary{background:#1b2a44;color:#e4ebf6;border:1px solid #334967}
+.full{width:100%;margin-top:9px}
+.preview{min-height:360px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(145deg,#142b4b,#10192c 55%,#382e28);border-radius:11px;border:1px solid #344967;overflow:hidden;padding:18px}
+.preview img,.preview video{max-width:100%;max-height:340px;border-radius:8px}
+.preview .symbol{font-size:43px;color:var(--gold)}
+.preview h3{margin:8px 0 3px}
+.preview p{color:#b8c7dc;max-width:330px;font-size:12px}
+.status{color:var(--gold);font-size:11px;margin-top:11px}
+.note{border-left:3px solid var(--gold);padding:10px 12px;background:#191d26;color:#c5cfdd;border-radius:0 8px 8px 0;font-size:11px;margin-top:14px}
+@media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{display:none}.layout{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -66,9 +103,9 @@ main{padding:26px clamp(16px,3vw,42px);max-width:1600px;width:100%;margin:auto}.
         <div class="symbol">✧</div>
         <h3>Ready to create</h3>
         <p>Type a prompt on the left and click <b>Generate Now</b>.</p>
-        <div class="status" id="statusText">IDLE</div>
+        <div class="status">IDLE</div>
       </div>
-      <a id="downloadBtn" class="btn secondary full" style="display:none;text-align:center;text-decoration:none" download="krish-dara-ai.webm">⬇ Download Creation</a>
+      <a id="downloadBtn" class="btn secondary full" style="display:none;text-align:center;text-decoration:none" download="krish-dara-video.webm">⬇ Download Creation</a>
     </div>
   </div>
 </main>
@@ -111,9 +148,7 @@ function renderMotionVideo(img, ratio) {
         drawW = canvas.width * scale;
         drawH = drawW / imgRatio;
       }
-      const x = (canvas.width - drawW) / 2;
-      const y = (canvas.height - drawH) / 2;
-      ctx.drawImage(img, x, y, drawW, drawH);
+      ctx.drawImage(img, (canvas.width - drawW) / 2, (canvas.height - drawH) / 2, drawW, drawH);
       frame++;
       if (frame >= totalFrames) {
         clearInterval(timer);
@@ -136,8 +171,18 @@ document.getElementById("generateBtn").onclick = async () => {
   btn.disabled = true;
   btn.textContent = "⏳ Generating with AI...";
   dlBtn.style.display = "none";
-  preview.innerHTML = `<div class="symbol">✦</div><h3>Generating your AI scene...</h3><p>Cloudflare Workers AI is rendering your prompt. Takes 5–10 seconds.</p><div class="status">PROCESSING</div>`;
+  preview.innerHTML = '<div class="symbol">✦</div><h3>Generating your AI scene...</h3><p>Cloudflare Workers AI is rendering your prompt. Takes 5-10 seconds.</p><div class="status">PROCESSING</div>';
 
   if (selectedMode === "voice") {
-    const utter = new SpeechSynthesisUtterance(promptText);
-    speechSynthesis.speak(utter);
+    speechSynthesis.speak(new SpeechSynthesisUtterance(promptText));
+    preview.innerHTML = '<div class="symbol">♫</div><h3>Playing AI Voiceover</h3><p>' + promptText + '</p><div class="status">AUDIO PLAYING</div>';
+    btn.disabled = false;
+    btn.textContent = "✦ Generate Now";
+    return;
+  }
+
+  try {
+    const fullPrompt = promptText + ", " + styleText;
+    const res = await fetch("/api/generate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
