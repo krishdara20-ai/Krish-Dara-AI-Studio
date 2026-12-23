@@ -8,5 +8,12 @@
   },
   "ai": {
     "binding": "AI"
-  }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "krish_dara-db",
+      "database_id": "905bc8f5-cedf-4527-951f-b2d43e0b3ccd"
+    }
+  ]
 }
