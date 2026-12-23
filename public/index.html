@@ -119,7 +119,6 @@ document.querySelectorAll(".mode").forEach(btn => {
     selectedMode = btn.dataset.mode;
   };
 });
-
 function showMsg(symbol, title, desc, status) {
   const box = document.getElementById("previewBox");
   box.replaceChildren();
@@ -129,7 +128,6 @@ function showMsg(symbol, title, desc, status) {
   const st = document.createElement("div"); st.className = "status"; st.textContent = status;
   box.append(s, h, p, st);
 }
-
 function renderMotionVideo(img, ratio) {
   return new Promise((resolve) => {
     const canvas = document.createElement("canvas");
@@ -142,7 +140,6 @@ function renderMotionVideo(img, ratio) {
     recorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
     recorder.onstop = () => resolve(new Blob(chunks, { type: "video/webm" }));
     recorder.start();
-
     let frame = 0;
     const totalFrames = 150;
     const timer = setInterval(() => {
@@ -167,21 +164,17 @@ function renderMotionVideo(img, ratio) {
     }, 1000 / 30);
   });
 }
-
 document.getElementById("generateBtn").onclick = async () => {
   const promptText = document.getElementById("prompt").value.trim();
   const styleText = document.getElementById("style").value;
   const ratio = document.getElementById("ratio").value;
   if (!promptText) return alert("Please enter a prompt first!");
-
   const btn = document.getElementById("generateBtn");
   const preview = document.getElementById("previewBox");
   const dlBtn = document.getElementById("downloadBtn");
-
   btn.disabled = true;
   btn.textContent = "⏳ Generating with AI...";
   dlBtn.style.display = "none";
   showMsg("✦", "Generating your AI scene...", "Cloudflare Workers AI is rendering your prompt. Takes 5-10 seconds.", "PROCESSING");
-
   if (selectedMode === "voice") {
     speechSynthesis.speak(new SpeechSynthesisUtterance(promptText));
