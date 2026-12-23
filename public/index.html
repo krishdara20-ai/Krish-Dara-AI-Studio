@@ -14,9 +14,7 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}.app{display:gri
 .sidebar-bottom{margin-top:auto;background:#111e34;border:1px solid var(--line);border-radius:12px;padding:13px;color:var(--muted);font-size:12px}
 main{padding:26px clamp(16px,3vw,42px);max-width:1600px;width:100%;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:26px}.eyebrow{color:var(--gold);font-size:10px;letter-spacing:2px;text-transform:uppercase}.top h1{font-size:27px;margin:4px 0 0}.top p{color:var(--muted);margin:3px 0}.pill{border:1px solid #39506e;color:#c9d7eb;border-radius:99px;padding:7px 11px;font-size:11px;white-space:nowrap}
 .layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:18px}.card{background:linear-gradient(145deg,rgba(20,33,58,.96),rgba(13,23,41,.96));border:1px solid var(--line);border-radius:15px;padding:19px;box-shadow:0 12px 35px #0002}.card h2{font-size:16px;margin:0 0 4px}.sub{color:var(--muted);font-size:12px;margin:0 0 17px}.field{margin:14px 0}.field label{display:block;color:#c8d3e4;font-size:12px;margin-bottom:7px}.field textarea,.field input[type=text],.field select{width:100%;background:#0a1426;border:1px solid #2b3e5b;border-radius:9px;color:white;padding:11px;outline:none}.field textarea{min-height:110px;resize:vertical}.field textarea:focus,.field input:focus,.field select:focus{border-color:var(--blue)}.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mode{background:#0b1629;border:1px solid #2b3d59;color:#c3cfe0;padding:10px 7px;border-radius:9px;text-align:center;font-size:11px}.mode.selected{border-color:var(--gold);background:#2b2a27;color:#fff}.mode b{display:block;font-size:17px;margin-bottom:4px}.btn{border:0;border-radius:9px;padding:11px 15px;font-weight:650}.primary{background:linear-gradient(100deg,#d8b66d,#f0d99e);color:#17130a}.secondary{background:#1b2a44;color:#e4ebf6;border:1px solid #334967}.full{width:100%;margin-top:9px}
-.preview{min-height:360px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(145deg,#142b4b,#10192c 55%,#382e28);border-radius:11px;border:1px solid #344967;overflow:hidden;position:relative;padding:18px}.preview img,.preview video{max-width:100%;max-height:320px;border-radius:8px;box-shadow:0 8px 25px #0006}.preview .symbol{font-size:43px;color:var(--gold)}.preview h3{margin:8px 0 3px}.preview p{color:#b8c7dc;max-width:330px;font-size:12px}.status{color:var(--gold);font-size:11px;margin-top:11px}.note{border-left:3px solid var(--gold);padding:10px 12px;background:#191d26;color:#c5cfdd;border-radius:0 8px 8px 0;font-size:11px;margin-top:14px}
-@keyframes kenburns{0%{transform:scale(1) translate(0,0)}100%{transform:scale(1.12) translate(-2%,-2%)}}
-.animate-motion{animation:kenburns 6s ease-in-out infinite alternate}
+.preview{min-height:360px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(145deg,#142b4b,#10192c 55%,#382e28);border-radius:11px;border:1px solid #344967;overflow:hidden;position:relative;padding:18px}.preview img,.preview video{max-width:100%;max-height:340px;border-radius:8px;box-shadow:0 8px 25px #0006}.preview .symbol{font-size:43px;color:var(--gold)}.preview h3{margin:8px 0 3px}.preview p{color:#b8c7dc;max-width:330px;font-size:12px}.status{color:var(--gold);font-size:11px;margin-top:11px}.note{border-left:3px solid var(--gold);padding:10px 12px;background:#191d26;color:#c5cfdd;border-radius:0 8px 8px 0;font-size:11px;margin-top:14px}
 @media(max-width:950px){.app{grid-template-columns:1fr}.sidebar{display:none}.layout{grid-template-columns:1fr}}
 </style>
 </head>
@@ -34,33 +32,33 @@ main{padding:26px clamp(16px,3vw,42px);max-width:1600px;width:100%;margin:auto}.
 </aside>
 <main>
   <div class="top">
-    <div><div class="eyebrow">Your imagination, one studio</div><h1>AI Creation Studio</h1><p>Generate AI visuals, animated motion scenes, and narration.</p></div>
+    <div><div class="eyebrow">Your imagination, one studio</div><h1>AI Creation Studio</h1><p>Generate AI visuals, animated motion video clips, and narration.</p></div>
     <span class="pill">LIVE · WORKERS AI CONNECTED</span>
   </div>
   <div class="layout">
     <div class="card">
-      <h2>Create a scene</h2><p class="sub">Describe your idea and generate real AI media.</p>
+      <h2>Create a scene</h2><p class="sub">Describe one scene at a time for best results.</p>
       <div class="field"><label>Creation mode</label><div class="modes" id="modes">
         <button type="button" class="mode selected" data-mode="motion"><b>✧</b>AI Motion Clip</button>
         <button type="button" class="mode" data-mode="image"><b>▣</b>AI Image</button>
         <button type="button" class="mode" data-mode="voice"><b>♫</b>Voiceover</button>
       </div></div>
-      <div class="field"><label>Describe your idea (or narration text)</label><textarea id="prompt" placeholder="Example: A glowing golden temple floating in space at sunset, cinematic 8k..."></textarea></div>
+      <div class="field"><label>Describe your scene (1 scene per generation)</label><textarea id="prompt" placeholder="Example: Golden Temple in Amritsar glowing at golden sunrise, calm water reflection, 8k..."></textarea></div>
       <div class="row">
         <div class="field"><label>Visual style</label><select id="style">
+          <option>Photorealistic cinematic, 8k, dramatic lighting</option>
           <option>Cinematic fantasy, 8k, dramatic lighting</option>
           <option>Futuristic sci-fi neon city, cybernetic</option>
-          <option>Photorealistic documentary, natural light</option>
           <option>3D Pixar-style animation, vibrant colors</option>
         </select></div>
         <div class="field"><label>Aspect ratio</label><select id="ratio">
-          <option value="16:9">16:9 Landscape</option>
           <option value="9:16">9:16 Portrait (Shorts)</option>
+          <option value="16:9">16:9 Landscape</option>
           <option value="1:1">1:1 Square</option>
         </select></div>
       </div>
       <button type="button" class="btn primary full" id="generateBtn">✦ Generate Now</button>
-      <div class="note">Powered by Cloudflare Workers AI (Free Tier). AI Motion Clip generates a high-res AI scene and animates smooth camera motion ready for download.</div>
+      <div class="note">Tip: Generate one scene at a time (e.g., Golden Temple first, then Hemkund Sahib). AI Motion Clip renders a real 5-second animated video clip ready to download!</div>
     </div>
     <div class="card">
       <h2>Live project preview</h2><p class="sub">Your AI canvas and download area.</p>
@@ -70,7 +68,7 @@ main{padding:26px clamp(16px,3vw,42px);max-width:1600px;width:100%;margin:auto}.
         <p>Type a prompt on the left and click <b>Generate Now</b>.</p>
         <div class="status" id="statusText">IDLE</div>
       </div>
-      <a id="downloadBtn" class="btn secondary full" style="display:none;text-align:center;text-decoration:none" download="krish-dara-ai.png">⬇ Download Creation</a>
+      <a id="downloadBtn" class="btn secondary full" style="display:none;text-align:center;text-decoration:none" download="krish-dara-ai.webm">⬇ Download Creation</a>
     </div>
   </div>
 </main>
@@ -85,9 +83,50 @@ document.querySelectorAll(".mode").forEach(btn => {
   };
 });
 
+function renderMotionVideo(img, ratio) {
+  return new Promise((resolve) => {
+    const canvas = document.createElement("canvas");
+    canvas.width = ratio === "9:16" ? 720 : ratio === "1:1" ? 720 : 1280;
+    canvas.height = ratio === "9:16" ? 1280 : 720;
+    const ctx = canvas.getContext("2d");
+    const stream = canvas.captureStream(30);
+    const recorder = new MediaRecorder(stream, { mimeType: "video/webm" });
+    const chunks = [];
+    recorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+    recorder.onstop = () => resolve(new Blob(chunks, { type: "video/webm" }));
+    recorder.start();
+
+    let frame = 0;
+    const totalFrames = 150; // 5 seconds at 30fps
+    const timer = setInterval(() => {
+      const progress = frame / totalFrames;
+      const scale = 1 + progress * 0.16;
+      const imgRatio = img.width / img.height;
+      const canvasRatio = canvas.width / canvas.height;
+      let drawW, drawH;
+      if (imgRatio > canvasRatio) {
+        drawH = canvas.height * scale;
+        drawW = drawH * imgRatio;
+      } else {
+        drawW = canvas.width * scale;
+        drawH = drawW / imgRatio;
+      }
+      const x = (canvas.width - drawW) / 2;
+      const y = (canvas.height - drawH) / 2;
+      ctx.drawImage(img, x, y, drawW, drawH);
+      frame++;
+      if (frame >= totalFrames) {
+        clearInterval(timer);
+        recorder.stop();
+      }
+    }, 1000 / 30);
+  });
+}
+
 document.getElementById("generateBtn").onclick = async () => {
   const promptText = document.getElementById("prompt").value.trim();
   const styleText = document.getElementById("style").value;
+  const ratio = document.getElementById("ratio").value;
   if (!promptText) return alert("Please enter a prompt first!");
 
   const btn = document.getElementById("generateBtn");
@@ -102,39 +141,3 @@ document.getElementById("generateBtn").onclick = async () => {
   if (selectedMode === "voice") {
     const utter = new SpeechSynthesisUtterance(promptText);
     speechSynthesis.speak(utter);
-    preview.innerHTML = `<div class="symbol">♫</div><h3>Playing AI Voiceover</h3><p>"${promptText}"</p><div class="status">AUDIO PLAYING</div>`;
-    btn.disabled = false;
-    btn.textContent = "✦ Generate Now";
-    return;
-  }
-
-  try {
-    const fullPrompt = `${promptText}, ${styleText}`;
-    const res = await fetch("/api/generate", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ prompt: fullPrompt })
-    });
-
-    if (!res.ok) {
-      const errData = await res.json().catch(() => ({}));
-      throw new Error(errData.error || "Server error " + res.status);
-    }
-
-    const blob = await res.blob();
-    const imgUrl = URL.createObjectURL(blob);
-    const motionClass = selectedMode === "motion" ? "animate-motion" : "";
-
-    preview.innerHTML = `<img src="${imgUrl}" class="${motionClass}" alt="AI Output"><div class="status">GENERATION COMPLETE</div>`;
-    dlBtn.href = imgUrl;
-    dlBtn.style.display = "block";
-  } catch (err) {
-    preview.innerHTML = `<div class="symbol">⚠</div><h3>Generation Failed</h3><p>${err.message}</p><div class="status">ERROR</div>`;
-  } finally {
-    btn.disabled = false;
-    btn.textContent = "✦ Generate Now";
-  }
-};
-</script>
-</body>
-</html>
