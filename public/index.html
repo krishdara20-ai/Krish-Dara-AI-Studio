@@ -1,391 +1,707 @@
+<!-- =========================================================
+     KRISH DARA AI STUDIO — CHARACTER & STRUCTURE DESIGNER
+     Paste this entire block immediately BEFORE </body>
+     Designed for the existing HTML project (vanilla JS + Three.js).
+     ========================================================= -->
 
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#071426">
-  <title>KRISH DARA AI Studio</title>
-  <style>
-    :root {
-      --bg:#071426; --panel:#0d1d33; --line:rgba(192,164,103,.2);
-      --gold:#d8b66b; --gold2:#f0d99b; --text:#eef3fb;
-      --muted:#9aabc1;
-    }
-    * { box-sizing:border-box }
-    body {
-      margin:0; background:radial-gradient(ellipse at 70% -20%,#18385a 0,transparent 42%),var(--bg);
-      color:var(--text);font:15px/1.5 system-ui,sans-serif;min-height:100vh
-    }
-    button,input,textarea,select {font:inherit}
-    button {cursor:pointer}
-    .app {min-height:100vh;display:grid;grid-template-columns:250px 1fr}
-    aside {background:#071221;border-right:1px solid var(--line);padding:24px 16px}
-    .brand {color:var(--gold2);font-weight:800;letter-spacing:2px;margin-bottom:30px}
-    .nav {display:grid;gap:8px}
-    .nav button {background:transparent;color:#b9c6d8;border:0;padding:12px;text-align:left;border-radius:10px}
-    .nav button.active,.nav button:hover {background:#d8b66b20;color:var(--gold2)}
-    main {min-width:0;padding:30px}
-    h1 {font-size:32px;margin:0 0 25px}
-    h2 {font-size:36px;line-height:1.15}
-    .page {display:none}
-    .page.active {display:block}
-    .hero,.panel,.tile {
-      border:1px solid var(--line);border-radius:18px;
-      background:linear-gradient(145deg,#132c49,#0b192c);padding:22px
-    }
-    .hero {padding:35px}
-    .eyebrow {color:var(--gold);letter-spacing:2px;font-size:11px;font-weight:800}
-    p {color:var(--muted)}
-    .btn {
-      border:1px solid var(--gold);background:linear-gradient(135deg,#e5c77f,#bd944a);
-      color:#101d2d;font-weight:800;border-radius:10px;padding:11px 16px
-    }
-    .btn.secondary {background:#10243e;color:var(--gold2)}
-    .grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
-    .tile h3 {margin-top:5px}
-    .workspace {display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
-    .field {display:grid;gap:7px;margin:15px 0}
-    .field label {font-size:12px;font-weight:700}
-    input,textarea,select {
-      width:100%;background:#081629;color:var(--text);
-      border:1px solid #2a405c;border-radius:10px;padding:12px
-    }
-    textarea {min-height:120px;resize:vertical}
-    .status {font-size:12px;color:var(--gold2);margin-top:12px}
-    .preview {
-      min-height:250px;border:1px dashed #40516a;border-radius:14px;
-      display:grid;place-items:center;padding:15px;color:var(--muted)
-    }
-    .preview img {max-width:100%;max-height:450px;border-radius:10px}
-    .gallery {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-    .creation {border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0d1c30}
-    .creation img {width:100%;aspect-ratio:4/3;object-fit:cover}
-    .creation-info {padding:12px}
-    .creation-info p {font-size:12px}
-    .scene {border:1px solid #293f5b;background:#0a192c;border-radius:12px;padding:12px;margin:10px 0}
-    .scene-top {display:flex;justify-content:space-between;margin-bottom:8px}
-    .notice {border-left:3px solid var(--gold);padding:10px;background:#d8b66b10;font-size:12px;margin:15px 0}
-    @media(max-width:850px) {
-      .app {grid-template-columns:1fr}
-      aside {padding:12px;position:sticky;top:0;z-index:2}
-      .nav {display:flex;overflow:auto}
-      .nav button {white-space:nowrap}
-      .workspace {grid-template-columns:1fr}
-      main {padding:20px}
-    }
-    @media(max-width:600px) {
-      .grid,.gallery {grid-template-columns:1fr}
-      h2 {font-size:28px}
-    }
-  </style>
-</head>
-<body>
-<div class="app">
-  <aside>
-    <div class="brand">✦ KRISH DARA<br><small>AI CREATIVE STUDIO</small></div>
-    <nav class="nav">
-      <button class="active" data-page="home">⌂ Overview</button>
-      <button data-page="create">✧ AI Image Studio</button>
-      <button data-page="video">▤ Video Projects</button>
-      <button data-page="gallery">▦ My Gallery</button>
-    </nav>
-  </aside>
-  <main>
-    <h1 id="page-title">Welcome to your studio</h1>
+<style>
+  #kd-character-studio {
+    --kd-bg: #080d1b;
+    --kd-panel: #101a2d;
+    --kd-border: #263653;
+    --kd-gold: #d6b15e;
+    --kd-text: #e8edf7;
+    color: var(--kd-text);
+    background: var(--kd-bg);
+    border: 1px solid var(--kd-border);
+    border-radius: 18px;
+    padding: 22px;
+    margin: 24px 0;
+    font-family: inherit;
+  }
 
-    <section class="page active" id="page-home">
-      <div class="hero">
-        <div class="eyebrow">IMAGINE · CREATE · SHARE</div>
-        <h2>Turn your ideas into cinematic creations.</h2>
-        <p>A unified workspace for AI visuals, video planning, multilingual scripts and your creation gallery.</p>
-        <button class="btn" data-go="create">Open AI Studio →</button>
+  #kd-character-studio * { box-sizing: border-box; }
+
+  #kd-character-studio .kd-heading {
+    color: var(--kd-gold);
+    font-size: 23px;
+    font-weight: 750;
+    margin: 0 0 6px;
+  }
+
+  #kd-character-studio .kd-subtitle {
+    color: #9eacc4;
+    font-size: 13px;
+    margin-bottom: 20px;
+  }
+
+  #kd-character-studio .kd-grid {
+    display: grid;
+    grid-template-columns: minmax(260px, 0.85fr) minmax(0, 1.5fr);
+    gap: 18px;
+  }
+
+  #kd-character-studio .kd-panel {
+    background: var(--kd-panel);
+    border: 1px solid var(--kd-border);
+    border-radius: 14px;
+    padding: 17px;
+    min-width: 0;
+  }
+
+  #kd-character-studio .kd-label {
+    display: block;
+    color: #cbd5e5;
+    font-size: 12px;
+    font-weight: 650;
+    margin: 15px 0 7px;
+  }
+
+  #kd-character-studio input,
+  #kd-character-studio textarea,
+  #kd-character-studio select {
+    width: 100%;
+    color: white;
+    background: #091222;
+    border: 1px solid #30415f;
+    border-radius: 9px;
+    padding: 10px 11px;
+    outline: none;
+  }
+
+  #kd-character-studio textarea {
+    min-height: 85px;
+    resize: vertical;
+  }
+
+  #kd-character-studio input:focus,
+  #kd-character-studio textarea:focus,
+  #kd-character-studio select:focus {
+    border-color: var(--kd-gold);
+  }
+
+  #kd-character-studio input[type="range"] {
+    padding: 0;
+    accent-color: var(--kd-gold);
+  }
+
+  #kd-character-studio .kd-value {
+    float: right;
+    color: var(--kd-gold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  #kd-character-studio .kd-modes,
+  #kd-character-studio .kd-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  #kd-character-studio button {
+    cursor: pointer;
+    border: 1px solid #344866;
+    border-radius: 9px;
+    padding: 9px 12px;
+    color: #dce5f5;
+    background: #14213a;
+    font-weight: 650;
+    font-size: 12px;
+  }
+
+  #kd-character-studio button:hover,
+  #kd-character-studio button.active {
+    border-color: var(--kd-gold);
+    color: var(--kd-gold);
+    background: #28243a;
+  }
+
+  #kd-character-studio .kd-primary {
+    background: #b28c3d;
+    color: #101522;
+    border-color: #d9b65e;
+  }
+
+  #kd-character-studio .kd-primary:hover {
+    background: #e1bd69;
+    color: #101522;
+  }
+
+  #kd-character-studio #kd-viewport {
+    width: 100%;
+    min-height: 390px;
+    height: 460px;
+    overflow: hidden;
+    border-radius: 12px;
+    background:
+      radial-gradient(ellipse at center, #1b2b48 0%, #0a1120 65%, #070b15 100%);
+    position: relative;
+  }
+
+  #kd-character-studio #kd-viewport canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  #kd-character-studio .kd-view-note {
+    color: #8494af;
+    font-size: 11px;
+    margin-top: 8px;
+  }
+
+  #kd-character-studio .kd-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 15px;
+  }
+
+  #kd-character-studio .kd-status {
+    color: #a9b8ce;
+    font-size: 12px;
+    margin-top: 12px;
+    min-height: 18px;
+  }
+
+  #kd-character-studio .kd-upload-preview {
+    max-width: 100%;
+    max-height: 160px;
+    object-fit: contain;
+    border-radius: 9px;
+    margin-top: 10px;
+    display: none;
+  }
+
+  #kd-character-studio .kd-section-title {
+    color: var(--kd-gold);
+    font-size: 13px;
+    font-weight: 750;
+    margin-top: 20px;
+    padding-bottom: 7px;
+    border-bottom: 1px solid var(--kd-border);
+  }
+
+  @media (max-width: 760px) {
+    #kd-character-studio .kd-grid { grid-template-columns: 1fr; }
+    #kd-character-studio #kd-viewport { height: 350px; min-height: 300px; }
+  }
+</style>
+
+<section id="kd-character-studio">
+  <h2 class="kd-heading">Character & Structure Studio</h2>
+  <p class="kd-subtitle">
+    Design fictional characters, anime concepts and abstract 3D structures.
+    Preview materials and proportions interactively.
+  </p>
+
+  <div class="kd-grid">
+    <div class="kd-panel">
+      <label class="kd-label">DESIGN MODE</label>
+      <div class="kd-modes" id="kd-modes">
+        <button class="active" data-mode="human">Human-style</button>
+        <button data-mode="anime">Anime</button>
+        <button data-mode="graphic">Graphic / Mecha</button>
+        <button data-mode="stylized">3D Stylized</button>
       </div>
-      <div class="grid">
-        <div class="tile"><h3>✧ AI Image Studio</h3><p>Generate visuals from text prompts.</p><button class="btn secondary" data-go="create">Create</button></div>
-        <div class="tile"><h3>▤ Video Projects</h3><p>Build multi-scene video projects.</p><button class="btn secondary" data-go="video">Build</button></div>
-        <div class="tile"><h3>▦ Gallery</h3><p>View saved creations.</p><button class="btn secondary" data-go="gallery">Explore</button></div>
-      </div>
-      <div class="notice">Image generation creates still images. Video Projects saves scene data but does not render a finished video yet.</div>
-    </section>
 
-    <section class="page" id="page-create">
-      <h2>AI Image Studio</h2>
-      <div class="workspace">
-        <div class="panel">
-          <div class="field"><label for="prompt">Your prompt</label><textarea id="prompt" placeholder="Describe your cinematic image..."></textarea></div>
-          <div class="field"><label for="negative">Negative prompt</label><input id="negative" placeholder="blurry, low quality"></div>
-          <div class="field"><label for="seed">Seed (optional)</label><input id="seed" type="number" placeholder="Random"></div>
-          <button class="btn" id="generate">✧ Generate image</button>
-          <div class="status" id="generate-status"></div>
-        </div>
-        <div class="panel"><h3>Output preview</h3><div class="preview" id="preview">Your image will appear here.</div></div>
-      </div>
-    </section>
+      <label class="kd-label" for="kd-reference">
+        Reference image (optional)
+      </label>
+      <input id="kd-reference" type="file" accept="image/png,image/jpeg,image/webp">
+      <img id="kd-reference-preview" class="kd-upload-preview" alt="Local reference preview">
+      <p class="kd-view-note">The image preview stays in this browser. It is not uploaded.</p>
 
-    <section class="page" id="page-video">
-      <h2>Video Project Builder</h2>
-      <div class="workspace">
-        <div class="panel">
-          <div class="field"><label for="video-title">Project title</label><input id="video-title" value="Untitled Studio Video"></div>
-          <div id="scenes"></div>
-          <button class="btn secondary" id="add-scene">+ Add scene</button>
-          <button class="btn" id="save-video">Save project</button>
-          <div class="status" id="video-status"></div>
-        </div>
-        <div class="panel">
-          <h3>Scene settings</h3>
-          <div class="field"><label for="scene-avatar">Avatar ID</label><input id="scene-avatar" value="stock-1"></div>
-          <div class="field"><label for="scene-voice">Voice ID</label><input id="scene-voice" value="en-US"></div>
-          <div class="field"><label for="scene-bg">Background colour</label><input id="scene-bg" type="color" value="#142b4b"></div>
-        </div>
-      </div>
-      <div class="panel" style="margin-top:16px">
-        <h3>Script translation</h3>
-        <div class="field"><label for="translate-text">Script</label><textarea id="translate-text"></textarea></div>
-        <div class="field"><label for="language">Target language</label><input id="language" value="Hindi"></div>
-        <button class="btn secondary" id="translate">Translate</button>
-        <div class="field"><label for="translated">Translation result</label><textarea id="translated" readonly></textarea></div>
-        <div class="status" id="translate-status"></div>
-      </div>
-    </section>
+      <label class="kd-label" for="kd-description">Character / structure prompt</label>
+      <textarea id="kd-description" placeholder="Example: futuristic chrome guardian, elegant geometric armor, blue luminous details..."></textarea>
 
-    <section class="page" id="page-gallery">
-      <h2>My Gallery</h2>
-      <button class="btn secondary" id="refresh-gallery">Refresh gallery</button>
-      <div class="gallery" id="gallery-items"></div>
-      <div class="status" id="gallery-status"></div>
-    </section>
-  </main>
-</div>
+      <label class="kd-label" for="kd-outfit">Outfit / surface design</label>
+      <input id="kd-outfit" type="text" placeholder="Example: layered sci-fi armor with glowing patterns">
 
-<script>
+      <div class="kd-section-title">Fictional design proportions</div>
+
+      <label class="kd-label">
+        Overall scale <span class="kd-value" id="kd-scale-value">1.00x</span>
+      </label>
+      <input id="kd-scale" type="range" min="0.5" max="1.8" step="0.01" value="1">
+
+      <label class="kd-label">
+        Upper-form width <span class="kd-value" id="kd-upper-value">1.00x</span>
+      </label>
+      <input id="kd-upper" type="range" min="0.6" max="1.5" step="0.01" value="1">
+
+      <label class="kd-label">
+        Core depth <span class="kd-value" id="kd-core-value">1.00x</span>
+      </label>
+      <input id="kd-core" type="range" min="0.6" max="1.5" step="0.01" value="1">
+
+      <label class="kd-label">
+        Base width <span class="kd-value" id="kd-base-value">1.00x</span>
+      </label>
+      <input id="kd-base" type="range" min="0.6" max="1.5" step="0.01" value="1">
+
+      <label class="kd-label">
+        Head scale <span class="kd-value" id="kd-head-value">1.00x</span>
+      </label>
+      <input id="kd-head" type="range" min="0.6" max="1.8" step="0.01" value="1">
+
+      <label class="kd-label" for="kd-head-ratio">Anime head-to-character ratio</label>
+      <select id="kd-head-ratio">
+        <option value="3">Chibi — 1:3</option>
+        <option value="6" selected>Standard anime — 1:6</option>
+        <option value="8">Heroic anime — 1:8</option>
+      </select>
+
+      <div class="kd-section-title">Material & surface</div>
+
+      <label class="kd-label" for="kd-material">Material preset</label>
+      <select id="kd-material">
+        <option value="toon">Anime Toon</option>
+        <option value="chrome">Glossy Chrome</option>
+        <option value="glass">Translucent Glass</option>
+        <option value="skin">Soft Matte</option>
+        <option value="clay">Matte Clay</option>
+        <option value="wire">Holographic Wireframe</option>
+        <option value="neon">Liquid Neon</option>
+      </select>
+
+      <div class="kd-chips" id="kd-material-chips" style="margin-top:9px">
+        <button data-material="toon">Cel-Shaded</button>
+        <button data-material="chrome">Chrome</button>
+        <button data-material="glass">Glass</button>
+        <button data-material="clay">Clay</button>
+        <button data-material="wire">Wireframe</button>
+        <button data-material="neon">Neon</button>
+      </div>
+
+      <label class="kd-label">
+        Surface roughness <span class="kd-value" id="kd-rough-value">0.35</span>
+      </label>
+      <input id="kd-roughness" type="range" min="0" max="1" step="0.01" value="0.35">
+
+      <label class="kd-label">
+        Glow intensity <span class="kd-value" id="kd-glow-value">0.50</span>
+      </label>
+      <input id="kd-glow" type="range" min="0" max="3" step="0.05" value="0.5">
+
+      <label class="kd-label" for="kd-pattern">Graphic pattern</label>
+      <select id="kd-pattern">
+        <option value="none">No pattern</option>
+        <option value="grid">Geometric grid</option>
+        <option value="stripes">Energy stripes</option>
+        <option value="dots">Dot matrix</option>
+      </select>
+
+      <div class="kd-section-title">Motion concept</div>
+      <label class="kd-label" for="kd-motion">Motion preset</label>
+      <select id="kd-motion">
+        <option value="standing">Standing presenter</option>
+        <option value="action">Anime action concept</option>
+        <option value="walking">Walking concept</option>
+        <option value="floating">Floating / zero gravity</option>
+        <option value="seated">Seated podcast concept</option>
+      </select>
+    </div>
+
+    <div class="kd-panel">
+      <div id="kd-viewport"></div>
+      <p class="kd-view-note">
+        Drag to rotate · Scroll to zoom · Preview updates when controls change
+      </p>
+
+      <div class="kd-actions">
+        <button id="kd-reset">Reset preview</button>
+        <button id="kd-rotate">Auto rotate: Off</button>
+        <button id="kd-export">Export configuration JSON</button>
+        <button class="kd-primary" id="kd-copy-prompt">Copy generation prompt</button>
+      </div>
+
+      <div class="kd-status" id="kd-status">3D preview initializing...</div>
+      <pre id="kd-json-preview" style="white-space:pre-wrap;overflow-wrap:anywhere;color:#9fb2cf;font-size:11px;margin-top:12px"></pre>
+    </div>
+  </div>
+</section>
+
+<script type="module">
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
+import { OrbitControls } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js";
+
 (() => {
-  const $ = id => document.getElementById(id);
+  const root = document.getElementById("kd-character-studio");
+  if (!root) return;
 
-  function showPage(name) {
-    document.querySelectorAll(".page").forEach(page =>
-      page.classList.toggle("active", page.id === "page-" + name)
-    );
-    document.querySelectorAll("[data-page]").forEach(button =>
-      button.classList.toggle("active", button.dataset.page === name)
-    );
-    $("page-title").textContent = ({
-      home:"Welcome to your studio",
-      create:"AI Image Studio",
-      video:"Video Project Builder",
-      gallery:"My Gallery"
-    })[name] || "Your studio";
-    if(name === "gallery") loadGallery();
+  const $ = (id) => document.getElementById(id);
+  const viewport = $("kd-viewport");
+  const status = $("kd-status");
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color("#0a1222");
+
+  const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+  camera.position.set(5, 3.2, 7);
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.1;
+  viewport.appendChild(renderer.domElement);
+
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.target.set(0, 1.4, 0);
+  controls.autoRotate = false;
+  controls.autoRotateSpeed = 1.3;
+
+  scene.add(new THREE.HemisphereLight(0xb9d8ff, 0x172035, 2));
+
+  const keyLight = new THREE.DirectionalLight(0xffe1aa, 3);
+  keyLight.position.set(4, 7, 5);
+  keyLight.castShadow = true;
+  scene.add(keyLight);
+
+  const rimLight = new THREE.PointLight(0x4d8cff, 30, 12);
+  rimLight.position.set(-4, 3, -3);
+  scene.add(rimLight);
+
+  const floor = new THREE.Mesh(
+    new THREE.CircleGeometry(5, 64),
+    new THREE.MeshStandardMaterial({ color: "#111d32", roughness: 0.8 })
+  );
+  floor.rotation.x = -Math.PI / 2;
+  floor.position.y = -0.04;
+  floor.receiveShadow = true;
+  scene.add(floor);
+
+  const grid = new THREE.GridHelper(10, 24, 0x435477, 0x263653);
+  grid.position.y = -0.025;
+  scene.add(grid);
+
+  const character = new THREE.Group();
+  scene.add(character);
+
+  const parts = {};
+
+  function makeMaterial() {
+    return new THREE.MeshStandardMaterial({
+      color: "#c9d8ec",
+      roughness: 0.35,
+      metalness: 0.05
+    });
   }
 
-  document.querySelectorAll("[data-page]").forEach(button =>
-    button.addEventListener("click", () => showPage(button.dataset.page))
-  );
-  document.querySelectorAll("[data-go]").forEach(button =>
-    button.addEventListener("click", () => showPage(button.dataset.go))
-  );
+  const sharedMaterial = makeMaterial();
 
-  async function errorMessage(response) {
+  function addPart(name, geometry, position, scale = [1, 1, 1]) {
+    const mesh = new THREE.Mesh(geometry, sharedMaterial);
+    mesh.name = name;
+    mesh.position.set(...position);
+    mesh.scale.set(...scale);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    character.add(mesh);
+    parts[name] = mesh;
+    return mesh;
+  }
+
+  function buildCharacter() {
+    Object.values(parts).forEach((part) => {
+      character.remove(part);
+      part.geometry.dispose();
+    });
+    Object.keys(parts).forEach((key) => delete parts[key]);
+
+    const sphere = (r = 0.5) => new THREE.SphereGeometry(r, 32, 24);
+    const cylinder = (r1, r2, h) => new THREE.CylinderGeometry(r1, r2, h, 24);
+
+    addPart("core", sphere(), [0, 1.55, 0], [0.58, 0.75, 0.38]);
+    addPart("upper", sphere(), [0, 2.25, 0], [0.72, 0.42, 0.36]);
+    addPart("head", sphere(), [0, 2.95, 0], [0.34, 0.42, 0.34]);
+
+    addPart("leftArm", cylinder(0.13, 0.18, 1.0), [-0.78, 1.85, 0], [1, 1, 1]);
+    addPart("rightArm", cylinder(0.13, 0.18, 1.0), [0.78, 1.85, 0], [1, 1, 1]);
+
+    addPart("leftLeg", cylinder(0.16, 0.22, 1.15), [-0.28, 0.65, 0], [1, 1, 1]);
+    addPart("rightLeg", cylinder(0.16, 0.22, 1.15), [0.28, 0.65, 0], [1, 1, 1]);
+
+    addPart("leftFoot", sphere(0.25), [-0.28, 0.12, 0.12], [0.8, 0.45, 1.3]);
+    addPart("rightFoot", sphere(0.25), [0.28, 0.12, 0.12], [0.8, 0.45, 1.3]);
+
+    addPart("leftHand", sphere(0.17), [-0.78, 1.3, 0], [1, 1, 1]);
+    addPart("rightHand", sphere(0.17), [0.78, 1.3, 0], [1, 1, 1]);
+
+    updateShape();
+    updateMaterial();
+  }
+
+  function updateShape() {
+    const scale = Number($("kd-scale").value);
+    const upper = Number($("kd-upper").value);
+    const core = Number($("kd-core").value);
+    const base = Number($("kd-base").value);
+    const head = Number($("kd-head").value);
+
+    character.scale.setScalar(scale);
+
+    parts.upper.scale.set(0.72 * upper, 0.42, 0.36 * upper);
+    parts.core.scale.set(0.58 * core, 0.75, 0.38 * core);
+    parts.head.scale.set(0.34 * head, 0.42 * head, 0.34 * head);
+
+    parts.leftArm.position.x = -0.78 * upper;
+    parts.rightArm.position.x = 0.78 * upper;
+
+    parts.leftLeg.position.x = -0.28 * base;
+    parts.rightLeg.position.x = 0.28 * base;
+    parts.leftFoot.position.x = -0.28 * base;
+    parts.rightFoot.position.x = 0.28 * base;
+
+    $("kd-scale-value").textContent = scale.toFixed(2) + "x";
+    $("kd-upper-value").textContent = upper.toFixed(2) + "x";
+    $("kd-core-value").textContent = core.toFixed(2) + "x";
+    $("kd-base-value").textContent = base.toFixed(2) + "x";
+    $("kd-head-value").textContent = head.toFixed(2) + "x";
+
+    updateJSON();
+  }
+
+  function updateMaterial() {
+    const preset = $("kd-material").value;
+    const roughness = Number($("kd-roughness").value);
+    const glow = Number($("kd-glow").value);
+
+    let material;
+
+    if (preset === "toon") {
+      material = new THREE.MeshToonMaterial({ color: "#8eb7ff" });
+    } else if (preset === "chrome") {
+      material = new THREE.MeshStandardMaterial({
+        color: "#dce8f7",
+        metalness: 1,
+        roughness
+      });
+    } else if (preset === "glass") {
+      material = new THREE.MeshPhysicalMaterial({
+        color: "#9bdcff",
+        metalness: 0,
+        roughness: Math.max(0.02, roughness),
+        transmission: 0.8,
+        thickness: 1,
+        transparent: true,
+        opacity: 0.85
+      });
+    } else if (preset === "wire") {
+      material = new THREE.MeshBasicMaterial({
+        color: "#50eaff",
+        wireframe: true
+      });
+    } else if (preset === "neon") {
+      material = new THREE.MeshStandardMaterial({
+        color: "#5428d8",
+        emissive: "#3820ff",
+        emissiveIntensity: glow,
+        roughness
+      });
+    } else if (preset === "clay") {
+      material = new THREE.MeshStandardMaterial({
+        color: "#b8a7a0",
+        roughness: 0.9,
+        metalness: 0
+      });
+    } else {
+      material = new THREE.MeshStandardMaterial({
+        color: "#d6b5a0",
+        roughness: Math.max(0.5, roughness),
+        metalness: 0
+      });
+    }
+
+    Object.values(parts).forEach((part) => {
+      part.material = material;
+    });
+
+    $("kd-rough-value").textContent = roughness.toFixed(2);
+    $("kd-glow-value").textContent = glow.toFixed(2);
+
+    updateJSON();
+  }
+
+  function getConfig() {
+    return {
+      version: "1.0",
+      mode: root.dataset.mode || "human",
+      description: $("kd-description").value,
+      outfit_description: $("kd-outfit").value,
+      design_proportions: {
+        unit: "ratio",
+        overall_scale: Number($("kd-scale").value),
+        upper_form_width: Number($("kd-upper").value),
+        core_depth: Number($("kd-core").value),
+        base_width: Number($("kd-base").value),
+        head_scale: Number($("kd-head").value),
+        anime_head_to_character_ratio: "1:" + $("kd-head-ratio").value
+      },
+      material_properties: {
+        preset: $("kd-material").value,
+        roughness: Number($("kd-roughness").value),
+        glow_intensity: Number($("kd-glow").value),
+        graphic_pattern: $("kd-pattern").value
+      },
+      motion_preset: $("kd-motion").value,
+      reference_image: "local preview only; not uploaded"
+    };
+  }
+
+  function updateJSON() {
+    $("kd-json-preview").textContent = JSON.stringify(getConfig(), null, 2);
+  }
+
+  function getPrompt() {
+    const c = getConfig();
+    return [
+      "Create a fictional 3D character or graphic structure.",
+      "Design mode: " + c.mode,
+      "Concept: " + (c.description || "Original futuristic character concept"),
+      "Outfit and surface design: " + (c.outfit_description || "Creative original design"),
+      "Design ratios: " + JSON.stringify(c.design_proportions),
+      "Material properties: " + JSON.stringify(c.material_properties),
+      "Motion concept: " + c.motion_preset,
+      "Use coherent lighting, detailed surfaces, clean composition and consistent design."
+    ].join("\n");
+  }
+
+  root.querySelectorAll("[data-mode]").forEach((button) => {
+    button.addEventListener("click", () => {
+      root.querySelectorAll("[data-mode]").forEach((b) => b.classList.remove("active"));
+      button.classList.add("active");
+      root.dataset.mode = button.dataset.mode;
+      updateJSON();
+    });
+  });
+
+  root.querySelectorAll("[data-material]").forEach((button) => {
+    button.addEventListener("click", () => {
+      $("kd-material").value = button.dataset.material;
+      updateMaterial();
+    });
+  });
+
+  [
+    "kd-scale", "kd-upper", "kd-core", "kd-base", "kd-head"
+  ].forEach((id) => $(id).addEventListener("input", updateShape));
+
+  ["kd-material", "kd-roughness", "kd-glow"].forEach((id) => {
+    $(id).addEventListener("input", updateMaterial);
+  });
+
+  [
+    "kd-description", "kd-outfit", "kd-head-ratio",
+    "kd-pattern", "kd-motion"
+  ].forEach((id) => {
+    $(id).addEventListener("input", updateJSON);
+    $(id).addEventListener("change", updateJSON);
+  });
+
+  $("kd-reference").addEventListener("change", (event) => {
+    const file = event.target.files?.[0];
+    const preview = $("kd-reference-preview");
+
+    if (!file) return;
+
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+      status.textContent = "Please select a JPG, PNG or WebP image.";
+      event.target.value = "";
+      return;
+    }
+
+    if (file.size > 8 * 1024 * 1024) {
+      status.textContent = "Image must be smaller than 8 MB.";
+      event.target.value = "";
+      return;
+    }
+
+    if (preview.dataset.objectUrl) {
+      URL.revokeObjectURL(preview.dataset.objectUrl);
+    }
+
+    const objectUrl = URL.createObjectURL(file);
+    preview.src = objectUrl;
+    preview.dataset.objectUrl = objectUrl;
+    preview.style.display = "block";
+    status.textContent = "Reference image preview loaded locally.";
+  });
+
+  $("kd-reset").addEventListener("click", () => {
+    $("kd-scale").value = 1;
+    $("kd-upper").value = 1;
+    $("kd-core").value = 1;
+    $("kd-base").value = 1;
+    $("kd-head").value = 1;
+    $("kd-roughness").value = 0.35;
+    $("kd-glow").value = 0.5;
+    $("kd-material").value = "toon";
+    $("kd-head-ratio").value = "6";
+    $("kd-pattern").value = "none";
+    $("kd-motion").value = "standing";
+    updateShape();
+    updateMaterial();
+    status.textContent = "Preview settings reset.";
+  });
+
+  $("kd-rotate").addEventListener("click", () => {
+    controls.autoRotate = !controls.autoRotate;
+    $("kd-rotate").textContent = "Auto rotate: " + (controls.autoRotate ? "On" : "Off");
+  });
+
+  $("kd-copy-prompt").addEventListener("click", async () => {
     try {
-      const data = await response.json();
-      return data.error || "Request failed: " + response.status;
+      await navigator.clipboard.writeText(getPrompt());
+      status.textContent = "Generation prompt copied.";
     } catch {
-      return "Request failed: " + response.status;
-    }
-  }
-
-  $("generate").addEventListener("click", async () => {
-    const prompt = $("prompt").value.trim();
-    if(!prompt) {
-      $("generate-status").textContent = "Please enter a prompt.";
-      return;
-    }
-    const button = $("generate");
-    button.disabled = true;
-    button.textContent = "Generating...";
-    $("generate-status").textContent = "Generating image...";
-    $("preview").textContent = "Please wait...";
-    try {
-      const payload = {
-        prompt,
-        negative_prompt:$("negative").value.trim(),
-        media_type:"image",
-        is_published:true
-      };
-      if($("seed").value.trim()) payload.seed = Number($("seed").value);
-      const response = await fetch("/api/generate", {
-        method:"POST",
-        headers:{"Content-Type":"application/json"},
-        body:JSON.stringify(payload)
-      });
-      if(!response.ok) throw new Error(await errorMessage(response));
-      const blob = await response.blob();
-      const imageUrl = URL.createObjectURL(blob);
-      $("preview").innerHTML = "";
-      const image = document.createElement("img");
-      image.src = imageUrl;
-      image.alt = "Generated AI image";
-      $("preview").appendChild(image);
-      $("generate-status").textContent = "Image generated successfully.";
-    } catch(error) {
-      $("preview").textContent = "Image preview unavailable.";
-      $("generate-status").textContent = "Error: " + error.message;
-    } finally {
-      button.disabled = false;
-      button.textContent = "✧ Generate image";
+      status.textContent = "Clipboard access unavailable. Select and copy the prompt from the JSON/configuration area.";
     }
   });
 
-  let sceneNumber = 0;
-  function addScene() {
-    sceneNumber++;
-    const scene = document.createElement("div");
-    scene.className = "scene";
-    const top = document.createElement("div");
-    top.className = "scene-top";
-    const title = document.createElement("b");
-    title.textContent = "Scene " + sceneNumber;
-    const remove = document.createElement("button");
-    remove.className = "btn secondary";
-    remove.textContent = "Remove";
-    remove.type = "button";
-    remove.addEventListener("click", () => {
-      scene.remove();
-      renumberScenes();
+  $("kd-export").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify(getConfig(), null, 2)], {
+      type: "application/json"
     });
-    top.append(title, remove);
-    const script = document.createElement("textarea");
-    script.className = "scene-script";
-    script.placeholder = "Write this scene's narration...";
-    scene.append(top, script);
-    $("scenes").appendChild(scene);
-  }
 
-  function renumberScenes() {
-    [...$("scenes").children].forEach((scene,index) => {
-      scene.querySelector("b").textContent = "Scene " + (index + 1);
-    });
-    sceneNumber = $("scenes").children.length;
-  }
-
-  $("add-scene").addEventListener("click", addScene);
-  addScene();
-
-  $("save-video").addEventListener("click", async () => {
-    const scenes = [...document.querySelectorAll(".scene")].map(scene => ({
-      script_text:scene.querySelector("textarea").value.trim(),
-      avatar_id:$("scene-avatar").value.trim() || "stock-1",
-      voice_id:$("scene-voice").value.trim() || "en-US",
-      background_color:$("scene-bg").value
-    }));
-    const button = $("save-video");
-    button.disabled = true;
-    $("video-status").textContent = "Saving project...";
-    try {
-      const response = await fetch("/api/videos", {
-        method:"POST",
-        headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({
-          title:$("video-title").value.trim(),
-          scenes
-        })
-      });
-      if(!response.ok) throw new Error(await errorMessage(response));
-      const data = await response.json();
-      $("video-status").textContent = "Project saved. ID: " + data.videoId;
-    } catch(error) {
-      $("video-status").textContent = "Error: " + error.message;
-    } finally {
-      button.disabled = false;
-    }
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "krish-dara-character-config.json";
+    link.click();
+    URL.revokeObjectURL(url);
+    status.textContent = "Configuration JSON exported.";
   });
 
-  $("translate").addEventListener("click", async () => {
-    const text = $("translate-text").value.trim();
-    const language = $("language").value.trim();
-    if(!text || !language) {
-      $("translate-status").textContent = "Enter script and target language.";
-      return;
-    }
-    const button = $("translate");
-    button.disabled = true;
-    $("translate-status").textContent = "Translating...";
-    try {
-      const response = await fetch("/api/translate", {
-        method:"POST",
-        headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({text,language})
-      });
-      if(!response.ok) throw new Error(await errorMessage(response));
-      const data = await response.json();
-      $("translated").value = data.translated || "";
-      $("translate-status").textContent = "Translation complete.";
-    } catch(error) {
-      $("translate-status").textContent = "Error: " + error.message;
-    } finally {
-      button.disabled = false;
-    }
-  });
+  function resize() {
+    const width = viewport.clientWidth;
+    const height = viewport.clientHeight;
+    if (!width || !height) return;
 
-  async function loadGallery() {
-    $("gallery-items").innerHTML = '<p>Loading gallery...</p>';
-    try {
-      const response = await fetch("/api/gallery");
-      if(!response.ok) throw new Error(await errorMessage(response));
-      const data = await response.json();
-      const items = data.items || [];
-      $("gallery-items").innerHTML = "";
-      if(!items.length) {
-        $("gallery-items").innerHTML = '<p>No creations yet. Generate your first image.</p>';
-        return;
-      }
-      items.forEach(item => {
-        const card = document.createElement("article");
-        card.className = "creation";
-        if(item.asset_url) {
-          const img = document.createElement("img");
-          img.src = item.asset_url;
-          img.alt = item.prompt || "Saved creation";
-          card.appendChild(img);
-        }
-        const info = document.createElement("div");
-        info.className = "creation-info";
-        const prompt = document.createElement("p");
-        prompt.textContent = item.prompt || "Untitled creation";
-        const meta = document.createElement("small");
-        meta.textContent = (item.model_name || "AI creation") +
-          " · " + (item.likes_count || 0) + " likes";
-        const like = document.createElement("button");
-        like.className = "btn secondary";
-        like.textContent = "♡ Like";
-        like.addEventListener("click", async () => {
-          like.disabled = true;
-          try {
-            const response = await fetch("/api/like", {
-              method:"POST",
-              headers:{"Content-Type":"application/json"},
-              body:JSON.stringify({creation_id:item.id})
-            });
-            if(!response.ok) throw new Error(await errorMessage(response));
-            like.textContent = "♥ Liked";
-          } catch(error) {
-            like.disabled = false;
-            $("gallery-status").textContent = error.message;
-          }
-        });
-        info.append(prompt,meta,document.createElement("br"),like);
-        card.appendChild(info);
-        $("gallery-items").appendChild(card);
-      });
-    } catch(error) {
-      $("gallery-items").innerHTML = "<p>Could not load gallery.</p>";
-      $("gallery-status").textContent = "Error: " + error.message;
-    }
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+    renderer.setSize(width, height, false);
   }
 
-  $("refresh-gallery").addEventListener("click", loadGallery);
+  const resizeObserver = new ResizeObserver(resize);
+  resizeObserver.observe(viewport);
+
+  function animate() {
+    requestAnimationFrame(animate);
+    controls.update();
+    renderer.render(scene, camera);
+  }
+
+  buildCharacter();
+  resize();
+  updateJSON();
+  animate();
+
+  status.textContent =
+    "3D preview ready. This is a local design preview, not an AI-generated clone or rendered video.";
 })();
 </script>
-</body>
-</html>
