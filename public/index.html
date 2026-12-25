@@ -1,707 +1,754 @@
-<!-- =========================================================
-     KRISH DARA AI STUDIO — CHARACTER & STRUCTURE DESIGNER
-     Paste this entire block immediately BEFORE </body>
-     Designed for the existing HTML project (vanilla JS + Three.js).
-     ========================================================= -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050505">
+<title>AI Studio & Enterprises | Premium AI Creation Platform</title>
 
 <style>
-  #kd-character-studio {
-    --kd-bg: #080d1b;
-    --kd-panel: #101a2d;
-    --kd-border: #263653;
-    --kd-gold: #d6b15e;
-    --kd-text: #e8edf7;
-    color: var(--kd-text);
-    background: var(--kd-bg);
-    border: 1px solid var(--kd-border);
-    border-radius: 18px;
-    padding: 22px;
-    margin: 24px 0;
-    font-family: inherit;
-  }
+:root {
+  --bg: #050505;
+  --panel: #101010;
+  --panel2: #171717;
+  --gold: #e8bd58;
+  --gold2: #f8dc91;
+  --muted: #aaa;
+  --border: rgba(232,189,88,.23);
+}
 
-  #kd-character-studio * { box-sizing: border-box; }
+* { box-sizing: border-box; }
 
-  #kd-character-studio .kd-heading {
-    color: var(--kd-gold);
-    font-size: 23px;
-    font-weight: 750;
-    margin: 0 0 6px;
-  }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: #fff;
+  font-family: Inter, Arial, sans-serif;
+  min-height: 100vh;
+}
 
-  #kd-character-studio .kd-subtitle {
-    color: #9eacc4;
-    font-size: 13px;
-    margin-bottom: 20px;
-  }
+button, input { font: inherit; }
 
-  #kd-character-studio .kd-grid {
-    display: grid;
-    grid-template-columns: minmax(260px, 0.85fr) minmax(0, 1.5fr);
-    gap: 18px;
-  }
+button { cursor: pointer; }
 
-  #kd-character-studio .kd-panel {
-    background: var(--kd-panel);
-    border: 1px solid var(--kd-border);
-    border-radius: 14px;
-    padding: 17px;
-    min-width: 0;
-  }
+.hidden { display: none !important; }
 
-  #kd-character-studio .kd-label {
-    display: block;
-    color: #cbd5e5;
-    font-size: 12px;
-    font-weight: 650;
-    margin: 15px 0 7px;
-  }
+.brand {
+  text-align: center;
+  padding: 22px 12px 12px;
+}
 
-  #kd-character-studio input,
-  #kd-character-studio textarea,
-  #kd-character-studio select {
-    width: 100%;
-    color: white;
-    background: #091222;
-    border: 1px solid #30415f;
-    border-radius: 9px;
-    padding: 10px 11px;
-    outline: none;
-  }
+.brand img {
+  width: min(390px, 88vw);
+  max-height: 300px;
+  object-fit: contain;
+  display: block;
+  margin: auto;
+}
 
-  #kd-character-studio textarea {
-    min-height: 85px;
-    resize: vertical;
-  }
+.tagline {
+  color: var(--gold2);
+  font-family: Georgia, serif;
+  font-style: italic;
+  letter-spacing: 2px;
+  font-size: 15px;
+  margin-top: 5px;
+}
 
-  #kd-character-studio input:focus,
-  #kd-character-studio textarea:focus,
-  #kd-character-studio select:focus {
-    border-color: var(--kd-gold);
-  }
+.page {
+  width: min(100% - 28px, 470px);
+  margin: 20px auto 50px;
+}
 
-  #kd-character-studio input[type="range"] {
-    padding: 0;
-    accent-color: var(--kd-gold);
-  }
+.card {
+  background: linear-gradient(145deg,#141414,#090909);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 27px;
+  box-shadow: 0 15px 55px #000;
+}
 
-  #kd-character-studio .kd-value {
-    float: right;
-    color: var(--kd-gold);
-    font-variant-numeric: tabular-nums;
-  }
+h1, h2, h3 { margin-top: 0; }
 
-  #kd-character-studio .kd-modes,
-  #kd-character-studio .kd-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-  }
+h1 {
+  font-family: Georgia, serif;
+  font-size: 28px;
+  text-align: center;
+}
 
-  #kd-character-studio button {
-    cursor: pointer;
-    border: 1px solid #344866;
-    border-radius: 9px;
-    padding: 9px 12px;
-    color: #dce5f5;
-    background: #14213a;
-    font-weight: 650;
-    font-size: 12px;
-  }
+.subtitle {
+  color: var(--muted);
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.6;
+}
 
-  #kd-character-studio button:hover,
-  #kd-character-studio button.active {
-    border-color: var(--kd-gold);
-    color: var(--kd-gold);
-    background: #28243a;
-  }
+label {
+  display: block;
+  color: #ddd;
+  font-size: 13px;
+  margin: 17px 0 8px;
+}
 
-  #kd-character-studio .kd-primary {
-    background: #b28c3d;
-    color: #101522;
-    border-color: #d9b65e;
-  }
+input {
+  width: 100%;
+  padding: 14px;
+  color: white;
+  background: #1b1b1b;
+  border: 1px solid #393939;
+  border-radius: 9px;
+  outline: none;
+}
 
-  #kd-character-studio .kd-primary:hover {
-    background: #e1bd69;
-    color: #101522;
-  }
+input:focus {
+  border-color: var(--gold);
+}
 
-  #kd-character-studio #kd-viewport {
-    width: 100%;
-    min-height: 390px;
-    height: 460px;
-    overflow: hidden;
-    border-radius: 12px;
-    background:
-      radial-gradient(ellipse at center, #1b2b48 0%, #0a1120 65%, #070b15 100%);
-    position: relative;
-  }
+.primary {
+  width: 100%;
+  border: 0;
+  border-radius: 9px;
+  padding: 14px;
+  margin-top: 20px;
+  background: linear-gradient(100deg,#b78629,#f4d783);
+  color: #17100a;
+  font-weight: 800;
+}
 
-  #kd-character-studio #kd-viewport canvas {
-    display: block;
-    width: 100%;
-    height: 100%;
-  }
+.secondary {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 13px;
+  margin-top: 12px;
+  background: #171717;
+  color: white;
+}
 
-  #kd-character-studio .kd-view-note {
-    color: #8494af;
-    font-size: 11px;
-    margin-top: 8px;
-  }
+.text-button {
+  color: var(--gold2);
+  background: none;
+  border: 0;
+  padding: 8px;
+}
 
-  #kd-character-studio .kd-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 9px;
-    margin-top: 15px;
-  }
+.center { text-align: center; }
 
-  #kd-character-studio .kd-status {
-    color: #a9b8ce;
-    font-size: 12px;
-    margin-top: 12px;
-    min-height: 18px;
-  }
+.message {
+  margin-top: 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--gold2);
+}
 
-  #kd-character-studio .kd-upload-preview {
-    max-width: 100%;
-    max-height: 160px;
-    object-fit: contain;
-    border-radius: 9px;
-    margin-top: 10px;
-    display: none;
-  }
+.divider {
+  border: 0;
+  border-top: 1px solid #333;
+  margin: 22px 0;
+}
 
-  #kd-character-studio .kd-section-title {
-    color: var(--kd-gold);
-    font-size: 13px;
-    font-weight: 750;
-    margin-top: 20px;
-    padding-bottom: 7px;
-    border-bottom: 1px solid var(--kd-border);
-  }
+/* Dashboard */
 
-  @media (max-width: 760px) {
-    #kd-character-studio .kd-grid { grid-template-columns: 1fr; }
-    #kd-character-studio #kd-viewport { height: 350px; min-height: 300px; }
-  }
+#dashboard {
+  width: min(1200px, 100%);
+  margin: auto;
+  padding: 15px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 15px;
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar img {
+  width: 125px;
+  max-height: 85px;
+  object-fit: contain;
+}
+
+.topbar button {
+  background: #171717;
+  border: 1px solid var(--border);
+  color: var(--gold2);
+  border-radius: 8px;
+  padding: 10px 15px;
+}
+
+.welcome {
+  padding: 35px 10px;
+}
+
+.welcome h1 {
+  color: var(--gold2);
+  font-size: clamp(26px,4vw,40px);
+}
+
+.workspace-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 16px;
+  margin-top: 25px;
+}
+
+.workspace {
+  background: linear-gradient(145deg,#191919,#0b0b0b);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 23px;
+  min-height: 165px;
+  transition: .2s;
+}
+
+.workspace:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold);
+}
+
+.workspace .symbol {
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.workspace h3 {
+  color: var(--gold2);
+  margin-bottom: 9px;
+}
+
+.workspace p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+#workspaceView {
+  padding: 25px 5px;
+}
+
+.workspace-panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 25px;
+  border-radius: 15px;
+  margin-top: 20px;
+}
+
+.workspace-panel textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 14px;
+  background: #171717;
+  border: 1px solid #444;
+  border-radius: 9px;
+  color: white;
+  resize: vertical;
+}
+
+.status {
+  color: var(--gold2);
+  font-size: 13px;
+  margin-top: 15px;
+}
+
+footer {
+  text-align: center;
+  color: #777;
+  font-size: 12px;
+  padding: 30px 10px;
+}
+
+@media(max-width:600px) {
+  .card { padding: 21px; }
+  .brand img { width: min(310px,85vw); }
+  .workspace-grid { grid-template-columns: 1fr; }
+}
 </style>
+</head>
 
-<section id="kd-character-studio">
-  <h2 class="kd-heading">Character & Structure Studio</h2>
-  <p class="kd-subtitle">
-    Design fictional characters, anime concepts and abstract 3D structures.
-    Preview materials and proportions interactively.
-  </p>
+<body>
 
-  <div class="kd-grid">
-    <div class="kd-panel">
-      <label class="kd-label">DESIGN MODE</label>
-      <div class="kd-modes" id="kd-modes">
-        <button class="active" data-mode="human">Human-style</button>
-        <button data-mode="anime">Anime</button>
-        <button data-mode="graphic">Graphic / Mecha</button>
-        <button data-mode="stylized">3D Stylized</button>
-      </div>
+<!-- BRAND -->
+<header class="brand">
+  <img
+    src="/assets/brand-logo.png"
+    alt="AI Studio & Enterprises crowned K logo"
+  >
+  <div class="tagline">Premium AI Creation Platform</div>
+</header>
 
-      <label class="kd-label" for="kd-reference">
-        Reference image (optional)
-      </label>
-      <input id="kd-reference" type="file" accept="image/png,image/jpeg,image/webp">
-      <img id="kd-reference-preview" class="kd-upload-preview" alt="Local reference preview">
-      <p class="kd-view-note">The image preview stays in this browser. It is not uploaded.</p>
+<!-- LOGIN -->
+<main id="authArea" class="page">
 
-      <label class="kd-label" for="kd-description">Character / structure prompt</label>
-      <textarea id="kd-description" placeholder="Example: futuristic chrome guardian, elegant geometric armor, blue luminous details..."></textarea>
+  <section id="loginScreen" class="card">
+    <h1>Welcome Back</h1>
+    <p class="subtitle">
+      Sign in to access your creative workspace.
+    </p>
 
-      <label class="kd-label" for="kd-outfit">Outfit / surface design</label>
-      <input id="kd-outfit" type="text" placeholder="Example: layered sci-fi armor with glowing patterns">
+    <button class="secondary" onclick="googleLogin()">
+      Continue with Google
+    </button>
 
-      <div class="kd-section-title">Fictional design proportions</div>
+    <hr class="divider">
 
-      <label class="kd-label">
-        Overall scale <span class="kd-value" id="kd-scale-value">1.00x</span>
-      </label>
-      <input id="kd-scale" type="range" min="0.5" max="1.8" step="0.01" value="1">
+    <form onsubmit="login(event)">
+      <label for="loginEmail">Email Address</label>
+      <input id="loginEmail" type="email" autocomplete="email"
+        placeholder="Enter your email" required>
 
-      <label class="kd-label">
-        Upper-form width <span class="kd-value" id="kd-upper-value">1.00x</span>
-      </label>
-      <input id="kd-upper" type="range" min="0.6" max="1.5" step="0.01" value="1">
+      <label for="loginPassword">Password</label>
+      <input id="loginPassword" type="password"
+        autocomplete="current-password"
+        placeholder="Enter your password" required>
 
-      <label class="kd-label">
-        Core depth <span class="kd-value" id="kd-core-value">1.00x</span>
-      </label>
-      <input id="kd-core" type="range" min="0.6" max="1.5" step="0.01" value="1">
+      <button class="primary" type="submit">Sign In</button>
+    </form>
 
-      <label class="kd-label">
-        Base width <span class="kd-value" id="kd-base-value">1.00x</span>
-      </label>
-      <input id="kd-base" type="range" min="0.6" max="1.5" step="0.01" value="1">
-
-      <label class="kd-label">
-        Head scale <span class="kd-value" id="kd-head-value">1.00x</span>
-      </label>
-      <input id="kd-head" type="range" min="0.6" max="1.8" step="0.01" value="1">
-
-      <label class="kd-label" for="kd-head-ratio">Anime head-to-character ratio</label>
-      <select id="kd-head-ratio">
-        <option value="3">Chibi — 1:3</option>
-        <option value="6" selected>Standard anime — 1:6</option>
-        <option value="8">Heroic anime — 1:8</option>
-      </select>
-
-      <div class="kd-section-title">Material & surface</div>
-
-      <label class="kd-label" for="kd-material">Material preset</label>
-      <select id="kd-material">
-        <option value="toon">Anime Toon</option>
-        <option value="chrome">Glossy Chrome</option>
-        <option value="glass">Translucent Glass</option>
-        <option value="skin">Soft Matte</option>
-        <option value="clay">Matte Clay</option>
-        <option value="wire">Holographic Wireframe</option>
-        <option value="neon">Liquid Neon</option>
-      </select>
-
-      <div class="kd-chips" id="kd-material-chips" style="margin-top:9px">
-        <button data-material="toon">Cel-Shaded</button>
-        <button data-material="chrome">Chrome</button>
-        <button data-material="glass">Glass</button>
-        <button data-material="clay">Clay</button>
-        <button data-material="wire">Wireframe</button>
-        <button data-material="neon">Neon</button>
-      </div>
-
-      <label class="kd-label">
-        Surface roughness <span class="kd-value" id="kd-rough-value">0.35</span>
-      </label>
-      <input id="kd-roughness" type="range" min="0" max="1" step="0.01" value="0.35">
-
-      <label class="kd-label">
-        Glow intensity <span class="kd-value" id="kd-glow-value">0.50</span>
-      </label>
-      <input id="kd-glow" type="range" min="0" max="3" step="0.05" value="0.5">
-
-      <label class="kd-label" for="kd-pattern">Graphic pattern</label>
-      <select id="kd-pattern">
-        <option value="none">No pattern</option>
-        <option value="grid">Geometric grid</option>
-        <option value="stripes">Energy stripes</option>
-        <option value="dots">Dot matrix</option>
-      </select>
-
-      <div class="kd-section-title">Motion concept</div>
-      <label class="kd-label" for="kd-motion">Motion preset</label>
-      <select id="kd-motion">
-        <option value="standing">Standing presenter</option>
-        <option value="action">Anime action concept</option>
-        <option value="walking">Walking concept</option>
-        <option value="floating">Floating / zero gravity</option>
-        <option value="seated">Seated podcast concept</option>
-      </select>
+    <div class="center">
+      <button class="text-button" onclick="showScreen('forgotScreen')">
+        Forgot password?
+      </button>
     </div>
 
-    <div class="kd-panel">
-      <div id="kd-viewport"></div>
-      <p class="kd-view-note">
-        Drag to rotate · Scroll to zoom · Preview updates when controls change
+    <hr class="divider">
+
+    <p class="subtitle">New to our platform?</p>
+    <button class="secondary" onclick="showScreen('registerScreen')">
+      Create an Account
+    </button>
+
+    <div id="loginMessage" class="message" role="status"></div>
+  </section>
+
+  <!-- REGISTER -->
+  <section id="registerScreen" class="card hidden">
+    <h1>Create Account</h1>
+    <p class="subtitle">
+      Register to begin creating with AI.
+    </p>
+
+    <form onsubmit="register(event)">
+      <label for="registerName">Full Name</label>
+      <input id="registerName" autocomplete="name"
+        placeholder="Your name" required>
+
+      <label for="registerEmail">Email Address</label>
+      <input id="registerEmail" type="email"
+        autocomplete="email"
+        placeholder="Enter your email" required>
+
+      <label for="registerPassword">Create Password</label>
+      <input id="registerPassword" type="password"
+        autocomplete="new-password"
+        minlength="10"
+        placeholder="At least 10 characters" required>
+
+      <button class="primary" type="submit">
+        Create Account & Send OTP
+      </button>
+    </form>
+
+    <button class="text-button" onclick="showScreen('loginScreen')">
+      Already registered? Sign in
+    </button>
+
+    <div id="registerMessage" class="message" role="status"></div>
+  </section>
+
+  <!-- OTP -->
+  <section id="otpScreen" class="card hidden">
+    <h1>Verify Your Email</h1>
+    <p class="subtitle">
+      Enter the six-digit code sent to your email address.
+    </p>
+
+    <form onsubmit="verifyOTP(event)">
+      <label for="otpEmail">Email Address</label>
+      <input id="otpEmail" type="email" readonly>
+
+      <label for="otpCode">Six-Digit Verification Code</label>
+      <input id="otpCode" inputmode="numeric"
+        autocomplete="one-time-code"
+        maxlength="6" pattern="[0-9]{6}"
+        placeholder="Enter OTP" required>
+
+      <button class="primary" type="submit">
+        Verify Email
+      </button>
+    </form>
+
+    <button class="secondary" onclick="resendOTP()">
+      Resend OTP
+    </button>
+
+    <div id="otpMessage" class="message" role="status"></div>
+  </section>
+
+  <!-- FORGOT PASSWORD -->
+  <section id="forgotScreen" class="card hidden">
+    <h1>Reset Password</h1>
+    <p class="subtitle">
+      Enter your registered email to request a password reset.
+    </p>
+
+    <form onsubmit="forgotPassword(event)">
+      <label for="forgotEmail">Registered Email</label>
+      <input id="forgotEmail" type="email"
+        placeholder="Enter your email" required>
+
+      <button class="primary" type="submit">
+        Send Reset Instructions
+      </button>
+    </form>
+
+    <button class="text-button" onclick="showScreen('loginScreen')">
+      Back to Sign In
+    </button>
+
+    <div id="forgotMessage" class="message" role="status"></div>
+  </section>
+
+</main>
+
+<!-- DASHBOARD -->
+<main id="dashboard" class="hidden">
+
+  <nav class="topbar">
+    <img src="/assets/brand-logo.png" alt="Brand logo">
+    <div>
+      <span id="userDisplay"></span>
+      <button onclick="logout()">Sign Out</button>
+    </div>
+  </nav>
+
+  <section id="homeView">
+    <div class="welcome center">
+      <h1>Your Creative Universe</h1>
+      <p class="subtitle">
+        Explore your AI creation tools and professional workspaces.
       </p>
-
-      <div class="kd-actions">
-        <button id="kd-reset">Reset preview</button>
-        <button id="kd-rotate">Auto rotate: Off</button>
-        <button id="kd-export">Export configuration JSON</button>
-        <button class="kd-primary" id="kd-copy-prompt">Copy generation prompt</button>
-      </div>
-
-      <div class="kd-status" id="kd-status">3D preview initializing...</div>
-      <pre id="kd-json-preview" style="white-space:pre-wrap;overflow-wrap:anywhere;color:#9fb2cf;font-size:11px;margin-top:12px"></pre>
     </div>
-  </div>
-</section>
 
-<script type="module">
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
-import { OrbitControls } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js";
+    <div class="workspace-grid">
 
-(() => {
-  const root = document.getElementById("kd-character-studio");
-  if (!root) return;
+      <article class="workspace" onclick="openWorkspace('image')">
+        <div class="symbol">✦</div>
+        <h3>AI Image Studio</h3>
+        <p>Create cinematic AI images and digital artwork.</p>
+      </article>
 
-  const $ = (id) => document.getElementById(id);
-  const viewport = $("kd-viewport");
-  const status = $("kd-status");
+      <article class="workspace" onclick="openWorkspace('video')">
+        <div class="symbol">▶</div>
+        <h3>AI Video Studio</h3>
+        <p>Plan video scenes and connect video generation models.</p>
+      </article>
 
-  const scene = new THREE.Scene();
-  scene.background = new THREE.Color("#0a1222");
+      <article class="workspace" onclick="openWorkspace('avatar')">
+        <div class="symbol">◉</div>
+        <h3>Avatar Studio</h3>
+        <p>Design avatar and presenter projects.</p>
+      </article>
 
-  const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
-  camera.position.set(5, 3.2, 7);
+      <article class="workspace" onclick="openWorkspace('character')">
+        <div class="symbol">◇</div>
+        <h3>3D Character Studio</h3>
+        <p>Explore character structure, proportions and materials.</p>
+      </article>
 
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.1;
-  viewport.appendChild(renderer.domElement);
+      <article class="workspace" onclick="openWorkspace('voice')">
+        <div class="symbol">♫</div>
+        <h3>Voice Studio</h3>
+        <p>Prepare voiceover and narration projects.</p>
+      </article>
 
-  const controls = new OrbitControls(camera, renderer.domElement);
-  controls.enableDamping = true;
-  controls.target.set(0, 1.4, 0);
-  controls.autoRotate = false;
-  controls.autoRotateSpeed = 1.3;
+      <article class="workspace" onclick="openWorkspace('projects')">
+        <div class="symbol">▣</div>
+        <h3>Projects & Library</h3>
+        <p>Organize your creative projects and saved work.</p>
+      </article>
 
-  scene.add(new THREE.HemisphereLight(0xb9d8ff, 0x172035, 2));
+    </div>
+  </section>
 
-  const keyLight = new THREE.DirectionalLight(0xffe1aa, 3);
-  keyLight.position.set(4, 7, 5);
-  keyLight.castShadow = true;
-  scene.add(keyLight);
+  <!-- WORKSPACE -->
+  <section id="workspaceView" class="hidden">
+    <button class="secondary" onclick="backHome()">
+      ← Back to Dashboard
+    </button>
 
-  const rimLight = new THREE.PointLight(0x4d8cff, 30, 12);
-  rimLight.position.set(-4, 3, -3);
-  scene.add(rimLight);
+    <div class="workspace-panel">
+      <h2 id="workspaceTitle">Creative Workspace</h2>
+      <p id="workspaceDescription" class="subtitle"></p>
 
-  const floor = new THREE.Mesh(
-    new THREE.CircleGeometry(5, 64),
-    new THREE.MeshStandardMaterial({ color: "#111d32", roughness: 0.8 })
-  );
-  floor.rotation.x = -Math.PI / 2;
-  floor.position.y = -0.04;
-  floor.receiveShadow = true;
-  scene.add(floor);
+      <label for="creationPrompt">Describe Your Idea</label>
+      <textarea id="creationPrompt"
+        placeholder="Describe what you want to create..."></textarea>
 
-  const grid = new THREE.GridHelper(10, 24, 0x435477, 0x263653);
-  grid.position.y = -0.025;
-  scene.add(grid);
+      <button class="primary" onclick="prepareCreation()">
+        Prepare Creation
+      </button>
 
-  const character = new THREE.Group();
-  scene.add(character);
+      <div id="workspaceStatus" class="status"></div>
+    </div>
+  </section>
 
-  const parts = {};
+</main>
 
-  function makeMaterial() {
-    return new THREE.MeshStandardMaterial({
-      color: "#c9d8ec",
-      roughness: 0.35,
-      metalness: 0.05
+<footer>
+  AI STUDIO & ENTERPRISES · Premium AI Creation Platform
+  <br>Secure creative workspace
+</footer>
+
+<script>
+const API = "/api";
+
+let pendingEmail = "";
+let currentWorkspace = "";
+
+function showScreen(screenId) {
+  document.querySelectorAll("#authArea > section")
+    .forEach(section => section.classList.add("hidden"));
+
+  document.getElementById(screenId).classList.remove("hidden");
+
+  document.getElementById("authArea").classList.remove("hidden");
+  document.getElementById("dashboard").classList.add("hidden");
+}
+
+function message(id, text) {
+  document.getElementById(id).textContent = text;
+}
+
+async function apiRequest(path, data) {
+  const response = await fetch(API + path, {
+    method: "POST",
+    credentials: "same-origin",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data)
+  });
+
+  const result = await response.json().catch(() => ({}));
+
+  if (!response.ok) {
+    throw new Error(result.error || "Request failed. Please try again.");
+  }
+
+  return result;
+}
+
+/* REGISTRATION */
+
+async function register(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("registerName").value.trim();
+  const email = document.getElementById("registerEmail").value.trim();
+  const password = document.getElementById("registerPassword").value;
+
+  try {
+    message("registerMessage", "Sending verification code...");
+
+    await apiRequest("/auth/register", {
+      name, email, password
     });
+
+    pendingEmail = email;
+    document.getElementById("otpEmail").value = email;
+    document.getElementById("otpCode").value = "";
+
+    showScreen("otpScreen");
+    message("otpMessage", "Check your inbox for your verification code.");
+
+  } catch (error) {
+    message("registerMessage", error.message);
   }
+}
 
-  const sharedMaterial = makeMaterial();
+/* VERIFY OTP */
 
-  function addPart(name, geometry, position, scale = [1, 1, 1]) {
-    const mesh = new THREE.Mesh(geometry, sharedMaterial);
-    mesh.name = name;
-    mesh.position.set(...position);
-    mesh.scale.set(...scale);
-    mesh.castShadow = true;
-    mesh.receiveShadow = true;
-    character.add(mesh);
-    parts[name] = mesh;
-    return mesh;
+async function verifyOTP(event) {
+  event.preventDefault();
+
+  const email = document.getElementById("otpEmail").value.trim();
+  const otp = document.getElementById("otpCode").value.trim();
+
+  try {
+    message("otpMessage", "Verifying your email...");
+
+    await apiRequest("/auth/verify", { email, otp });
+
+    message("otpMessage", "Email verified. Please sign in.");
+
+    setTimeout(() => showScreen("loginScreen"), 1000);
+
+  } catch (error) {
+    message("otpMessage", error.message);
   }
+}
 
-  function buildCharacter() {
-    Object.values(parts).forEach((part) => {
-      character.remove(part);
-      part.geometry.dispose();
+/* RESEND OTP */
+
+async function resendOTP() {
+  try {
+    await apiRequest("/auth/resend-otp", {
+      email: pendingEmail || document.getElementById("otpEmail").value
     });
-    Object.keys(parts).forEach((key) => delete parts[key]);
 
-    const sphere = (r = 0.5) => new THREE.SphereGeometry(r, 32, 24);
-    const cylinder = (r1, r2, h) => new THREE.CylinderGeometry(r1, r2, h, 24);
+    message("otpMessage", "A new verification code has been requested.");
 
-    addPart("core", sphere(), [0, 1.55, 0], [0.58, 0.75, 0.38]);
-    addPart("upper", sphere(), [0, 2.25, 0], [0.72, 0.42, 0.36]);
-    addPart("head", sphere(), [0, 2.95, 0], [0.34, 0.42, 0.34]);
-
-    addPart("leftArm", cylinder(0.13, 0.18, 1.0), [-0.78, 1.85, 0], [1, 1, 1]);
-    addPart("rightArm", cylinder(0.13, 0.18, 1.0), [0.78, 1.85, 0], [1, 1, 1]);
-
-    addPart("leftLeg", cylinder(0.16, 0.22, 1.15), [-0.28, 0.65, 0], [1, 1, 1]);
-    addPart("rightLeg", cylinder(0.16, 0.22, 1.15), [0.28, 0.65, 0], [1, 1, 1]);
-
-    addPart("leftFoot", sphere(0.25), [-0.28, 0.12, 0.12], [0.8, 0.45, 1.3]);
-    addPart("rightFoot", sphere(0.25), [0.28, 0.12, 0.12], [0.8, 0.45, 1.3]);
-
-    addPart("leftHand", sphere(0.17), [-0.78, 1.3, 0], [1, 1, 1]);
-    addPart("rightHand", sphere(0.17), [0.78, 1.3, 0], [1, 1, 1]);
-
-    updateShape();
-    updateMaterial();
+  } catch (error) {
+    message("otpMessage", error.message);
   }
+}
 
-  function updateShape() {
-    const scale = Number($("kd-scale").value);
-    const upper = Number($("kd-upper").value);
-    const core = Number($("kd-core").value);
-    const base = Number($("kd-base").value);
-    const head = Number($("kd-head").value);
+/* LOGIN */
 
-    character.scale.setScalar(scale);
+async function login(event) {
+  event.preventDefault();
 
-    parts.upper.scale.set(0.72 * upper, 0.42, 0.36 * upper);
-    parts.core.scale.set(0.58 * core, 0.75, 0.38 * core);
-    parts.head.scale.set(0.34 * head, 0.42 * head, 0.34 * head);
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
 
-    parts.leftArm.position.x = -0.78 * upper;
-    parts.rightArm.position.x = 0.78 * upper;
+  try {
+    message("loginMessage", "Signing in...");
 
-    parts.leftLeg.position.x = -0.28 * base;
-    parts.rightLeg.position.x = 0.28 * base;
-    parts.leftFoot.position.x = -0.28 * base;
-    parts.rightFoot.position.x = 0.28 * base;
+    const result = await apiRequest("/auth/login", {
+      email, password
+    });
 
-    $("kd-scale-value").textContent = scale.toFixed(2) + "x";
-    $("kd-upper-value").textContent = upper.toFixed(2) + "x";
-    $("kd-core-value").textContent = core.toFixed(2) + "x";
-    $("kd-base-value").textContent = base.toFixed(2) + "x";
-    $("kd-head-value").textContent = head.toFixed(2) + "x";
-
-    updateJSON();
-  }
-
-  function updateMaterial() {
-    const preset = $("kd-material").value;
-    const roughness = Number($("kd-roughness").value);
-    const glow = Number($("kd-glow").value);
-
-    let material;
-
-    if (preset === "toon") {
-      material = new THREE.MeshToonMaterial({ color: "#8eb7ff" });
-    } else if (preset === "chrome") {
-      material = new THREE.MeshStandardMaterial({
-        color: "#dce8f7",
-        metalness: 1,
-        roughness
-      });
-    } else if (preset === "glass") {
-      material = new THREE.MeshPhysicalMaterial({
-        color: "#9bdcff",
-        metalness: 0,
-        roughness: Math.max(0.02, roughness),
-        transmission: 0.8,
-        thickness: 1,
-        transparent: true,
-        opacity: 0.85
-      });
-    } else if (preset === "wire") {
-      material = new THREE.MeshBasicMaterial({
-        color: "#50eaff",
-        wireframe: true
-      });
-    } else if (preset === "neon") {
-      material = new THREE.MeshStandardMaterial({
-        color: "#5428d8",
-        emissive: "#3820ff",
-        emissiveIntensity: glow,
-        roughness
-      });
-    } else if (preset === "clay") {
-      material = new THREE.MeshStandardMaterial({
-        color: "#b8a7a0",
-        roughness: 0.9,
-        metalness: 0
-      });
+    if (result.user) {
+      enterDashboard(result.user);
     } else {
-      material = new THREE.MeshStandardMaterial({
-        color: "#d6b5a0",
-        roughness: Math.max(0.5, roughness),
-        metalness: 0
-      });
+      message("loginMessage", "Login response was incomplete.");
     }
 
-    Object.values(parts).forEach((part) => {
-      part.material = material;
-    });
+  } catch (error) {
+    message("loginMessage", error.message);
+  }
+}
 
-    $("kd-rough-value").textContent = roughness.toFixed(2);
-    $("kd-glow-value").textContent = glow.toFixed(2);
+/* GOOGLE SIGN IN */
 
-    updateJSON();
+function googleLogin() {
+  window.location.href = API + "/auth/google";
+}
+
+/* PASSWORD RECOVERY */
+
+async function forgotPassword(event) {
+  event.preventDefault();
+
+  const email = document.getElementById("forgotEmail").value.trim();
+
+  try {
+    message("forgotMessage", "Requesting password reset...");
+
+    await apiRequest("/auth/forgot-password", { email });
+
+    message("forgotMessage",
+      "If an account exists for this email, reset instructions have been sent.");
+
+  } catch (error) {
+    message("forgotMessage", error.message);
+  }
+}
+
+/* DASHBOARD */
+
+function enterDashboard(user) {
+  document.getElementById("authArea").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("hidden");
+
+  document.getElementById("userDisplay").textContent =
+    user.name || user.email || "User";
+
+  document.getElementById("homeView").classList.remove("hidden");
+  document.getElementById("workspaceView").classList.add("hidden");
+}
+
+function logout() {
+  fetch(API + "/auth/logout", {
+    method: "POST",
+    credentials: "same-origin"
+  }).finally(() => {
+    document.getElementById("dashboard").classList.add("hidden");
+    showScreen("loginScreen");
+  });
+}
+
+/* CREATIVE WORKSPACES */
+
+const workspaces = {
+  image: {
+    title: "AI Image Studio",
+    description: "Prepare prompts for cinematic AI image creation."
+  },
+  video: {
+    title: "AI Video Studio",
+    description: "Prepare your video concepts and scene descriptions."
+  },
+  avatar: {
+    title: "Avatar Studio",
+    description: "Plan your avatar and presenter projects."
+  },
+  character: {
+    title: "3D Character Studio",
+    description: "Explore character structures, materials and proportions."
+  },
+  voice: {
+    title: "Voice Studio",
+    description: "Prepare narration and voiceover scripts."
+  },
+  projects: {
+    title: "Projects & Library",
+    description: "Your saved projects and creative workspace."
+  }
+};
+
+function openWorkspace(type) {
+  currentWorkspace = type;
+
+  const workspace = workspaces[type];
+
+  document.getElementById("homeView").classList.add("hidden");
+  document.getElementById("workspaceView").classList.remove("hidden");
+
+  document.getElementById("workspaceTitle").textContent =
+    workspace.title;
+
+  document.getElementById("workspaceDescription").textContent =
+    workspace.description;
+
+  document.getElementById("creationPrompt").value = "";
+  message("workspaceStatus", "");
+}
+
+function backHome() {
+  document.getElementById("workspaceView").classList.add("hidden");
+  document.getElementById("homeView").classList.remove("hidden");
+}
+
+function prepareCreation() {
+  const prompt = document.getElementById("creationPrompt").value.trim();
+
+  if (!prompt) {
+    message("workspaceStatus", "Please enter a description first.");
+    return;
   }
 
-  function getConfig() {
-    return {
-      version: "1.0",
-      mode: root.dataset.mode || "human",
-      description: $("kd-description").value,
-      outfit_description: $("kd-outfit").value,
-      design_proportions: {
-        unit: "ratio",
-        overall_scale: Number($("kd-scale").value),
-        upper_form_width: Number($("kd-upper").value),
-        core_depth: Number($("kd-core").value),
-        base_width: Number($("kd-base").value),
-        head_scale: Number($("kd-head").value),
-        anime_head_to_character_ratio: "1:" + $("kd-head-ratio").value
-      },
-      material_properties: {
-        preset: $("kd-material").value,
-        roughness: Number($("kd-roughness").value),
-        glow_intensity: Number($("kd-glow").value),
-        graphic_pattern: $("kd-pattern").value
-      },
-      motion_preset: $("kd-motion").value,
-      reference_image: "local preview only; not uploaded"
-    };
-  }
+  message("workspaceStatus",
+    "Your project description is ready. Connect the generation API to create your content.");
+}
 
-  function updateJSON() {
-    $("kd-json-preview").textContent = JSON.stringify(getConfig(), null, 2);
-  }
+/* INITIAL STATE */
 
-  function getPrompt() {
-    const c = getConfig();
-    return [
-      "Create a fictional 3D character or graphic structure.",
-      "Design mode: " + c.mode,
-      "Concept: " + (c.description || "Original futuristic character concept"),
-      "Outfit and surface design: " + (c.outfit_description || "Creative original design"),
-      "Design ratios: " + JSON.stringify(c.design_proportions),
-      "Material properties: " + JSON.stringify(c.material_properties),
-      "Motion concept: " + c.motion_preset,
-      "Use coherent lighting, detailed surfaces, clean composition and consistent design."
-    ].join("\n");
-  }
-
-  root.querySelectorAll("[data-mode]").forEach((button) => {
-    button.addEventListener("click", () => {
-      root.querySelectorAll("[data-mode]").forEach((b) => b.classList.remove("active"));
-      button.classList.add("active");
-      root.dataset.mode = button.dataset.mode;
-      updateJSON();
-    });
-  });
-
-  root.querySelectorAll("[data-material]").forEach((button) => {
-    button.addEventListener("click", () => {
-      $("kd-material").value = button.dataset.material;
-      updateMaterial();
-    });
-  });
-
-  [
-    "kd-scale", "kd-upper", "kd-core", "kd-base", "kd-head"
-  ].forEach((id) => $(id).addEventListener("input", updateShape));
-
-  ["kd-material", "kd-roughness", "kd-glow"].forEach((id) => {
-    $(id).addEventListener("input", updateMaterial);
-  });
-
-  [
-    "kd-description", "kd-outfit", "kd-head-ratio",
-    "kd-pattern", "kd-motion"
-  ].forEach((id) => {
-    $(id).addEventListener("input", updateJSON);
-    $(id).addEventListener("change", updateJSON);
-  });
-
-  $("kd-reference").addEventListener("change", (event) => {
-    const file = event.target.files?.[0];
-    const preview = $("kd-reference-preview");
-
-    if (!file) return;
-
-    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
-      status.textContent = "Please select a JPG, PNG or WebP image.";
-      event.target.value = "";
-      return;
-    }
-
-    if (file.size > 8 * 1024 * 1024) {
-      status.textContent = "Image must be smaller than 8 MB.";
-      event.target.value = "";
-      return;
-    }
-
-    if (preview.dataset.objectUrl) {
-      URL.revokeObjectURL(preview.dataset.objectUrl);
-    }
-
-    const objectUrl = URL.createObjectURL(file);
-    preview.src = objectUrl;
-    preview.dataset.objectUrl = objectUrl;
-    preview.style.display = "block";
-    status.textContent = "Reference image preview loaded locally.";
-  });
-
-  $("kd-reset").addEventListener("click", () => {
-    $("kd-scale").value = 1;
-    $("kd-upper").value = 1;
-    $("kd-core").value = 1;
-    $("kd-base").value = 1;
-    $("kd-head").value = 1;
-    $("kd-roughness").value = 0.35;
-    $("kd-glow").value = 0.5;
-    $("kd-material").value = "toon";
-    $("kd-head-ratio").value = "6";
-    $("kd-pattern").value = "none";
-    $("kd-motion").value = "standing";
-    updateShape();
-    updateMaterial();
-    status.textContent = "Preview settings reset.";
-  });
-
-  $("kd-rotate").addEventListener("click", () => {
-    controls.autoRotate = !controls.autoRotate;
-    $("kd-rotate").textContent = "Auto rotate: " + (controls.autoRotate ? "On" : "Off");
-  });
-
-  $("kd-copy-prompt").addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(getPrompt());
-      status.textContent = "Generation prompt copied.";
-    } catch {
-      status.textContent = "Clipboard access unavailable. Select and copy the prompt from the JSON/configuration area.";
-    }
-  });
-
-  $("kd-export").addEventListener("click", () => {
-    const blob = new Blob([JSON.stringify(getConfig(), null, 2)], {
-      type: "application/json"
-    });
-
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "krish-dara-character-config.json";
-    link.click();
-    URL.revokeObjectURL(url);
-    status.textContent = "Configuration JSON exported.";
-  });
-
-  function resize() {
-    const width = viewport.clientWidth;
-    const height = viewport.clientHeight;
-    if (!width || !height) return;
-
-    camera.aspect = width / height;
-    camera.updateProjectionMatrix();
-    renderer.setSize(width, height, false);
-  }
-
-  const resizeObserver = new ResizeObserver(resize);
-  resizeObserver.observe(viewport);
-
-  function animate() {
-    requestAnimationFrame(animate);
-    controls.update();
-    renderer.render(scene, camera);
-  }
-
-  buildCharacter();
-  resize();
-  updateJSON();
-  animate();
-
-  status.textContent =
-    "3D preview ready. This is a local design preview, not an AI-generated clone or rendered video.";
-})();
+showScreen("loginScreen");
 </script>
+
+</body>
+</html>
