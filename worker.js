@@ -6,13 +6,12 @@ export default {
     if (url.pathname === "/api/generate" && request.method === "POST") {
       try {
         const { prompt, negative_prompt, seed, media_type, is_published } = await request.json();
-        const usedSeed = seed ? Number(seed) : Math.floor(Math.random() * 999999999);
+const usedSeed = seed ? Number(seed) : Math.floor(Math.random() * 999999999);
 
-        const aiRes = await env.AI.run("@cf/black-forest-labs/flux-1-schnell", {
-          prompt: prompt || "Cinematic scene",
-          seed: usedSeed,
-          steps: 4
-        });
+const aiRes = await env.AI.run("@cf/black-forest-labs/flux-1-schnell", {
+  prompt: prompt || "Cinematic scene",
+  steps: 4
+});
 
         const dataUrl = `data:image/jpeg;base64,${aiRes.image}`;
         const id = crypto.randomUUID();
