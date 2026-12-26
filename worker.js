@@ -3,6 +3,9 @@ const PASSWORD_ITERATIONS = 100000;
 const OTP_LIFETIME = 10 * 60;
 const SESSION_LIFETIME = 7 * 24 * 60 * 60;
 
+const GOOGLE_REDIRECT_URI =
+  "https://krish-dara-ai-studio.krishdara20.workers.dev/api/auth/google/callback";
+
 // --------------------------------------------------
 // GENERAL HELPERS
 // --------------------------------------------------
@@ -13,7 +16,9 @@ function json(data, status = 200, headers = {}) {
 
 function randomHex(bytes = 32) {
   const data = crypto.getRandomValues(new Uint8Array(bytes));
-  return Array.from(data, b => b.toString(16).padStart(2, "0")).join("");
+  return Array.from(data, b =>
+    b.toString(16).padStart(2, "0")
+  ).join("");
 }
 
 async function sha256(value) {
@@ -22,11 +27,16 @@ async function sha256(value) {
     new TextEncoder().encode(value)
   );
 
-  return Array.from(new Uint8Array(digest),
-    b => b.toString(16).padStart(2, "0")).join("");
+  return Array.from(new Uint8Array(digest), b =>
+    b.toString(16).padStart(2, "0")
+  ).join("");
 }
 
 async function otpHash(userId, otp, env) {
+  if (!env.OTP_SECRET) {
+    throw new Error("OTP_SECRET is missing in Cloudflare.");
+  }
+
   const key = await crypto.subtle.importKey(
     "raw",
     new TextEncoder().encode(env.OTP_SECRET),
@@ -41,8 +51,9 @@ async function otpHash(userId, otp, env) {
     new TextEncoder().encode(`${userId}:${otp}`)
   );
 
-  return Array.from(new Uint8Array(signature),
-    b => b.toString(16).padStart(2, "0")).join("");
+  return Array.from(new Uint8Array(signature), b =>
+    b.toString(16).padStart(2, "0")
+  ).join("");
 }
 
 async function passwordHash(password) {
@@ -63,14 +74,17 @@ async function passwordHash(password) {
     hash: "SHA-256"
   }, key, 256);
 
-  const hash = Array.from(new Uint8Array(bits),
-    b => b.toString(16).padStart(2, "0")).join("");
+  const hash = Array.from(new Uint8Array(bits), b =>
+    b.toString(16).padStart(2, "0")
+  ).join("");
 
   return `pbkdf2$${PASSWORD_ITERATIONS}$${salt}$${hash}`;
 }
 
 async function checkPassword(password, stored) {
-  if (!stored) return false;
+  if (!stored || typeof password !== "string") {
+    return false;
+  }
 
   const [algorithm, iterationsText, salt, expected] =
     stored.split("$");
@@ -103,10 +117,58 @@ async function checkPassword(password, stored) {
     hash: "SHA-256"
   }, key, 256);
 
-  const actual = Array.from(new Uint8Array(bits),
-    b => b.toString(16).padStart(2, "0")).join("");
+  const actual = Array.from(new Uint8Array(bits), b =>
+    b.toString(16).padStart(2, "0")
+  ).join("");
 
   return actual === expected;
+}
+
+// --------------------------------------------------
+// COOKIE AND REDIRECT HELPERS
+// --------------------------------------------------
+
+function getCookie(request, name) {
+  const cookie = request.headers.get("Cookie") || "";
+
+  const escaped = name.replace(
+    /[.*+?^${}()|[\]\\]/g,
+    "\\$&"
+  );
+
+  const match = cookie.match(
+    new RegExp("(?:^|;\\s*)" + escaped + "=([^;]*)")
+  );
+
+  return match ? match[1] : null;
+}
+
+function redirectWithCookies(location, cookies = []) {
+  const headers = new Headers({
+    "Location": location,
+    "Cache-Control": "no-store"
+  });
+
+  for (const cookie of cookies) {
+    headers.append("Set-Cookie", cookie);
+  }
+
+  return new Response(null, {
+    status: 302,
+    headers
+  });
+}
+
+function sessionCookie(token) {
+  return `session_token=${token}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=${SESSION_LIFETIME}`;
+}
+
+function clearSessionCookie() {
+  return "session_token=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0";
+}
+
+function clearGoogleStateCookie() {
+  return "google_oauth_state=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0";
 }
 
 // --------------------------------------------------
@@ -118,30 +180,37 @@ async function sendOTP(email, otp, env) {
     throw new Error("Email configuration is missing.");
   }
 
-  const response = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      "Authorization": `Bearer ${env.RESEND_API_KEY}`,
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify({
-      from: "AI Studio <onboarding@resend.dev>",
-      to: [email],
-      subject: "Your AI Studio verification code",
-      html: `
-        <div style="font-family:Arial,sans-serif;padding:24px">
-          <h2>KRISH DARA AI STUDIO</h2>
-          <p>Your email verification code is:</p>
-          <h1 style="letter-spacing:8px">${otp}</h1>
-          <p>This code expires in 10 minutes.</p>
-          <p>Do not share this code with anyone.</p>
-        </div>
-      `
-    })
-  });
+  const response = await fetch(
+    "https://api.resend.com/emails",
+    {
+      method: "POST",
+      headers: {
+        "Authorization": `Bearer ${env.RESEND_API_KEY}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        from: "AI Studio <onboarding@resend.dev>",
+        to: [email],
+        subject: "Your AI Studio verification code",
+        html: `
+          <div style="font-family:Arial,sans-serif;padding:24px">
+            <h2>KRISH DARA AI STUDIO</h2>
+            <p>Your email verification code is:</p>
+            <h1 style="letter-spacing:8px">${otp}</h1>
+            <p>This code expires in 10 minutes.</p>
+            <p>Do not share this code with anyone.</p>
+          </div>
+        `
+      })
+    }
+  );
 
   if (!response.ok) {
-    throw new Error("Email delivery failed. Check your Resend configuration.");
+    const detail = await response.text();
+    console.error("Resend error:", detail);
+    throw new Error(
+      "Email delivery failed. Check your Resend configuration."
+    );
   }
 }
 
@@ -192,19 +261,38 @@ async function createOTP(userId, email, env) {
 }
 
 // --------------------------------------------------
-// SESSION AUTHENTICATION
+// SESSION MANAGEMENT
 // --------------------------------------------------
 
+async function createLoginSession(userId, env) {
+  const token = randomHex(32);
+  const tokenHash = await sha256(token);
+
+  const expiry =
+    Math.floor(Date.now() / 1000) + SESSION_LIFETIME;
+
+  await env.DB.prepare(
+    `INSERT INTO sessions
+     (id, user_id, token_hash, expires_at)
+     VALUES (?, ?, ?, ?)`
+  ).bind(
+    crypto.randomUUID(),
+    userId,
+    tokenHash,
+    expiry
+  ).run();
+
+  return token;
+}
+
 async function getAuthenticatedUser(request, env) {
-  const cookie = request.headers.get("Cookie") || "";
+  const token = getCookie(request, "session_token");
 
-  const match = cookie.match(
-    /(?:^|;\s*)session_token=([a-f0-9]+)/
-  );
+  if (!token || !/^[a-f0-9]{64}$/.test(token)) {
+    return null;
+  }
 
-  if (!match) return null;
-
-  const tokenHash = await sha256(match[1]);
+  const tokenHash = await sha256(token);
   const now = Math.floor(Date.now() / 1000);
 
   const session = await env.DB.prepare(
@@ -215,10 +303,205 @@ async function getAuthenticatedUser(request, env) {
   if (!session) return null;
 
   const user = await env.DB.prepare(
-    `SELECT id, name, email FROM users WHERE id = ?`
+    `SELECT id, name, email
+     FROM users WHERE id = ?`
   ).bind(session.user_id).first();
 
   return user || null;
+}
+
+// --------------------------------------------------
+// GOOGLE OAUTH: START LOGIN
+// --------------------------------------------------
+
+async function googleLoginStart(env) {
+  if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) {
+    return json({
+      error: "Google OAuth credentials are missing in Cloudflare."
+    }, 500);
+  }
+
+  const state = randomHex(32);
+
+  const googleURL = new URL(
+    "https://accounts.google.com/o/oauth2/v2/auth"
+  );
+
+  googleURL.search = new URLSearchParams({
+    client_id: env.GOOGLE_CLIENT_ID,
+    redirect_uri: GOOGLE_REDIRECT_URI,
+    response_type: "code",
+    scope: "openid email profile",
+    state,
+    prompt: "select_account"
+  }).toString();
+
+  return redirectWithCookies(
+    googleURL.toString(),
+    [
+      `google_oauth_state=${state}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=600`
+    ]
+  );
+}
+
+// --------------------------------------------------
+// GOOGLE OAUTH: CALLBACK
+// --------------------------------------------------
+
+async function googleLoginCallback(request, env) {
+  const url = new URL(request.url);
+
+  const returnedState = url.searchParams.get("state");
+  const savedState = getCookie(request, "google_oauth_state");
+  const code = url.searchParams.get("code");
+
+  if (
+    !returnedState ||
+    !savedState ||
+    returnedState !== savedState
+  ) {
+    return json({
+      error: "Google sign-in verification failed. Please try again."
+    }, 400, {
+      "Set-Cookie": clearGoogleStateCookie()
+    });
+  }
+
+  if (url.searchParams.get("error")) {
+    return redirectWithCookies(
+      `${url.origin}/?google_error=Google+sign-in+was+cancelled`,
+      [clearGoogleStateCookie()]
+    );
+  }
+
+  if (!code) {
+    return json({
+      error: "Google did not return an authorization code."
+    }, 400, {
+      "Set-Cookie": clearGoogleStateCookie()
+    });
+  }
+
+  if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) {
+    return json({
+      error: "Google OAuth credentials are missing in Cloudflare."
+    }, 500, {
+      "Set-Cookie": clearGoogleStateCookie()
+    });
+  }
+
+  // Exchange Google authorization code for access token.
+  const tokenResponse = await fetch(
+    "https://oauth2.googleapis.com/token",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      body: new URLSearchParams({
+        code,
+        client_id: env.GOOGLE_CLIENT_ID,
+        client_secret: env.GOOGLE_CLIENT_SECRET,
+        redirect_uri: GOOGLE_REDIRECT_URI,
+        grant_type: "authorization_code"
+      })
+    }
+  );
+
+  const tokenData = await tokenResponse.json();
+
+  if (!tokenResponse.ok || !tokenData.access_token) {
+    console.error(
+      "Google token exchange failed:",
+      tokenData.error
+    );
+
+    return redirectWithCookies(
+      `${url.origin}/?google_error=Google+authentication+failed`,
+      [clearGoogleStateCookie()]
+    );
+  }
+
+  // Get Google account profile.
+  const profileResponse = await fetch(
+    "https://www.googleapis.com/oauth2/v2/userinfo",
+    {
+      headers: {
+        "Authorization": `Bearer ${tokenData.access_token}`
+      }
+    }
+  );
+
+  const profile = await profileResponse.json();
+
+  if (
+    !profileResponse.ok ||
+    !profile.email ||
+    profile.verified_email !== true
+  ) {
+    return redirectWithCookies(
+      `${url.origin}/?google_error=Google+email+could+not+be+verified`,
+      [clearGoogleStateCookie()]
+    );
+  }
+
+  const email = String(profile.email)
+    .trim()
+    .toLowerCase();
+
+  const name = String(profile.name || "Google User")
+    .trim()
+    .slice(0, 100);
+
+  // Find an existing account.
+  let user = await env.DB.prepare(
+    `SELECT id, name, email, email_verified
+     FROM users WHERE email = ?`
+  ).bind(email).first();
+
+  // Create a new account if one does not exist.
+  if (!user) {
+    const userId = crypto.randomUUID();
+
+    await env.DB.prepare(
+      `INSERT INTO users
+       (id, name, email, password_hash, email_verified)
+       VALUES (?, ?, ?, NULL, 1)`
+    ).bind(
+      userId,
+      name,
+      email
+    ).run();
+
+    user = {
+      id: userId,
+      name,
+      email,
+      email_verified: 1
+    };
+  } else if (!user.email_verified) {
+    // Google has verified ownership of this email address.
+    await env.DB.prepare(
+      `UPDATE users
+       SET email_verified = 1
+       WHERE id = ?`
+    ).bind(user.id).run();
+  }
+
+  // Create a normal website session.
+  const sessionToken = await createLoginSession(
+    user.id,
+    env
+  );
+
+  // Redirect to homepage with authenticated session.
+  return redirectWithCookies(
+    url.origin + "/",
+    [
+      sessionCookie(sessionToken),
+      clearGoogleStateCookie()
+    ]
+  );
 }
 
 // --------------------------------------------------
@@ -239,17 +522,24 @@ export default {
         url.pathname === "/api/auth/register" &&
         request.method === "POST"
       ) {
-        const { name, email, password } = await request.json();
+        const { name, email, password } =
+          await request.json();
 
         const cleanName = String(name || "").trim();
-        const cleanEmail = String(email || "").trim().toLowerCase();
+        const cleanEmail = String(email || "")
+          .trim()
+          .toLowerCase();
 
         if (!cleanName || cleanName.length > 100) {
-          return json({ error: "Enter a valid name." }, 400);
+          return json({
+            error: "Enter a valid name."
+          }, 400);
         }
 
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
-          return json({ error: "Enter a valid email address." }, 400);
+          return json({
+            error: "Enter a valid email address."
+          }, 400);
         }
 
         if (
@@ -283,13 +573,22 @@ export default {
             `INSERT INTO users
              (id, name, email, password_hash, email_verified)
              VALUES (?, ?, ?, ?, 0)`
-          ).bind(userId, cleanName, cleanEmail, hash).run();
+          ).bind(
+            userId,
+            cleanName,
+            cleanEmail,
+            hash
+          ).run();
         } else {
           await env.DB.prepare(
             `UPDATE users
              SET name = ?, password_hash = ?
              WHERE id = ?`
-          ).bind(cleanName, hash, userId).run();
+          ).bind(
+            cleanName,
+            hash,
+            userId
+          ).run();
         }
 
         await createOTP(userId, cleanEmail, env);
@@ -310,7 +609,10 @@ export default {
       ) {
         const { email, otp } = await request.json();
 
-        const cleanEmail = String(email || "").trim().toLowerCase();
+        const cleanEmail = String(email || "")
+          .trim()
+          .toLowerCase();
+
         const cleanOTP = String(otp || "");
 
         if (!/^\d{6}$/.test(cleanOTP)) {
@@ -324,7 +626,9 @@ export default {
         ).bind(cleanEmail).first();
 
         if (!user) {
-          return json({ error: "Account not found." }, 404);
+          return json({
+            error: "Account not found."
+          }, 404);
         }
 
         const record = await env.DB.prepare(
@@ -391,7 +695,9 @@ export default {
       ) {
         const { email } = await request.json();
 
-        const cleanEmail = String(email || "").trim().toLowerCase();
+        const cleanEmail = String(email || "")
+          .trim()
+          .toLowerCase();
 
         const user = await env.DB.prepare(
           `SELECT id, email_verified
@@ -413,7 +719,7 @@ export default {
       }
 
       // ==============================================
-      // 4. LOGIN
+      // 4. EMAIL AND PASSWORD LOGIN
       // ==============================================
 
       if (
@@ -422,7 +728,9 @@ export default {
       ) {
         const { email, password } = await request.json();
 
-        const cleanEmail = String(email || "").trim().toLowerCase();
+        const cleanEmail = String(email || "")
+          .trim()
+          .toLowerCase();
 
         const user = await env.DB.prepare(
           `SELECT id, name, email, password_hash, email_verified
@@ -444,21 +752,10 @@ export default {
           }, 403);
         }
 
-        const token = randomHex(32);
-        const tokenHash = await sha256(token);
-        const expiry =
-          Math.floor(Date.now() / 1000) + SESSION_LIFETIME;
-
-        await env.DB.prepare(
-          `INSERT INTO sessions
-           (id, user_id, token_hash, expires_at)
-           VALUES (?, ?, ?, ?)`
-        ).bind(
-          crypto.randomUUID(),
+        const token = await createLoginSession(
           user.id,
-          tokenHash,
-          expiry
-        ).run();
+          env
+        );
 
         return json({
           ok: true,
@@ -468,8 +765,7 @@ export default {
             email: user.email
           }
         }, 200, {
-          "Set-Cookie":
-            `session_token=${token}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=${SESSION_LIFETIME}`
+          "Set-Cookie": sessionCookie(token)
         });
       }
 
@@ -481,13 +777,13 @@ export default {
         url.pathname === "/api/auth/logout" &&
         request.method === "POST"
       ) {
-        const cookie = request.headers.get("Cookie") || "";
-        const match = cookie.match(
-          /(?:^|;\s*)session_token=([a-f0-9]+)/
+        const token = getCookie(
+          request,
+          "session_token"
         );
 
-        if (match) {
-          const tokenHash = await sha256(match[1]);
+        if (token && /^[a-f0-9]{64}$/.test(token)) {
+          const tokenHash = await sha256(token);
 
           await env.DB.prepare(
             "DELETE FROM sessions WHERE token_hash = ?"
@@ -498,23 +794,34 @@ export default {
           ok: true,
           message: "Signed out successfully."
         }, 200, {
-          "Set-Cookie":
-            "session_token=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0"
+          "Set-Cookie": clearSessionCookie()
         });
       }
 
       // ==============================================
-      // 6. GOOGLE LOGIN PLACEHOLDER
+      // 6. GOOGLE SIGN-IN START
       // ==============================================
 
-      if (url.pathname === "/api/auth/google") {
-        return json({
-          error: "Google Sign-In needs OAuth configuration."
-        }, 501);
+      if (
+        url.pathname === "/api/auth/google" &&
+        request.method === "GET"
+      ) {
+        return await googleLoginStart(env);
       }
 
       // ==============================================
-      // 7. PASSWORD RECOVERY PLACEHOLDER
+      // 7. GOOGLE SIGN-IN CALLBACK
+      // ==============================================
+
+      if (
+        url.pathname === "/api/auth/google/callback" &&
+        request.method === "GET"
+      ) {
+        return await googleLoginCallback(request, env);
+      }
+
+      // ==============================================
+      // 8. PASSWORD RECOVERY PLACEHOLDER
       // ==============================================
 
       if (
@@ -539,7 +846,10 @@ export default {
       ];
 
       if (protectedRoutes.includes(url.pathname)) {
-        const user = await getAuthenticatedUser(request, env);
+        const user = await getAuthenticatedUser(
+          request,
+          env
+        );
 
         if (!user) {
           return json({
@@ -548,7 +858,7 @@ export default {
         }
 
         // ============================================
-        // 8. GENERATE AI IMAGE
+        // 9. GENERATE AI IMAGE
         // ============================================
 
         if (
@@ -563,7 +873,10 @@ export default {
             is_published
           } = await request.json();
 
-          if (!prompt || String(prompt).length > 2000) {
+          if (
+            !prompt ||
+            String(prompt).length > 2000
+          ) {
             return json({
               error: "Enter a prompt of up to 2000 characters."
             }, 400);
@@ -581,7 +894,13 @@ export default {
             }
           );
 
-          const dataUrl = `data:image/jpeg;base64,${aiRes.image}`;
+          if (!aiRes?.image) {
+            throw new Error("AI image generation returned no image.");
+          }
+
+          const dataUrl =
+            `data:image/jpeg;base64,${aiRes.image}`;
+
           const id = crypto.randomUUID();
 
           await env.DB.prepare(
@@ -607,22 +926,24 @@ export default {
           ).bind(user.id).run();
 
           const binaryString = atob(aiRes.image);
+
           const bytes = Uint8Array.from(
             binaryString,
-            m => m.codePointAt(0)
+            m => m.charCodeAt(0)
           );
 
           return new Response(bytes, {
             headers: {
               "Content-Type": "image/jpeg",
               "X-Creation-Id": id,
-              "X-Creation-Seed": String(usedSeed)
+              "X-Creation-Seed": String(usedSeed),
+              "Cache-Control": "no-store"
             }
           });
         }
 
         // ============================================
-        // 9. LOAD USER GALLERY
+        // 10. LOAD USER GALLERY
         // ============================================
 
         if (
@@ -650,7 +971,7 @@ export default {
         }
 
         // ============================================
-        // 10. LIKE A CREATION
+        // 11. LIKE A PUBLISHED CREATION
         // ============================================
 
         if (
@@ -658,6 +979,12 @@ export default {
           request.method === "POST"
         ) {
           const { creation_id } = await request.json();
+
+          if (!creation_id) {
+            return json({
+              error: "Creation ID is required."
+            }, 400);
+          }
 
           const result = await env.DB.prepare(
             `UPDATE creations
@@ -671,11 +998,13 @@ export default {
             }, 404);
           }
 
-          return json({ ok: true });
+          return json({
+            ok: true
+          });
         }
 
         // ============================================
-        // 11. SAVE VIDEO PROJECT
+        // 12. SAVE VIDEO PROJECT
         // ============================================
 
         if (
@@ -684,7 +1013,10 @@ export default {
         ) {
           const { title, scenes } = await request.json();
 
-          if (!Array.isArray(scenes) || scenes.length > 50) {
+          if (
+            !Array.isArray(scenes) ||
+            scenes.length > 50
+          ) {
             return json({
               error: "Invalid video scenes."
             }, 400);
@@ -706,7 +1038,7 @@ export default {
           ).run();
 
           for (let i = 0; i < scenes.length; i++) {
-            const scene = scenes[i];
+            const scene = scenes[i] || {};
 
             await env.DB.prepare(
               `INSERT INTO video_scenes
@@ -731,7 +1063,7 @@ export default {
         }
 
         // ============================================
-        // 12. TRANSLATE VIDEO SCRIPT
+        // 13. TRANSLATE VIDEO SCRIPT
         // ============================================
 
         if (
@@ -765,17 +1097,20 @@ export default {
       }
 
       // ==============================================
-      // 13. WEBSITE ASSETS AND HOMEPAGE
+      // 14. WEBSITE ASSETS AND HOMEPAGE
       // ==============================================
 
       return env.ASSETS.fetch(request);
 
     } catch (error) {
-      console.error("Worker error:", error.message);
+      console.error(
+        "Worker error:",
+        error?.stack || error?.message || String(error)
+      );
 
       return json({
         error: "Request failed. Please try again.",
-        detail: error.message
+        detail: error.message || "Unknown server error."
       }, 500);
     }
   }
