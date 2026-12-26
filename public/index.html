@@ -1,608 +1,1181 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#050505">
-<meta name="description" content="KRISH DARA AI Studio — a premium creative workspace.">
-<title>KRISH DARA AI Studio & Enterprises</title>
+<meta name="theme-color" content="#050509">
+<title>KRISH DARA | AI Studio & Enterprises</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --bg:#050505;
-  --panel:#101010;
-  --panel2:#171717;
-  --gold:#e8bd58;
-  --gold2:#f8dc91;
-  --muted:#aaa;
-  --border:rgba(232,189,88,.25);
+  --gold:#ffcf45;
+  --gold2:#fff0a6;
+  --dark:#03040a;
+  --line:rgba(255,207,69,.48);
+  --text:#fff;
 }
-* { box-sizing:border-box; }
-body {
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
   margin:0;
-  min-height:100vh;
-  background:var(--bg);
-  color:#fff;
+  background:var(--dark);
+  color:var(--text);
   font-family:Inter,Arial,sans-serif;
 }
-button,textarea,input { font:inherit; }
-button { cursor:pointer; }
-button:disabled { opacity:.55; cursor:not-allowed; }
-.hidden { display:none!important; }
+button,a{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.container{width:min(1600px,100%);margin:auto}
+.gold{color:var(--gold)}
+.hidden{display:none!important}
 
-.brand {
-  text-align:center;
-  padding:18px 12px 8px;
-}
-.brand img {
-  display:block;
-  width:min(340px,78vw);
-  max-height:190px;
-  object-fit:contain;
-  margin:auto;
-}
-.tagline {
-  color:var(--gold2);
-  font-family:Georgia,serif;
-  font-style:italic;
-  letter-spacing:2px;
-  font-size:14px;
-  margin-top:4px;
-}
-#dashboard {
-  width:min(1200px,100%);
-  margin:auto;
-  padding:12px 18px 30px;
-}
-.topbar {
+/* NAVIGATION */
+.navbar{
+  min-height:86px;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:15px;
-  flex-wrap:wrap;
-  padding:12px 5px 18px;
-  border-bottom:1px solid var(--border);
+  gap:20px;
+  padding:12px 3%;
+  background:rgba(2,3,8,.97);
+  border-bottom:1px solid var(--line);
+  position:relative;
+  z-index:10;
 }
-.topbar img {
-  width:110px;
-  max-height:70px;
-  object-fit:contain;
+.brand{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  min-width:290px;
 }
-.guest-label {
-  color:var(--gold2);
-  font-size:13px;
-  border:1px solid var(--border);
-  border-radius:30px;
-  padding:9px 13px;
-}
-.welcome {
-  text-align:center;
-  padding:35px 10px 22px;
-}
-.welcome h1 {
-  color:var(--gold2);
-  font-family:Georgia,serif;
-  font-size:clamp(27px,4vw,43px);
-  margin:0 0 12px;
-}
-.subtitle {
-  color:var(--muted);
-  font-size:14px;
-  line-height:1.7;
-}
-.workspace-grid {
+.brand-symbol{
+  width:78px;
+  height:62px;
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:16px;
-  margin:25px 0;
+  place-items:center;
+  position:relative;
+  color:var(--gold);
+  font-family:Cinzel,serif;
+  font-size:64px;
+  font-weight:800;
+  text-shadow:0 0 15px #d88b17;
 }
-.workspace {
-  text-align:left;
-  background:linear-gradient(145deg,#191919,#090909);
-  border:1px solid var(--border);
-  border-radius:15px;
-  padding:23px;
-  min-height:165px;
-  color:white;
+.brand-symbol:before{
+  content:"♛";
+  position:absolute;
+  top:-5px;
+  font-size:27px;
+}
+.brand-name{
+  font-family:Cinzel,serif;
+  color:var(--gold2);
+  font-size:25px;
+  font-weight:800;
+  white-space:nowrap;
+}
+.brand-sub{
+  color:var(--gold);
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:1.4px;
+  margin-top:3px;
+}
+.nav-divider{
+  height:52px;
+  width:1px;
+  background:var(--gold);
+  opacity:.7;
+}
+.nav-links{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  flex:1;
+}
+.nav-links a{
+  padding:12px 15px;
+  border-radius:30px;
+  font-size:14px;
+  font-weight:600;
+  white-space:nowrap;
   transition:.2s;
 }
-.workspace:hover {
-  transform:translateY(-3px);
-  border-color:var(--gold);
+.nav-links a:hover,
+.nav-links a.active{
+  color:#171000;
+  background:linear-gradient(110deg,#ffe58a,#ffb900);
+  box-shadow:0 0 17px #ffbd3d55;
 }
-.symbol {
+.nav-right{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.guest-pill{
+  border:1px solid var(--line);
   color:var(--gold2);
-  font-size:30px;
-  margin-bottom:13px;
+  border-radius:30px;
+  padding:10px 14px;
+  font-size:12px;
+  white-space:nowrap;
 }
-.workspace h3 {
-  color:var(--gold2);
-  margin:0 0 9px;
-}
-.workspace p {
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.6;
-  margin:0;
-}
-.panel {
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:16px;
-  padding:24px;
-  margin:20px 0;
-}
-.panel h2 {
-  color:var(--gold2);
-  font-family:Georgia,serif;
-}
-.panel label {
-  display:block;
-  color:#ddd;
-  font-size:13px;
-  margin:18px 0 8px;
-}
-textarea,input {
-  width:100%;
-  color:white;
-  background:#171717;
-  border:1px solid #444;
+.menu-toggle{
+  display:none;
+  color:var(--gold);
+  border:1px solid var(--line);
+  background:#111;
+  padding:9px 13px;
   border-radius:9px;
-  padding:13px;
-  outline:none;
 }
-textarea {
-  min-height:130px;
-  resize:vertical;
-}
-textarea:focus,input:focus { border-color:var(--gold); }
-.primary,.secondary {
-  border-radius:9px;
-  padding:13px 17px;
-  font-weight:700;
-  margin-top:13px;
-}
-.primary {
-  border:0;
-  background:linear-gradient(100deg,#b78629,#f4d783);
-  color:#17100a;
-}
-.secondary {
-  border:1px solid var(--border);
-  background:#171717;
-  color:var(--gold2);
-}
-.full { width:100%; }
-.status {
-  color:var(--gold2);
-  font-size:13px;
-  line-height:1.6;
-  margin-top:14px;
-  overflow-wrap:anywhere;
-}
-.preview {
-  display:block;
-  width:100%;
-  max-width:850px;
-  height:auto;
-  margin:20px auto 0;
-  border:1px solid var(--border);
-  border-radius:12px;
-}
-.gallery-grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
-  gap:14px;
-  margin-top:18px;
-}
-.gallery-item {
-  background:#171717;
-  border:1px solid var(--border);
-  border-radius:10px;
-  padding:10px;
+
+/* HERO */
+.hero{
+  min-height:390px;
+  position:relative;
   overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:45px 20px 30px;
+  background:
+    linear-gradient(90deg,rgba(1,4,15,.35),rgba(1,4,15,.50)),
+    url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=2200&q=90") center 48%/cover;
+  border-bottom:1px solid rgba(255,207,69,.45);
 }
-.gallery-item img {
-  width:100%;
-  height:160px;
-  object-fit:cover;
-  border-radius:7px;
+.hero:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(0deg,#03040a 0%,transparent 30%,rgba(0,0,0,.12) 70%,#03040a22);
 }
-.gallery-item p {
-  color:#ccc;
+.hero-content{
+  position:relative;
+  z-index:1;
+  max-width:850px;
+}
+.eyebrow{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:18px;
+  font-size:15px;
+  font-weight:800;
+  letter-spacing:5px;
+  margin-bottom:10px;
+}
+.eyebrow:before,
+.eyebrow:after{
+  content:"";
+  height:2px;
+  width:75px;
+  background:var(--gold);
+}
+.hero h1{
+  margin:0;
+  font-family:Cinzel,Georgia,serif;
+  font-size:clamp(48px,7vw,86px);
+  line-height:1.05;
+  color:#ffd86a;
+  text-shadow:0 4px 22px #ff9d20aa;
+}
+.hero h2{
+  font-family:Cinzel,Georgia,serif;
+  font-size:clamp(23px,3.4vw,43px);
+  margin:0 0 7px;
+  font-weight:500;
+  text-shadow:0 2px 12px #000;
+}
+.tagline{
+  color:#ffdb62;
+  font-family:Georgia,serif;
+  font-size:27px;
+  font-style:italic;
+  margin:5px 0 10px;
+}
+.hero-description{
+  max-width:720px;
+  margin:0 auto;
+  font-size:17px;
+  line-height:1.65;
+  color:#fff;
+  text-shadow:0 2px 5px #000;
+}
+.primary-button{
+  margin-top:20px;
+  padding:15px 28px;
+  border-radius:40px;
+  border:2px solid #ffe78d;
+  color:#171000;
+  background:linear-gradient(110deg,#ffe77c,#ffad08);
+  font-weight:800;
+  font-size:16px;
+  box-shadow:0 0 22px #ffb52c99;
+  transition:.2s;
+}
+.primary-button:hover{
+  transform:translateY(-3px);
+  box-shadow:0 0 30px #ffb52c;
+}
+
+/* WORKSPACE CARDS */
+.workspace-section{
+  padding:0 2.1% 15px;
+  margin-top:-2px;
+  position:relative;
+  z-index:2;
+}
+.workspace-grid{
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:15px;
+}
+.workspace-card{
+  overflow:hidden;
+  min-width:0;
+  border:1px solid #e9bd52;
+  border-radius:18px;
+  background:linear-gradient(180deg,#111a32,#05060b 75%);
+  box-shadow:0 0 13px #ffbd3b25;
+  transition:.25s;
+}
+.workspace-card:hover{
+  transform:translateY(-6px);
+  border-color:#fff0a6;
+  box-shadow:0 0 25px #ffbd3b66;
+}
+.card-image{
+  height:125px;
+  background-size:cover;
+  background-position:center;
+  position:relative;
+}
+.card-image:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(0deg,#080a12 0%,transparent 60%);
+}
+.card-content{
+  text-align:center;
+  padding:9px 10px 12px;
+}
+.card-content h3{
+  color:#ffe17a;
+  font-size:16px;
+  margin:0 0 7px;
+}
+.card-content p{
+  color:#f0f0f3;
   font-size:12px;
   line-height:1.5;
+  min-height:37px;
+  margin:0 0 9px;
+}
+.explore-button{
+  border:1px solid var(--gold);
+  border-radius:30px;
+  padding:7px 19px;
+  background:#08090e;
+  color:#ffdc65;
+  font-size:12px;
+  font-weight:700;
+  min-width:125px;
+}
+.explore-button:hover{
+  background:var(--gold);
+  color:#171000;
+}
+
+/* FEATURE STRIP */
+.feature-strip{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:10px;
+  padding:17px 3%;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  background:linear-gradient(90deg,#070912,#101526,#070912);
+}
+.feature{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:13px;
+  padding:3px 10px;
+  border-right:1px solid #a78b4b;
+  min-height:48px;
+}
+.feature:last-child{border:0}
+.feature-icon{
+  font-size:27px;
+  color:var(--gold);
+}
+.feature span:last-child{
+  font-size:13px;
+  line-height:1.5;
+  font-weight:600;
+}
+
+/* FOOTER */
+.footer{
+  min-height:125px;
+  padding:18px 15px 25px;
+  text-align:center;
+  background:
+    linear-gradient(0deg,rgba(1,4,15,.6),rgba(1,4,15,.82)),
+    url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1800&q=80") center 80%/cover;
+}
+.footer h2{
+  font-family:Cinzel,Georgia,serif;
+  font-size:35px;
+  color:#ffdb62;
+  margin:0 0 5px;
+}
+.footer p{
+  letter-spacing:6px;
+  font-size:12px;
+  margin:0;
+}
+.footer-small{
+  margin-top:18px;
+  font-size:11px;
+  color:#bfc2cf;
+}
+
+/* WORKSPACE PANEL */
+.workspace-panel{
+  display:none;
+  padding:35px 4%;
+  min-height:350px;
+  background:#070914;
+  border-top:1px solid var(--line);
+}
+.workspace-panel.visible{display:block}
+.panel-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+.panel-heading h2{
+  font-family:Cinzel,serif;
+  color:var(--gold);
+  font-size:28px;
+}
+.back-button{
+  padding:10px 18px;
+  color:var(--gold);
+  background:#10121e;
+  border:1px solid var(--line);
+  border-radius:20px;
+}
+.tool-box{
+  max-width:850px;
+  margin:20px auto;
+  padding:22px;
+  border:1px solid var(--line);
+  border-radius:15px;
+  background:#0c1020;
+}
+.tool-box label{
+  display:block;
+  color:#ffdc70;
+  margin:12px 0 7px;
+  font-size:13px;
+}
+.tool-box textarea,
+.tool-box input,
+.tool-box select{
+  width:100%;
+  padding:13px;
+  border-radius:8px;
+  border:1px solid #474052;
+  color:white;
+  background:#080a12;
+  outline:none;
+}
+.tool-box textarea{
+  min-height:110px;
+  resize:vertical;
+}
+.tool-box button{
+  padding:12px 20px;
+  border:0;
+  border-radius:25px;
+  background:linear-gradient(110deg,#ffe78b,#ffb800);
+  font-weight:800;
+  color:#151000;
+  margin-top:14px;
+}
+.tool-box button:disabled{
+  opacity:.6;
+  cursor:not-allowed;
+}
+.status-message{
+  color:#f5d77b;
+  font-size:13px;
+  margin-top:12px;
+}
+.preview-image{
+  max-width:100%;
+  max-height:500px;
+  display:block;
+  margin:20px auto;
+  border-radius:12px;
+  border:1px solid var(--line);
+}
+.download-button{
+  display:block;
+  width:100%;
+  max-width:320px;
+  margin:18px auto 5px!important;
+  padding:15px 20px!important;
+  border:2px solid #ffe58a!important;
+  border-radius:35px!important;
+  background:linear-gradient(110deg,#ffe77c,#ffad08)!important;
+  color:#171000!important;
+  font-size:16px;
+  font-weight:800;
+  box-shadow:0 0 18px #ffb52c66;
+}
+.download-button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 0 28px #ffb52c;
+}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+  gap:15px;
+}
+.gallery-item{
+  border:1px solid var(--line);
+  padding:10px;
+  border-radius:12px;
+  background:#101321;
+}
+.gallery-item img{
+  width:100%;
+  border-radius:8px;
+}
+.gallery-item p{
+  font-size:12px;
+  color:#ddd;
   overflow-wrap:anywhere;
 }
-.back {
-  margin:18px 0 0;
+
+/* RESPONSIVE */
+@media(max-width:1150px){
+  .workspace-grid{grid-template-columns:repeat(3,1fr)}
+  .nav-links{gap:2px}
+  .nav-links a{padding:10px 8px;font-size:12px}
+  .brand{min-width:235px}
+  .brand-name{font-size:19px}
+  .brand-symbol{font-size:52px;width:60px}
 }
-footer {
-  text-align:center;
-  color:#777;
-  font-size:12px;
-  padding:30px 10px;
+@media(max-width:760px){
+  .navbar{
+    min-height:70px;
+    flex-wrap:wrap;
+  }
+  .brand{min-width:0}
+  .brand-symbol{
+    width:48px;
+    height:48px;
+    font-size:45px;
+  }
+  .brand-symbol:before{font-size:19px}
+  .brand-name{font-size:16px}
+  .brand-sub{font-size:9px}
+  .nav-divider,.guest-pill{display:none}
+  .menu-toggle{display:block}
+  .nav-links{
+    display:none;
+    width:100%;
+    flex-direction:column;
+    align-items:stretch;
+    order:3;
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{font-size:14px}
+  .hero{
+    min-height:365px;
+    padding:45px 15px;
+  }
+  .eyebrow{
+    font-size:10px;
+    letter-spacing:2px;
+    gap:8px;
+  }
+  .eyebrow:before,.eyebrow:after{width:30px}
+  .hero-description{font-size:14px}
+  .tagline{font-size:22px}
+  .workspace-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+  }
+  .card-image{height:105px}
+  .card-content h3{font-size:13px}
+  .card-content p{font-size:11px}
+  .explore-button{min-width:100px}
+  .feature-strip{grid-template-columns:repeat(2,1fr)}
+  .feature{
+    border-right:0;
+    border-bottom:1px solid #6c5a32;
+    justify-content:flex-start;
+  }
+  .feature:last-child{grid-column:span 2}
+  .footer h2{font-size:25px}
 }
-@media(max-width:600px) {
-  #dashboard { padding:10px 12px 25px; }
-  .workspace-grid { grid-template-columns:1fr; }
-  .panel { padding:18px; }
+@media(max-width:390px){
+  .workspace-grid{grid-template-columns:1fr}
+  .card-image{height:160px}
 }
 </style>
 </head>
 
 <body>
-<header class="brand">
-  <img src="/assets/brand-logo.png"
-       alt="KRISH DARA AI Studio logo">
-  <div class="tagline">Premium AI Creation Platform</div>
-</header>
+<div class="container">
 
-<main id="dashboard">
-  <nav class="topbar">
-    <img src="/assets/brand-logo.png" alt="KRISH DARA">
-    <span class="guest-label" id="accountStatus">Connecting securely…</span>
+<header class="navbar">
+  <a href="#" class="brand" aria-label="KRISH DARA home">
+    <div class="brand-symbol">K</div>
+    <div>
+      <div class="brand-name">KRISH DARA</div>
+      <div class="brand-sub">AI STUDIO & ENTERPRISES</div>
+    </div>
+  </a>
+
+  <div class="nav-divider"></div>
+
+  <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+
+  <nav class="nav-links" id="navLinks">
+    <a href="#" class="active" onclick="showHome();return false">⌂ Home</a>
+    <a href="#workspaces" onclick="showHome();return true">✨ AI Tools</a>
+    <a href="#" onclick="openWorkspace('gallery');return false">▧ Gallery</a>
+    <a href="#" onclick="openWorkspace('projects');return false">📁 Projects</a>
+    <a href="#about" onclick="showHome();return true">ⓘ About</a>
+    <a href="#features" onclick="showHome();return true">♛ Pricing</a>
+    <a href="#support" onclick="showHome();return true">☏ Support</a>
   </nav>
 
-  <section id="homeView">
-    <div class="welcome">
-      <h1>Your Creative Universe</h1>
-      <p class="subtitle">
-        Explore your creative workspaces. No registration is required
-        to start using the available guest tools.
-      </p>
-    </div>
+  <div class="nav-right">
+    <span class="guest-pill" id="guestStatus">● Guest access</span>
+  </div>
+</header>
 
-    <div class="workspace-grid">
-      <button class="workspace" onclick="openWorkspace('image')">
-        <div class="symbol">✦</div>
-        <h3>AI Image Studio</h3>
-        <p>Generate cinematic AI images and digital artwork.</p>
-      </button>
+<main id="homeView">
 
-      <button class="workspace" onclick="openWorkspace('video')">
-        <div class="symbol">▶</div>
-        <h3>AI Video Studio</h3>
-        <p>Plan video concepts and save scene-based projects.</p>
-      </button>
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">PREMIUM AI CREATION PLATFORM</div>
+    <h1>KRISH DARA</h1>
+    <h2>AI STUDIO & ENTERPRISES</h2>
+    <div class="tagline">Imagine&nbsp; • &nbsp;Create&nbsp; • &nbsp;Innovate</div>
+    <p class="hero-description">
+      Your all-in-one platform for AI Images, Videos, Avatars,
+      3D Characters, Voiceovers and more — powered by
+      creative technology.
+    </p>
+    <button class="primary-button" onclick="scrollToWorkspaces()">
+      🚀 Start Creating Now →
+    </button>
+  </div>
+</section>
 
-      <button class="workspace" onclick="openWorkspace('avatar')">
-        <div class="symbol">◉</div>
-        <h3>Avatar Studio</h3>
-        <p>Prepare avatar and presenter concepts.</p>
-      </button>
+<section class="workspace-section" id="workspaces">
+  <div class="workspace-grid">
 
-      <button class="workspace" onclick="openWorkspace('character')">
-        <div class="symbol">◇</div>
-        <h3>3D Character Studio</h3>
-        <p>Plan character structure, materials and design.</p>
-      </button>
-
-      <button class="workspace" onclick="openWorkspace('voice')">
-        <div class="symbol">♫</div>
-        <h3>Voice Studio</h3>
-        <p>Prepare narration and voiceover scripts.</p>
-      </button>
-
-      <button class="workspace" onclick="openWorkspace('projects')">
-        <div class="symbol">▣</div>
-        <h3>Projects & Library</h3>
-        <p>View creations saved to your guest workspace.</p>
-      </button>
-    </div>
-  </section>
-
-  <section id="workspaceView" class="hidden">
-    <button class="secondary back" onclick="backHome()">← Back to Dashboard</button>
-
-    <div class="panel">
-      <h2 id="workspaceTitle">Creative Workspace</h2>
-      <p id="workspaceDescription" class="subtitle"></p>
-
-      <div id="promptArea">
-        <label for="creationPrompt">Describe your idea</label>
-        <textarea id="creationPrompt"
-          maxlength="2000"
-          placeholder="Describe what you want to create…"></textarea>
+    <article class="workspace-card">
+      <div class="card-image" style="background-image:url('https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=700&q=85')"></div>
+      <div class="card-content">
+        <h3>✨ AI Image Studio</h3>
+        <p>Create stunning AI images and digital art.</p>
+        <button class="explore-button" onclick="openWorkspace('image')">Explore →</button>
       </div>
+    </article>
 
-      <div id="imageOptions">
-        <label for="negativePrompt">Negative prompt (optional)</label>
-        <textarea id="negativePrompt"
-          maxlength="1000"
-          style="min-height:75px"
-          placeholder="Elements you do not want in the image…"></textarea>
+    <article class="workspace-card">
+      <div class="card-image" style="background-image:url('https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=700&q=85')"></div>
+      <div class="card-content">
+        <h3>▶ AI Video Studio</h3>
+        <p>Plan cinematic videos and save scene-based projects.</p>
+        <button class="explore-button" onclick="openWorkspace('video')">Explore →</button>
       </div>
+    </article>
 
-      <button id="mainAction" class="primary full" onclick="runWorkspaceAction()">
-        Generate Image
-      </button>
+    <article class="workspace-card">
+      <div class="card-image" style="background-image:url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=85')"></div>
+      <div class="card-content">
+        <h3>👤 Avatar Studio</h3>
+        <p>Design avatars and presenter concepts.</p>
+        <button class="explore-button" onclick="openWorkspace('avatar')">Explore →</button>
+      </div>
+    </article>
 
-      <div id="workspaceStatus" class="status" role="status"></div>
-      <img id="imagePreview" class="preview hidden" alt="Generated AI image">
-    </div>
+    <article class="workspace-card">
+      <div class="card-image" style="background-image:url('https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=700&q=85')"></div>
+      <div class="card-content">
+        <h3>🔶 3D Character Studio</h3>
+        <p>Explore character structure and materials.</p>
+        <button class="explore-button" onclick="openWorkspace('3d')">Explore →</button>
+      </div>
+    </article>
 
-    <div id="projectGallery" class="panel hidden">
-      <h2>Your Projects</h2>
-      <p class="subtitle">Recent creations saved in this guest session.</p>
-      <div id="galleryItems" class="gallery-grid"></div>
-    </div>
-  </section>
-</main>
+    <article class="workspace-card">
+      <div class="card-image" style="background-image:url('https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=700&q=85')"></div>
+      <div class="card-content">
+        <h3>♫ Voice Studio</h3>
+        <p>Prepare narration and professional voiceover scripts.</p>
+        <button class="explore-button" onclick="openWorkspace('voice')">Explore →</button>
+      </div>
+    </article>
 
-<footer>
-  KRISH DARA AI STUDIO & ENTERPRISES
-  <br>Premium AI Creation Platform
+    <article class="workspace-card">
+      <div class="card-image" style="background-image:url('https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=700&q=85')"></div>
+      <div class="card-content">
+        <h3>▦ Projects & Library</h3>
+        <p>Manage your creative projects and generated images.</p>
+        <button class="explore-button" onclick="openWorkspace('projects')">Explore →</button>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="feature-strip" id="features">
+  <div class="feature"><span class="feature-icon">ϟ</span><span>Lightning Fast<br>Performance</span></div>
+  <div class="feature"><span class="feature-icon">♢</span><span>Security-conscious<br>Architecture</span></div>
+  <div class="feature"><span class="feature-icon">☁</span><span>Cloud Powered<br>by Cloudflare</span></div>
+  <div class="feature"><span class="feature-icon">◇</span><span>Creative Tools<br>In One Place</span></div>
+  <div class="feature"><span class="feature-icon">☏</span><span>Support &<br>Assistance</span></div>
+</section>
+
+<footer class="footer" id="about">
+  <h2>Your Creative Universe Awaits</h2>
+  <p>DREAM&nbsp; • &nbsp;CREATE&nbsp; • &nbsp;ACHIEVE</p>
+  <div class="footer-small" id="support">
+    © <span id="year"></span> KRISH DARA AI STUDIO & ENTERPRISES
+  </div>
 </footer>
 
+</main>
+
+<!-- WORKSPACE AREA -->
+<section class="workspace-panel" id="workspacePanel">
+  <div class="panel-heading">
+    <h2 id="workspaceTitle">AI Workspace</h2>
+    <button class="back-button" onclick="showHome()">← Back to Home</button>
+  </div>
+
+  <!-- IMAGE STUDIO -->
+  <div id="imageWorkspace" class="tool-box hidden">
+    <h3 class="gold">AI Image Studio</h3>
+    <p>Describe the image you want to create.</p>
+
+    <label for="imagePrompt">Image prompt</label>
+    <textarea id="imagePrompt" placeholder="Describe your image in detail..."></textarea>
+
+    <button id="generateImageButton" onclick="generateImage()">Generate Image</button>
+
+    <div class="status-message" id="imageStatus"></div>
+
+    <img id="imagePreview" class="preview-image hidden" alt="Generated image preview">
+
+    <button
+      id="downloadImageButton"
+      class="download-button hidden"
+      onclick="downloadGeneratedImage()">
+      ⬇ Download Image
+    </button>
+  </div>
+
+  <!-- VIDEO STUDIO -->
+  <div id="videoWorkspace" class="tool-box hidden">
+    <h3 class="gold">AI Video Studio</h3>
+    <p>Prepare and save a video concept and its scene description.</p>
+
+    <label for="videoTitle">Project title</label>
+    <input id="videoTitle" placeholder="My cinematic video">
+
+    <label for="videoScript">Video script / concept</label>
+    <textarea id="videoScript" placeholder="Write your video concept and scene details..."></textarea>
+
+    <button onclick="saveVideo()">Save Video Project</button>
+    <div class="status-message" id="videoStatus"></div>
+  </div>
+
+  <!-- AVATAR STUDIO -->
+  <div id="avatarWorkspace" class="tool-box hidden">
+    <h3 class="gold">Avatar Studio</h3>
+    <p>Prepare your avatar and presenter concept.</p>
+
+    <label for="avatarPrompt">Avatar description</label>
+    <textarea id="avatarPrompt" placeholder="Describe the avatar, clothing, style and background..."></textarea>
+
+    <p class="status-message">Avatar generation is not connected to an AI provider yet.</p>
+  </div>
+
+  <!-- 3D STUDIO -->
+  <div id="threeDWorkspace" class="tool-box hidden">
+    <h3 class="gold">3D Character Studio</h3>
+
+    <label for="threeDPrompt">Character concept</label>
+    <textarea id="threeDPrompt" placeholder="Describe your 3D character and materials..."></textarea>
+
+    <p class="status-message">3D generation is not connected to a 3D AI provider yet.</p>
+  </div>
+
+  <!-- VOICE STUDIO -->
+  <div id="voiceWorkspace" class="tool-box hidden">
+    <h3 class="gold">Voice Studio</h3>
+
+    <label for="voiceScript">Voiceover script</label>
+    <textarea id="voiceScript" placeholder="Write your narration or voiceover script..."></textarea>
+
+    <p class="status-message">Voice generation is not connected to a voice AI provider yet.</p>
+  </div>
+
+  <!-- PROJECTS -->
+  <div id="projectsWorkspace" class="tool-box hidden">
+    <h3 class="gold">Projects & Library</h3>
+    <p>Your saved image creations and project gallery.</p>
+
+    <button onclick="loadGallery()">Refresh Gallery</button>
+
+    <div class="status-message" id="galleryStatus"></div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
+
+  <!-- GALLERY -->
+  <div id="galleryWorkspace" class="tool-box hidden">
+    <h3 class="gold">Gallery</h3>
+
+    <button onclick="loadGallery()">Refresh Gallery</button>
+
+    <div class="status-message" id="galleryStatus2"></div>
+    <div class="gallery-grid" id="galleryGrid2"></div>
+  </div>
+</section>
+
+</div>
+
 <script>
-"use strict";
-
-const API = "/api";
-let currentWorkspace = "";
+const API = "";
 let guestReady = false;
-let lastImageUrl = null;
+let generatedImageUrl = "";
+let generatedImageObjectUrl = null;
 
-const workspaceInfo = {
-  image: {
-    title: "AI Image Studio",
-    description: "Create an image from a written prompt using the connected Cloudflare AI model.",
-    action: "Generate Image",
-    prompt: true,
-    negative: true
-  },
-  video: {
-    title: "AI Video Studio",
-    description: "Prepare a video concept. Saving video scenes is supported by the backend; video rendering requires a connected video-generation provider.",
-    action: "Save Video Concept",
-    prompt: true,
-    negative: false
-  },
-  avatar: {
-    title: "Avatar Studio",
-    description: "Prepare an avatar or presenter concept. Avatar video generation is not connected yet.",
-    action: "Prepare Concept",
-    prompt: true,
-    negative: false
-  },
-  character: {
-    title: "3D Character Studio",
-    description: "Prepare a 3D character design brief. 3D model generation is not connected yet.",
-    action: "Prepare Concept",
-    prompt: true,
-    negative: false
-  },
-  voice: {
-    title: "Voice Studio",
-    description: "Prepare a narration script. Audio generation requires a connected voice provider.",
-    action: "Prepare Script",
-    prompt: true,
-    negative: false
-  },
-  projects: {
-    title: "Projects & Library",
-    description: "Browse your recent saved creations.",
-    action: "Refresh Projects",
-    prompt: false,
-    negative: false
-  }
-};
+document.getElementById("year").textContent = new Date().getFullYear();
 
-function setStatus(text) {
-  document.getElementById("workspaceStatus").textContent = text || "";
-}
+/* MOBILE MENU */
+document.getElementById("menuToggle").addEventListener("click", () => {
+  document.getElementById("navLinks").classList.toggle("open");
+});
 
-async function readJson(response) {
-  return response.json().catch(() => ({}));
-}
-
-async function apiPost(path, data) {
-  const response = await fetch(API + path, {
-    method: "POST",
-    credentials: "same-origin",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(data)
-  });
-  const result = await readJson(response);
-  if (!response.ok) {
-    throw new Error(result.error || "The request could not be completed.");
-  }
-  return result;
-}
-
+/* GUEST ACCESS */
 async function initializeGuest() {
-  const status = document.getElementById("accountStatus");
+  const status = document.getElementById("guestStatus");
+  status.textContent = "● Connecting...";
+
   try {
-    const response = await fetch(API + "/auth/guest", {
+    const response = await fetch(API + "/api/auth/guest", {
       method: "POST",
-      credentials: "same-origin",
-      headers: { "Content-Type": "application/json" },
-      body: "{}"
+      credentials: "include",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({})
     });
-    const result = await readJson(response);
-    if (!response.ok) throw new Error(result.error || "Guest access failed.");
+
+    if (!response.ok) {
+      throw new Error("Guest connection failed");
+    }
 
     guestReady = true;
-    status.textContent = "Guest Workspace · Ready";
+    status.textContent = "● Guest access active";
+    status.style.color = "#ffe18a";
+
   } catch (error) {
-    status.textContent = "Connection issue";
-    console.error(error);
-    alert("The website could not start a guest session. Check your Worker deployment and D1 database, then refresh.");
+    status.textContent = "● Guest mode";
+    status.style.color = "#ffca60";
+    console.error("Guest initialization:", error);
   }
 }
 
-function openWorkspace(type) {
-  if (!workspaceInfo[type]) return;
-  currentWorkspace = type;
+/* HOME NAVIGATION */
+function scrollToWorkspaces() {
+  document.getElementById("workspaces").scrollIntoView({
+    behavior:"smooth"
+  });
+}
 
-  const info = workspaceInfo[type];
+function hideAllWorkspaces() {
+  [
+    "imageWorkspace",
+    "videoWorkspace",
+    "avatarWorkspace",
+    "threeDWorkspace",
+    "voiceWorkspace",
+    "projectsWorkspace",
+    "galleryWorkspace"
+  ].forEach(id => {
+    document.getElementById(id).classList.add("hidden");
+  });
+}
+
+function openWorkspace(name) {
   document.getElementById("homeView").classList.add("hidden");
-  document.getElementById("workspaceView").classList.remove("hidden");
-  document.getElementById("workspaceTitle").textContent = info.title;
-  document.getElementById("workspaceDescription").textContent = info.description;
-  document.getElementById("mainAction").textContent = info.action;
-  document.getElementById("promptArea").classList.toggle("hidden", !info.prompt);
-  document.getElementById("imageOptions").classList.toggle("hidden", !info.negative);
-  document.getElementById("projectGallery").classList.toggle("hidden", type !== "projects");
-  document.getElementById("creationPrompt").value = "";
-  document.getElementById("negativePrompt").value = "";
-  document.getElementById("imagePreview").classList.add("hidden");
-  setStatus("");
 
-  if (type === "projects") loadGallery();
+  const panel = document.getElementById("workspacePanel");
+  panel.classList.add("visible");
+
+  hideAllWorkspaces();
+
+  const settings = {
+    image:["AI Image Studio","imageWorkspace"],
+    video:["AI Video Studio","videoWorkspace"],
+    avatar:["Avatar Studio","avatarWorkspace"],
+    "3d":["3D Character Studio","threeDWorkspace"],
+    voice:["Voice Studio","voiceWorkspace"],
+    projects:["Projects & Library","projectsWorkspace"],
+    gallery:["Gallery","galleryWorkspace"]
+  };
+
+  const selected = settings[name];
+
+  if (!selected) return;
+
+  document.getElementById("workspaceTitle").textContent = selected[0];
+  document.getElementById(selected[1]).classList.remove("hidden");
+
+  if (name === "projects" || name === "gallery") {
+    loadGallery();
+  }
+
+  panel.scrollIntoView({behavior:"smooth"});
+  document.getElementById("navLinks").classList.remove("open");
 }
 
-function backHome() {
-  document.getElementById("workspaceView").classList.add("hidden");
+function showHome() {
+  document.getElementById("workspacePanel").classList.remove("visible");
   document.getElementById("homeView").classList.remove("hidden");
-  currentWorkspace = "";
+
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
 }
 
-async function runWorkspaceAction() {
-  if (!guestReady) {
-    setStatus("Guest session is not ready. Refresh the page and try again.");
-    return;
-  }
-
-  const prompt = document.getElementById("creationPrompt").value.trim();
-  const button = document.getElementById("mainAction");
-
-  if (currentWorkspace !== "projects" && !prompt) {
-    setStatus("Please enter a description first.");
-    return;
-  }
-
-  if (currentWorkspace === "image") {
-    await generateImage(prompt, button);
-    return;
-  }
-
-  if (currentWorkspace === "video") {
-    await saveVideoConcept(prompt, button);
-    return;
-  }
-
-  if (currentWorkspace === "projects") {
-    await loadGallery();
-    return;
-  }
-
-  setStatus(
-    "Your concept is prepared in this workspace. The required " +
-    currentWorkspace + " generation provider has not been connected yet."
-  );
-}
-
-async function generateImage(prompt, button) {
+/* IMAGE GENERATION */
+async function generateImage() {
+  const prompt = document.getElementById("imagePrompt").value.trim();
+  const status = document.getElementById("imageStatus");
+  const button = document.getElementById("generateImageButton");
   const preview = document.getElementById("imagePreview");
-  const negativePrompt = document.getElementById("negativePrompt").value.trim();
+  const downloadButton = document.getElementById("downloadImageButton");
+
+  if (!prompt) {
+    status.textContent = "Please enter an image description.";
+    return;
+  }
 
   button.disabled = true;
-  button.textContent = "Generating…";
+  button.textContent = "Generating...";
+  status.textContent = "Your image is being generated...";
+
   preview.classList.add("hidden");
-  setStatus("Sending your prompt to the AI image model. This may take a little time.");
+  downloadButton.classList.add("hidden");
+
+  generatedImageUrl = "";
+
+  if (generatedImageObjectUrl) {
+    URL.revokeObjectURL(generatedImageObjectUrl);
+    generatedImageObjectUrl = null;
+  }
 
   try {
-    const response = await fetch(API + "/generate", {
-      method: "POST",
-      credentials: "same-origin",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        prompt,
-        negative_prompt: negativePrompt,
-        media_type: "image",
-        is_published: false
+    const response = await fetch(API + "/api/generate", {
+      method:"POST",
+      credentials:"include",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        prompt:prompt,
+        media_type:"image",
+        model_name:"@cf/black-forest-labs/flux-1-schnell"
       })
     });
 
     if (!response.ok) {
-      const error = await readJson(response);
-      throw new Error(error.error || "Image generation failed.");
+      let message = "Image generation failed.";
+
+      try {
+        const data = await response.json();
+        message = data.error || data.message || message;
+      } catch {}
+
+      throw new Error(message);
     }
 
-    const blob = await response.blob();
-    if (!blob.type.startsWith("image/")) {
-      throw new Error("The server did not return a valid image.");
+    const contentType = response.headers.get("content-type") || "";
+
+    if (contentType.includes("application/json")) {
+      const data = await response.json();
+
+      if (data.image_url) {
+        generatedImageUrl = data.image_url;
+      } else if (data.image) {
+        generatedImageUrl = data.image.startsWith("data:")
+          ? data.image
+          : "data:image/png;base64," + data.image;
+      } else {
+        throw new Error(data.error || "The server did not return an image.");
+      }
+
+      preview.src = generatedImageUrl;
+
+    } else {
+      const blob = await response.blob();
+
+      if (!blob.size) {
+        throw new Error("The generated image is empty.");
+      }
+
+      generatedImageObjectUrl = URL.createObjectURL(blob);
+      generatedImageUrl = generatedImageObjectUrl;
+      preview.src = generatedImageObjectUrl;
     }
 
-    if (lastImageUrl) URL.revokeObjectURL(lastImageUrl);
-    lastImageUrl = URL.createObjectURL(blob);
-    preview.src = lastImageUrl;
+    await new Promise((resolve, reject) => {
+      if (preview.complete && preview.naturalWidth > 0) {
+        resolve();
+        return;
+      }
+
+      preview.onload = () => resolve();
+      preview.onerror = () => reject(new Error("Could not display the generated image."));
+    });
+
     preview.classList.remove("hidden");
+    downloadButton.classList.remove("hidden");
 
-    setStatus("Image generated and saved to your guest Projects & Library.");
+    status.textContent = "Image generated successfully. Your image is ready to download.";
+
   } catch (error) {
-    setStatus(error.message);
+    status.textContent = error.message || "Unable to generate image.";
+    console.error("Image generation:", error);
+
   } finally {
     button.disabled = false;
     button.textContent = "Generate Image";
   }
 }
 
-async function saveVideoConcept(prompt, button) {
+/* DIRECT IMAGE DOWNLOAD */
+async function downloadGeneratedImage() {
+  const button = document.getElementById("downloadImageButton");
+  const status = document.getElementById("imageStatus");
+
+  if (!generatedImageUrl) {
+    status.textContent = "Please generate an image first.";
+    return;
+  }
+
   button.disabled = true;
-  button.textContent = "Saving…";
+  button.textContent = "Preparing Download...";
+
   try {
-    const result = await apiPost("/videos", {
-      title: prompt.slice(0, 90) || "Untitled Video Concept",
-      scenes: [{
-        script_text: prompt,
-        avatar_id: "stock-1",
-        voice_id: "en-US",
-        background_color: "#142b4b"
-      }]
-    });
-    setStatus("Video concept saved. Project ID: " + result.videoId +
-      ". Actual video rendering is not connected yet.");
+    let blob;
+
+    if (generatedImageUrl.startsWith("blob:")) {
+      const response = await fetch(generatedImageUrl);
+      blob = await response.blob();
+
+    } else if (generatedImageUrl.startsWith("data:")) {
+      const response = await fetch(generatedImageUrl);
+      blob = await response.blob();
+
+    } else {
+      const response = await fetch(generatedImageUrl, {
+        credentials:"include"
+      });
+
+      if (!response.ok) {
+        throw new Error("Could not retrieve the generated image for download.");
+      }
+
+      blob = await response.blob();
+    }
+
+    if (!blob.size) {
+      throw new Error("The image file is empty.");
+    }
+
+    const mime = blob.type || "image/png";
+
+    let extension = "png";
+
+    if (mime.includes("jpeg") || mime.includes("jpg")) {
+      extension = "jpg";
+    } else if (mime.includes("webp")) {
+      extension = "webp";
+    }
+
+    const temporaryUrl = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    const timestamp = new Date()
+      .toISOString()
+      .replace(/[:.]/g,"-");
+
+    link.href = temporaryUrl;
+    link.download = "KRISH-DARA-AI-IMAGE-" + timestamp + "." + extension;
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => {
+      URL.revokeObjectURL(temporaryUrl);
+    }, 30000);
+
+    status.textContent = "Download started. Check your device's Downloads folder.";
+
   } catch (error) {
-    setStatus(error.message);
+    console.error("Download error:",error);
+    status.textContent = error.message || "Download failed. Please try again.";
+
   } finally {
     button.disabled = false;
-    button.textContent = "Save Video Concept";
+    button.textContent = "⬇ Download Image";
   }
 }
 
-async function loadGallery() {
-  const container = document.getElementById("galleryItems");
-  container.innerHTML = "";
-  setStatus("Loading your saved projects…");
+/* VIDEO PROJECT SAVING */
+async function saveVideo() {
+  const title = document.getElementById("videoTitle").value.trim();
+  const script = document.getElementById("videoScript").value.trim();
+  const status = document.getElementById("videoStatus");
+
+  if (!title || !script) {
+    status.textContent = "Please enter both a title and video concept.";
+    return;
+  }
+
+  status.textContent = "Saving project...";
 
   try {
-    const response = await fetch(API + "/gallery", {
-      method: "GET",
-      credentials: "same-origin"
+    const response = await fetch(API + "/api/videos", {
+      method:"POST",
+      credentials:"include",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        title:title,
+        script:script,
+        scenes:[{
+          scene_order:1,
+          script_text:script
+        }]
+      })
     });
-    const result = await readJson(response);
-    if (!response.ok) throw new Error(result.error || "Could not load projects.");
 
-    const items = result.items || [];
-    if (!items.length) {
-      container.textContent = "No saved image creations yet. Generate an image to see it here.";
-    } else {
-      for (const item of items) {
-        const card = document.createElement("article");
-        card.className = "gallery-item";
+    const data = await response.json().catch(() => ({}));
 
-        if (item.asset_url && item.asset_url.startsWith("data:image/")) {
-          const img = document.createElement("img");
-          img.src = item.asset_url;
-          img.alt = "Saved AI creation";
-          card.appendChild(img);
-        }
-
-        const description = document.createElement("p");
-        description.textContent = item.prompt || "Saved creation";
-        card.appendChild(description);
-        container.appendChild(card);
-      }
+    if (!response.ok) {
+      throw new Error(data.error || "Could not save project.");
     }
-    setStatus("Projects loaded.");
+
+    status.textContent = "Project saved successfully.";
+
   } catch (error) {
-    setStatus(error.message);
+    status.textContent = error.message;
   }
 }
 
+/* GALLERY */
+async function loadGallery() {
+  const statusElements = [
+    document.getElementById("galleryStatus"),
+    document.getElementById("galleryStatus2")
+  ];
+
+  const grids = [
+    document.getElementById("galleryGrid"),
+    document.getElementById("galleryGrid2")
+  ];
+
+  statusElements.forEach(el => {
+    el.textContent = "Loading gallery...";
+  });
+
+  grids.forEach(el => {
+    el.innerHTML = "";
+  });
+
+  try {
+    const response = await fetch(API + "/api/gallery", {
+      method:"GET",
+      credentials:"include"
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Unable to load gallery.");
+    }
+
+    const items = Array.isArray(data)
+      ? data
+      : (data.creations || data.items || []);
+
+    if (!items.length) {
+      statusElements.forEach(el => {
+        el.textContent = "No creations yet. Start with AI Image Studio.";
+      });
+      return;
+    }
+
+    items.forEach(item => {
+      const url = item.asset_url || item.image_url || item.url;
+
+      if (!url) return;
+
+      grids.forEach(grid => {
+        const card = document.createElement("div");
+        card.className = "gallery-item";
+
+        const img = document.createElement("img");
+        img.src = url;
+        img.alt = item.prompt || "AI creation";
+
+        const caption = document.createElement("p");
+        caption.textContent = item.prompt || "AI creation";
+
+        card.append(img,caption);
+        grid.appendChild(card);
+      });
+    });
+
+    statusElements.forEach(el => {
+      el.textContent = "Gallery loaded.";
+    });
+
+  } catch (error) {
+    statusElements.forEach(el => {
+      el.textContent = error.message;
+    });
+  }
+}
+
+/* START WEBSITE */
 initializeGuest();
 </script>
+
 </body>
 </html>
