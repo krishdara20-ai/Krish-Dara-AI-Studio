@@ -1,754 +1,608 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#050505">
-<title>AI Studio & Enterprises | Premium AI Creation Platform</title>
+<meta name="description" content="KRISH DARA AI Studio — a premium creative workspace.">
+<title>KRISH DARA AI Studio & Enterprises</title>
 
 <style>
 :root {
-  --bg: #050505;
-  --panel: #101010;
-  --panel2: #171717;
-  --gold: #e8bd58;
-  --gold2: #f8dc91;
-  --muted: #aaa;
-  --border: rgba(232,189,88,.23);
+  --bg:#050505;
+  --panel:#101010;
+  --panel2:#171717;
+  --gold:#e8bd58;
+  --gold2:#f8dc91;
+  --muted:#aaa;
+  --border:rgba(232,189,88,.25);
 }
-
-* { box-sizing: border-box; }
-
+* { box-sizing:border-box; }
 body {
-  margin: 0;
-  background: var(--bg);
-  color: #fff;
-  font-family: Inter, Arial, sans-serif;
-  min-height: 100vh;
+  margin:0;
+  min-height:100vh;
+  background:var(--bg);
+  color:#fff;
+  font-family:Inter,Arial,sans-serif;
 }
-
-button, input { font: inherit; }
-
-button { cursor: pointer; }
-
-.hidden { display: none !important; }
+button,textarea,input { font:inherit; }
+button { cursor:pointer; }
+button:disabled { opacity:.55; cursor:not-allowed; }
+.hidden { display:none!important; }
 
 .brand {
-  text-align: center;
-  padding: 22px 12px 12px;
+  text-align:center;
+  padding:18px 12px 8px;
 }
-
 .brand img {
-  width: min(390px, 88vw);
-  max-height: 300px;
-  object-fit: contain;
-  display: block;
-  margin: auto;
+  display:block;
+  width:min(340px,78vw);
+  max-height:190px;
+  object-fit:contain;
+  margin:auto;
 }
-
 .tagline {
-  color: var(--gold2);
-  font-family: Georgia, serif;
-  font-style: italic;
-  letter-spacing: 2px;
-  font-size: 15px;
-  margin-top: 5px;
+  color:var(--gold2);
+  font-family:Georgia,serif;
+  font-style:italic;
+  letter-spacing:2px;
+  font-size:14px;
+  margin-top:4px;
 }
-
-.page {
-  width: min(100% - 28px, 470px);
-  margin: 20px auto 50px;
-}
-
-.card {
-  background: linear-gradient(145deg,#141414,#090909);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 27px;
-  box-shadow: 0 15px 55px #000;
-}
-
-h1, h2, h3 { margin-top: 0; }
-
-h1 {
-  font-family: Georgia, serif;
-  font-size: 28px;
-  text-align: center;
-}
-
-.subtitle {
-  color: var(--muted);
-  text-align: center;
-  font-size: 14px;
-  line-height: 1.6;
-}
-
-label {
-  display: block;
-  color: #ddd;
-  font-size: 13px;
-  margin: 17px 0 8px;
-}
-
-input {
-  width: 100%;
-  padding: 14px;
-  color: white;
-  background: #1b1b1b;
-  border: 1px solid #393939;
-  border-radius: 9px;
-  outline: none;
-}
-
-input:focus {
-  border-color: var(--gold);
-}
-
-.primary {
-  width: 100%;
-  border: 0;
-  border-radius: 9px;
-  padding: 14px;
-  margin-top: 20px;
-  background: linear-gradient(100deg,#b78629,#f4d783);
-  color: #17100a;
-  font-weight: 800;
-}
-
-.secondary {
-  width: 100%;
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  padding: 13px;
-  margin-top: 12px;
-  background: #171717;
-  color: white;
-}
-
-.text-button {
-  color: var(--gold2);
-  background: none;
-  border: 0;
-  padding: 8px;
-}
-
-.center { text-align: center; }
-
-.message {
-  margin-top: 14px;
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--gold2);
-}
-
-.divider {
-  border: 0;
-  border-top: 1px solid #333;
-  margin: 22px 0;
-}
-
-/* Dashboard */
-
 #dashboard {
-  width: min(1200px, 100%);
-  margin: auto;
-  padding: 15px;
+  width:min(1200px,100%);
+  margin:auto;
+  padding:12px 18px 30px;
 }
-
 .topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  padding: 15px;
-  border-bottom: 1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+  padding:12px 5px 18px;
+  border-bottom:1px solid var(--border);
 }
-
 .topbar img {
-  width: 125px;
-  max-height: 85px;
-  object-fit: contain;
+  width:110px;
+  max-height:70px;
+  object-fit:contain;
 }
-
-.topbar button {
-  background: #171717;
-  border: 1px solid var(--border);
-  color: var(--gold2);
-  border-radius: 8px;
-  padding: 10px 15px;
+.guest-label {
+  color:var(--gold2);
+  font-size:13px;
+  border:1px solid var(--border);
+  border-radius:30px;
+  padding:9px 13px;
 }
-
 .welcome {
-  padding: 35px 10px;
+  text-align:center;
+  padding:35px 10px 22px;
 }
-
 .welcome h1 {
-  color: var(--gold2);
-  font-size: clamp(26px,4vw,40px);
+  color:var(--gold2);
+  font-family:Georgia,serif;
+  font-size:clamp(27px,4vw,43px);
+  margin:0 0 12px;
 }
-
+.subtitle {
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.7;
+}
 .workspace-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-  gap: 16px;
-  margin-top: 25px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:16px;
+  margin:25px 0;
 }
-
 .workspace {
-  background: linear-gradient(145deg,#191919,#0b0b0b);
-  border: 1px solid var(--border);
-  border-radius: 15px;
-  padding: 23px;
-  min-height: 165px;
-  transition: .2s;
+  text-align:left;
+  background:linear-gradient(145deg,#191919,#090909);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:23px;
+  min-height:165px;
+  color:white;
+  transition:.2s;
 }
-
 .workspace:hover {
-  transform: translateY(-3px);
-  border-color: var(--gold);
+  transform:translateY(-3px);
+  border-color:var(--gold);
 }
-
-.workspace .symbol {
-  font-size: 30px;
-  margin-bottom: 15px;
+.symbol {
+  color:var(--gold2);
+  font-size:30px;
+  margin-bottom:13px;
 }
-
 .workspace h3 {
-  color: var(--gold2);
-  margin-bottom: 9px;
+  color:var(--gold2);
+  margin:0 0 9px;
 }
-
 .workspace p {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.6;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+  margin:0;
 }
-
-#workspaceView {
-  padding: 25px 5px;
+.panel {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:24px;
+  margin:20px 0;
 }
-
-.workspace-panel {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  padding: 25px;
-  border-radius: 15px;
-  margin-top: 20px;
+.panel h2 {
+  color:var(--gold2);
+  font-family:Georgia,serif;
 }
-
-.workspace-panel textarea {
-  width: 100%;
-  min-height: 120px;
-  padding: 14px;
-  background: #171717;
-  border: 1px solid #444;
-  border-radius: 9px;
-  color: white;
-  resize: vertical;
+.panel label {
+  display:block;
+  color:#ddd;
+  font-size:13px;
+  margin:18px 0 8px;
 }
-
+textarea,input {
+  width:100%;
+  color:white;
+  background:#171717;
+  border:1px solid #444;
+  border-radius:9px;
+  padding:13px;
+  outline:none;
+}
+textarea {
+  min-height:130px;
+  resize:vertical;
+}
+textarea:focus,input:focus { border-color:var(--gold); }
+.primary,.secondary {
+  border-radius:9px;
+  padding:13px 17px;
+  font-weight:700;
+  margin-top:13px;
+}
+.primary {
+  border:0;
+  background:linear-gradient(100deg,#b78629,#f4d783);
+  color:#17100a;
+}
+.secondary {
+  border:1px solid var(--border);
+  background:#171717;
+  color:var(--gold2);
+}
+.full { width:100%; }
 .status {
-  color: var(--gold2);
-  font-size: 13px;
-  margin-top: 15px;
+  color:var(--gold2);
+  font-size:13px;
+  line-height:1.6;
+  margin-top:14px;
+  overflow-wrap:anywhere;
 }
-
+.preview {
+  display:block;
+  width:100%;
+  max-width:850px;
+  height:auto;
+  margin:20px auto 0;
+  border:1px solid var(--border);
+  border-radius:12px;
+}
+.gallery-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:14px;
+  margin-top:18px;
+}
+.gallery-item {
+  background:#171717;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:10px;
+  overflow:hidden;
+}
+.gallery-item img {
+  width:100%;
+  height:160px;
+  object-fit:cover;
+  border-radius:7px;
+}
+.gallery-item p {
+  color:#ccc;
+  font-size:12px;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+.back {
+  margin:18px 0 0;
+}
 footer {
-  text-align: center;
-  color: #777;
-  font-size: 12px;
-  padding: 30px 10px;
+  text-align:center;
+  color:#777;
+  font-size:12px;
+  padding:30px 10px;
 }
-
 @media(max-width:600px) {
-  .card { padding: 21px; }
-  .brand img { width: min(310px,85vw); }
-  .workspace-grid { grid-template-columns: 1fr; }
+  #dashboard { padding:10px 12px 25px; }
+  .workspace-grid { grid-template-columns:1fr; }
+  .panel { padding:18px; }
 }
 </style>
 </head>
 
 <body>
-
-<!-- BRAND -->
 <header class="brand">
-  <img
-    src="/assets/brand-logo.png"
-    alt="AI Studio & Enterprises crowned K logo"
-  >
+  <img src="/assets/brand-logo.png"
+       alt="KRISH DARA AI Studio logo">
   <div class="tagline">Premium AI Creation Platform</div>
 </header>
 
-<!-- LOGIN -->
-<main id="authArea" class="page">
-
-  <section id="loginScreen" class="card">
-    <h1>Welcome Back</h1>
-    <p class="subtitle">
-      Sign in to access your creative workspace.
-    </p>
-
-    <button class="secondary" onclick="googleLogin()">
-      Continue with Google
-    </button>
-
-    <hr class="divider">
-
-    <form onsubmit="login(event)">
-      <label for="loginEmail">Email Address</label>
-      <input id="loginEmail" type="email" autocomplete="email"
-        placeholder="Enter your email" required>
-
-      <label for="loginPassword">Password</label>
-      <input id="loginPassword" type="password"
-        autocomplete="current-password"
-        placeholder="Enter your password" required>
-
-      <button class="primary" type="submit">Sign In</button>
-    </form>
-
-    <div class="center">
-      <button class="text-button" onclick="showScreen('forgotScreen')">
-        Forgot password?
-      </button>
-    </div>
-
-    <hr class="divider">
-
-    <p class="subtitle">New to our platform?</p>
-    <button class="secondary" onclick="showScreen('registerScreen')">
-      Create an Account
-    </button>
-
-    <div id="loginMessage" class="message" role="status"></div>
-  </section>
-
-  <!-- REGISTER -->
-  <section id="registerScreen" class="card hidden">
-    <h1>Create Account</h1>
-    <p class="subtitle">
-      Register to begin creating with AI.
-    </p>
-
-    <form onsubmit="register(event)">
-      <label for="registerName">Full Name</label>
-      <input id="registerName" autocomplete="name"
-        placeholder="Your name" required>
-
-      <label for="registerEmail">Email Address</label>
-      <input id="registerEmail" type="email"
-        autocomplete="email"
-        placeholder="Enter your email" required>
-
-      <label for="registerPassword">Create Password</label>
-      <input id="registerPassword" type="password"
-        autocomplete="new-password"
-        minlength="10"
-        placeholder="At least 10 characters" required>
-
-      <button class="primary" type="submit">
-        Create Account & Send OTP
-      </button>
-    </form>
-
-    <button class="text-button" onclick="showScreen('loginScreen')">
-      Already registered? Sign in
-    </button>
-
-    <div id="registerMessage" class="message" role="status"></div>
-  </section>
-
-  <!-- OTP -->
-  <section id="otpScreen" class="card hidden">
-    <h1>Verify Your Email</h1>
-    <p class="subtitle">
-      Enter the six-digit code sent to your email address.
-    </p>
-
-    <form onsubmit="verifyOTP(event)">
-      <label for="otpEmail">Email Address</label>
-      <input id="otpEmail" type="email" readonly>
-
-      <label for="otpCode">Six-Digit Verification Code</label>
-      <input id="otpCode" inputmode="numeric"
-        autocomplete="one-time-code"
-        maxlength="6" pattern="[0-9]{6}"
-        placeholder="Enter OTP" required>
-
-      <button class="primary" type="submit">
-        Verify Email
-      </button>
-    </form>
-
-    <button class="secondary" onclick="resendOTP()">
-      Resend OTP
-    </button>
-
-    <div id="otpMessage" class="message" role="status"></div>
-  </section>
-
-  <!-- FORGOT PASSWORD -->
-  <section id="forgotScreen" class="card hidden">
-    <h1>Reset Password</h1>
-    <p class="subtitle">
-      Enter your registered email to request a password reset.
-    </p>
-
-    <form onsubmit="forgotPassword(event)">
-      <label for="forgotEmail">Registered Email</label>
-      <input id="forgotEmail" type="email"
-        placeholder="Enter your email" required>
-
-      <button class="primary" type="submit">
-        Send Reset Instructions
-      </button>
-    </form>
-
-    <button class="text-button" onclick="showScreen('loginScreen')">
-      Back to Sign In
-    </button>
-
-    <div id="forgotMessage" class="message" role="status"></div>
-  </section>
-
-</main>
-
-<!-- DASHBOARD -->
-<main id="dashboard" class="hidden">
-
+<main id="dashboard">
   <nav class="topbar">
-    <img src="/assets/brand-logo.png" alt="Brand logo">
-    <div>
-      <span id="userDisplay"></span>
-      <button onclick="logout()">Sign Out</button>
-    </div>
+    <img src="/assets/brand-logo.png" alt="KRISH DARA">
+    <span class="guest-label" id="accountStatus">Connecting securely…</span>
   </nav>
 
   <section id="homeView">
-    <div class="welcome center">
+    <div class="welcome">
       <h1>Your Creative Universe</h1>
       <p class="subtitle">
-        Explore your AI creation tools and professional workspaces.
+        Explore your creative workspaces. No registration is required
+        to start using the available guest tools.
       </p>
     </div>
 
     <div class="workspace-grid">
-
-      <article class="workspace" onclick="openWorkspace('image')">
+      <button class="workspace" onclick="openWorkspace('image')">
         <div class="symbol">✦</div>
         <h3>AI Image Studio</h3>
-        <p>Create cinematic AI images and digital artwork.</p>
-      </article>
+        <p>Generate cinematic AI images and digital artwork.</p>
+      </button>
 
-      <article class="workspace" onclick="openWorkspace('video')">
+      <button class="workspace" onclick="openWorkspace('video')">
         <div class="symbol">▶</div>
         <h3>AI Video Studio</h3>
-        <p>Plan video scenes and connect video generation models.</p>
-      </article>
+        <p>Plan video concepts and save scene-based projects.</p>
+      </button>
 
-      <article class="workspace" onclick="openWorkspace('avatar')">
+      <button class="workspace" onclick="openWorkspace('avatar')">
         <div class="symbol">◉</div>
         <h3>Avatar Studio</h3>
-        <p>Design avatar and presenter projects.</p>
-      </article>
+        <p>Prepare avatar and presenter concepts.</p>
+      </button>
 
-      <article class="workspace" onclick="openWorkspace('character')">
+      <button class="workspace" onclick="openWorkspace('character')">
         <div class="symbol">◇</div>
         <h3>3D Character Studio</h3>
-        <p>Explore character structure, proportions and materials.</p>
-      </article>
+        <p>Plan character structure, materials and design.</p>
+      </button>
 
-      <article class="workspace" onclick="openWorkspace('voice')">
+      <button class="workspace" onclick="openWorkspace('voice')">
         <div class="symbol">♫</div>
         <h3>Voice Studio</h3>
-        <p>Prepare voiceover and narration projects.</p>
-      </article>
+        <p>Prepare narration and voiceover scripts.</p>
+      </button>
 
-      <article class="workspace" onclick="openWorkspace('projects')">
+      <button class="workspace" onclick="openWorkspace('projects')">
         <div class="symbol">▣</div>
         <h3>Projects & Library</h3>
-        <p>Organize your creative projects and saved work.</p>
-      </article>
-
+        <p>View creations saved to your guest workspace.</p>
+      </button>
     </div>
   </section>
 
-  <!-- WORKSPACE -->
   <section id="workspaceView" class="hidden">
-    <button class="secondary" onclick="backHome()">
-      ← Back to Dashboard
-    </button>
+    <button class="secondary back" onclick="backHome()">← Back to Dashboard</button>
 
-    <div class="workspace-panel">
+    <div class="panel">
       <h2 id="workspaceTitle">Creative Workspace</h2>
       <p id="workspaceDescription" class="subtitle"></p>
 
-      <label for="creationPrompt">Describe Your Idea</label>
-      <textarea id="creationPrompt"
-        placeholder="Describe what you want to create..."></textarea>
+      <div id="promptArea">
+        <label for="creationPrompt">Describe your idea</label>
+        <textarea id="creationPrompt"
+          maxlength="2000"
+          placeholder="Describe what you want to create…"></textarea>
+      </div>
 
-      <button class="primary" onclick="prepareCreation()">
-        Prepare Creation
+      <div id="imageOptions">
+        <label for="negativePrompt">Negative prompt (optional)</label>
+        <textarea id="negativePrompt"
+          maxlength="1000"
+          style="min-height:75px"
+          placeholder="Elements you do not want in the image…"></textarea>
+      </div>
+
+      <button id="mainAction" class="primary full" onclick="runWorkspaceAction()">
+        Generate Image
       </button>
 
-      <div id="workspaceStatus" class="status"></div>
+      <div id="workspaceStatus" class="status" role="status"></div>
+      <img id="imagePreview" class="preview hidden" alt="Generated AI image">
+    </div>
+
+    <div id="projectGallery" class="panel hidden">
+      <h2>Your Projects</h2>
+      <p class="subtitle">Recent creations saved in this guest session.</p>
+      <div id="galleryItems" class="gallery-grid"></div>
     </div>
   </section>
-
 </main>
 
 <footer>
-  AI STUDIO & ENTERPRISES · Premium AI Creation Platform
-  <br>Secure creative workspace
+  KRISH DARA AI STUDIO & ENTERPRISES
+  <br>Premium AI Creation Platform
 </footer>
 
 <script>
+"use strict";
+
 const API = "/api";
-
-let pendingEmail = "";
 let currentWorkspace = "";
+let guestReady = false;
+let lastImageUrl = null;
 
-function showScreen(screenId) {
-  document.querySelectorAll("#authArea > section")
-    .forEach(section => section.classList.add("hidden"));
+const workspaceInfo = {
+  image: {
+    title: "AI Image Studio",
+    description: "Create an image from a written prompt using the connected Cloudflare AI model.",
+    action: "Generate Image",
+    prompt: true,
+    negative: true
+  },
+  video: {
+    title: "AI Video Studio",
+    description: "Prepare a video concept. Saving video scenes is supported by the backend; video rendering requires a connected video-generation provider.",
+    action: "Save Video Concept",
+    prompt: true,
+    negative: false
+  },
+  avatar: {
+    title: "Avatar Studio",
+    description: "Prepare an avatar or presenter concept. Avatar video generation is not connected yet.",
+    action: "Prepare Concept",
+    prompt: true,
+    negative: false
+  },
+  character: {
+    title: "3D Character Studio",
+    description: "Prepare a 3D character design brief. 3D model generation is not connected yet.",
+    action: "Prepare Concept",
+    prompt: true,
+    negative: false
+  },
+  voice: {
+    title: "Voice Studio",
+    description: "Prepare a narration script. Audio generation requires a connected voice provider.",
+    action: "Prepare Script",
+    prompt: true,
+    negative: false
+  },
+  projects: {
+    title: "Projects & Library",
+    description: "Browse your recent saved creations.",
+    action: "Refresh Projects",
+    prompt: false,
+    negative: false
+  }
+};
 
-  document.getElementById(screenId).classList.remove("hidden");
-
-  document.getElementById("authArea").classList.remove("hidden");
-  document.getElementById("dashboard").classList.add("hidden");
+function setStatus(text) {
+  document.getElementById("workspaceStatus").textContent = text || "";
 }
 
-function message(id, text) {
-  document.getElementById(id).textContent = text;
+async function readJson(response) {
+  return response.json().catch(() => ({}));
 }
 
-async function apiRequest(path, data) {
+async function apiPost(path, data) {
   const response = await fetch(API + path, {
     method: "POST",
     credentials: "same-origin",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data)
   });
-
-  const result = await response.json().catch(() => ({}));
-
+  const result = await readJson(response);
   if (!response.ok) {
-    throw new Error(result.error || "Request failed. Please try again.");
+    throw new Error(result.error || "The request could not be completed.");
   }
-
   return result;
 }
 
-/* REGISTRATION */
-
-async function register(event) {
-  event.preventDefault();
-
-  const name = document.getElementById("registerName").value.trim();
-  const email = document.getElementById("registerEmail").value.trim();
-  const password = document.getElementById("registerPassword").value;
-
+async function initializeGuest() {
+  const status = document.getElementById("accountStatus");
   try {
-    message("registerMessage", "Sending verification code...");
-
-    await apiRequest("/auth/register", {
-      name, email, password
+    const response = await fetch(API + "/auth/guest", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body: "{}"
     });
+    const result = await readJson(response);
+    if (!response.ok) throw new Error(result.error || "Guest access failed.");
 
-    pendingEmail = email;
-    document.getElementById("otpEmail").value = email;
-    document.getElementById("otpCode").value = "";
-
-    showScreen("otpScreen");
-    message("otpMessage", "Check your inbox for your verification code.");
-
+    guestReady = true;
+    status.textContent = "Guest Workspace · Ready";
   } catch (error) {
-    message("registerMessage", error.message);
+    status.textContent = "Connection issue";
+    console.error(error);
+    alert("The website could not start a guest session. Check your Worker deployment and D1 database, then refresh.");
   }
 }
-
-/* VERIFY OTP */
-
-async function verifyOTP(event) {
-  event.preventDefault();
-
-  const email = document.getElementById("otpEmail").value.trim();
-  const otp = document.getElementById("otpCode").value.trim();
-
-  try {
-    message("otpMessage", "Verifying your email...");
-
-    await apiRequest("/auth/verify", { email, otp });
-
-    message("otpMessage", "Email verified. Please sign in.");
-
-    setTimeout(() => showScreen("loginScreen"), 1000);
-
-  } catch (error) {
-    message("otpMessage", error.message);
-  }
-}
-
-/* RESEND OTP */
-
-async function resendOTP() {
-  try {
-    await apiRequest("/auth/resend-otp", {
-      email: pendingEmail || document.getElementById("otpEmail").value
-    });
-
-    message("otpMessage", "A new verification code has been requested.");
-
-  } catch (error) {
-    message("otpMessage", error.message);
-  }
-}
-
-/* LOGIN */
-
-async function login(event) {
-  event.preventDefault();
-
-  const email = document.getElementById("loginEmail").value.trim();
-  const password = document.getElementById("loginPassword").value;
-
-  try {
-    message("loginMessage", "Signing in...");
-
-    const result = await apiRequest("/auth/login", {
-      email, password
-    });
-
-    if (result.user) {
-      enterDashboard(result.user);
-    } else {
-      message("loginMessage", "Login response was incomplete.");
-    }
-
-  } catch (error) {
-    message("loginMessage", error.message);
-  }
-}
-
-/* GOOGLE SIGN IN */
-
-function googleLogin() {
-  window.location.href = API + "/auth/google";
-}
-
-/* PASSWORD RECOVERY */
-
-async function forgotPassword(event) {
-  event.preventDefault();
-
-  const email = document.getElementById("forgotEmail").value.trim();
-
-  try {
-    message("forgotMessage", "Requesting password reset...");
-
-    await apiRequest("/auth/forgot-password", { email });
-
-    message("forgotMessage",
-      "If an account exists for this email, reset instructions have been sent.");
-
-  } catch (error) {
-    message("forgotMessage", error.message);
-  }
-}
-
-/* DASHBOARD */
-
-function enterDashboard(user) {
-  document.getElementById("authArea").classList.add("hidden");
-  document.getElementById("dashboard").classList.remove("hidden");
-
-  document.getElementById("userDisplay").textContent =
-    user.name || user.email || "User";
-
-  document.getElementById("homeView").classList.remove("hidden");
-  document.getElementById("workspaceView").classList.add("hidden");
-}
-
-function logout() {
-  fetch(API + "/auth/logout", {
-    method: "POST",
-    credentials: "same-origin"
-  }).finally(() => {
-    document.getElementById("dashboard").classList.add("hidden");
-    showScreen("loginScreen");
-  });
-}
-
-/* CREATIVE WORKSPACES */
-
-const workspaces = {
-  image: {
-    title: "AI Image Studio",
-    description: "Prepare prompts for cinematic AI image creation."
-  },
-  video: {
-    title: "AI Video Studio",
-    description: "Prepare your video concepts and scene descriptions."
-  },
-  avatar: {
-    title: "Avatar Studio",
-    description: "Plan your avatar and presenter projects."
-  },
-  character: {
-    title: "3D Character Studio",
-    description: "Explore character structures, materials and proportions."
-  },
-  voice: {
-    title: "Voice Studio",
-    description: "Prepare narration and voiceover scripts."
-  },
-  projects: {
-    title: "Projects & Library",
-    description: "Your saved projects and creative workspace."
-  }
-};
 
 function openWorkspace(type) {
+  if (!workspaceInfo[type]) return;
   currentWorkspace = type;
 
-  const workspace = workspaces[type];
-
+  const info = workspaceInfo[type];
   document.getElementById("homeView").classList.add("hidden");
   document.getElementById("workspaceView").classList.remove("hidden");
-
-  document.getElementById("workspaceTitle").textContent =
-    workspace.title;
-
-  document.getElementById("workspaceDescription").textContent =
-    workspace.description;
-
+  document.getElementById("workspaceTitle").textContent = info.title;
+  document.getElementById("workspaceDescription").textContent = info.description;
+  document.getElementById("mainAction").textContent = info.action;
+  document.getElementById("promptArea").classList.toggle("hidden", !info.prompt);
+  document.getElementById("imageOptions").classList.toggle("hidden", !info.negative);
+  document.getElementById("projectGallery").classList.toggle("hidden", type !== "projects");
   document.getElementById("creationPrompt").value = "";
-  message("workspaceStatus", "");
+  document.getElementById("negativePrompt").value = "";
+  document.getElementById("imagePreview").classList.add("hidden");
+  setStatus("");
+
+  if (type === "projects") loadGallery();
 }
 
 function backHome() {
   document.getElementById("workspaceView").classList.add("hidden");
   document.getElementById("homeView").classList.remove("hidden");
+  currentWorkspace = "";
 }
 
-function prepareCreation() {
-  const prompt = document.getElementById("creationPrompt").value.trim();
-
-  if (!prompt) {
-    message("workspaceStatus", "Please enter a description first.");
+async function runWorkspaceAction() {
+  if (!guestReady) {
+    setStatus("Guest session is not ready. Refresh the page and try again.");
     return;
   }
 
-  message("workspaceStatus",
-    "Your project description is ready. Connect the generation API to create your content.");
+  const prompt = document.getElementById("creationPrompt").value.trim();
+  const button = document.getElementById("mainAction");
+
+  if (currentWorkspace !== "projects" && !prompt) {
+    setStatus("Please enter a description first.");
+    return;
+  }
+
+  if (currentWorkspace === "image") {
+    await generateImage(prompt, button);
+    return;
+  }
+
+  if (currentWorkspace === "video") {
+    await saveVideoConcept(prompt, button);
+    return;
+  }
+
+  if (currentWorkspace === "projects") {
+    await loadGallery();
+    return;
+  }
+
+  setStatus(
+    "Your concept is prepared in this workspace. The required " +
+    currentWorkspace + " generation provider has not been connected yet."
+  );
 }
 
-/* INITIAL STATE */
+async function generateImage(prompt, button) {
+  const preview = document.getElementById("imagePreview");
+  const negativePrompt = document.getElementById("negativePrompt").value.trim();
 
-showScreen("loginScreen");
+  button.disabled = true;
+  button.textContent = "Generating…";
+  preview.classList.add("hidden");
+  setStatus("Sending your prompt to the AI image model. This may take a little time.");
+
+  try {
+    const response = await fetch(API + "/generate", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        prompt,
+        negative_prompt: negativePrompt,
+        media_type: "image",
+        is_published: false
+      })
+    });
+
+    if (!response.ok) {
+      const error = await readJson(response);
+      throw new Error(error.error || "Image generation failed.");
+    }
+
+    const blob = await response.blob();
+    if (!blob.type.startsWith("image/")) {
+      throw new Error("The server did not return a valid image.");
+    }
+
+    if (lastImageUrl) URL.revokeObjectURL(lastImageUrl);
+    lastImageUrl = URL.createObjectURL(blob);
+    preview.src = lastImageUrl;
+    preview.classList.remove("hidden");
+
+    setStatus("Image generated and saved to your guest Projects & Library.");
+  } catch (error) {
+    setStatus(error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Generate Image";
+  }
+}
+
+async function saveVideoConcept(prompt, button) {
+  button.disabled = true;
+  button.textContent = "Saving…";
+  try {
+    const result = await apiPost("/videos", {
+      title: prompt.slice(0, 90) || "Untitled Video Concept",
+      scenes: [{
+        script_text: prompt,
+        avatar_id: "stock-1",
+        voice_id: "en-US",
+        background_color: "#142b4b"
+      }]
+    });
+    setStatus("Video concept saved. Project ID: " + result.videoId +
+      ". Actual video rendering is not connected yet.");
+  } catch (error) {
+    setStatus(error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Save Video Concept";
+  }
+}
+
+async function loadGallery() {
+  const container = document.getElementById("galleryItems");
+  container.innerHTML = "";
+  setStatus("Loading your saved projects…");
+
+  try {
+    const response = await fetch(API + "/gallery", {
+      method: "GET",
+      credentials: "same-origin"
+    });
+    const result = await readJson(response);
+    if (!response.ok) throw new Error(result.error || "Could not load projects.");
+
+    const items = result.items || [];
+    if (!items.length) {
+      container.textContent = "No saved image creations yet. Generate an image to see it here.";
+    } else {
+      for (const item of items) {
+        const card = document.createElement("article");
+        card.className = "gallery-item";
+
+        if (item.asset_url && item.asset_url.startsWith("data:image/")) {
+          const img = document.createElement("img");
+          img.src = item.asset_url;
+          img.alt = "Saved AI creation";
+          card.appendChild(img);
+        }
+
+        const description = document.createElement("p");
+        description.textContent = item.prompt || "Saved creation";
+        card.appendChild(description);
+        container.appendChild(card);
+      }
+    }
+    setStatus("Projects loaded.");
+  } catch (error) {
+    setStatus(error.message);
+  }
+}
+
+initializeGuest();
 </script>
-
 </body>
 </html>
